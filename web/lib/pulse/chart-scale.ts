@@ -42,18 +42,6 @@ function peak(...series:Point[][]){
  return max
 }
 
-// Keep a common ceiling within each video range. Search indices already run 0–100.
-export function sidebarScale(monthly:Data,igViews:Point[]):Record<Kind,number>{
- const {video,shorts,live,tiktok}=monthly.tracks
- const peaks={video:peak(video),shorts:peak(shorts),live:peak(live),tiktok:peak(tiktok??[]),instagram:peak(igViews)}
- const values=Object.values(peaks)
- const low=postScale(Math.max(0,...values.filter(n=>n<=1_000_000))).maximum
- const high=postScale(Math.max(0,...values.filter(n=>n>1_000_000))).maximum
- const range=(n:number)=>n<=1_000_000?low:high
- return {video:range(peaks.video),shorts:range(peaks.shorts),live:range(peaks.live),
-  tiktok:range(peaks.tiktok),instagram:range(peaks.instagram),google:100,naver:100}
-}
-
 export function chartScale(kind:Kind,views:Point[],likes:Point[]){
  if(kind==='google'||kind==='naver')return {maximum:100,divisions:4,labelEvery:1}
  const max=peak(views,likes)

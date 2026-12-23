@@ -2,9 +2,9 @@
 import {useLocale} from './locale'
 import {asset} from '@/lib/base'
 import {isReel} from '@/lib/pulse/groups'
-import {sidebarScale,validCount,type audienceScale} from '@/lib/pulse/chart-scale'
+import {validCount,type audienceScale} from '@/lib/pulse/chart-scale'
 import {monthAxis} from '@/lib/pulse/scroll'
-import {dayCurve,sparkTrend} from '@/lib/pulse/curve'
+import {dayCurve,fitSpark,sparkTrend} from '@/lib/pulse/curve'
 import Remine from './remine'
 import {usePlotScroll,type BrowseProps} from './plot-scroll'
 import {useImperativeHandle,useState,useId, type CSSProperties} from 'react'
@@ -78,7 +78,7 @@ export function Mark({k}:{k:View}){
 }
 type XY={x:number,y:number}
 const segments=(pts:(XY|null)[])=>{const groups:XY[][]=[];let part:XY[]=[];for(const p of pts){if(p){if(!part.length)groups.push(part);part.push(p)}else part=[]}return groups}
-function Spark({rows,maximum,kind}:{rows:Point[],maximum:number,kind:Kind}){
+function Spark({rows,kind}:{rows:Point[],kind:Kind}){
  const {t}=useLocale()
  const first=rows.findIndex(validCount)
  if(first<0)return null
@@ -87,25 +87,25 @@ function Spark({rows,maximum,kind}:{rows:Point[],maximum:number,kind:Kind}){
  const samples=rows.slice(first,last+1)
  const points=samples.map((p,i)=>!validCount(p)?null:{
   x:samples.length===1?38:3+70*i/(samples.length-1),
-  y:29-26*p.value!/maximum
+  y:p.value!
  })
  const label=isSearch(kind)?t('每日搜索指数','Daily search index','일별 검색 지수','日別検索指数'):
   kind==='instagram'?t('3 小时日均','3-hour daily average','3시간 일평균','3時間後の日平均'):
   t('3 小时播放量','3-hour views','3시간 조회수','3時間後の再生数')
  const range=md(rows[first].at)+(first===last?'':'–'+md(rows[last].at))
  const pathPoints=isSearch(kind)?points.flatMap((p,i)=>i&&dayAt(samples[i].at)-dayAt(samples[i-1].at)!==DAY?[null,p]:[p]):points
+ const runs=fitSpark(segments(pathPoints).map(sparkTrend))
  return <svg className="spark" viewBox="0 0 76 32" aria-hidden="true">
-  <title>{label+' · 0–'+axis(maximum,t)+' · '+range+' KST'}</title>
+  <title>{label+' · '+range+' KST'}</title>
   <rect width="76" height="32" fill="transparent"/>
-  {segments(pathPoints).map((part,i)=>part.length===1?
+  {runs.map((part,i)=>part.length===1?
    <circle key={i} cx={part[0].x} cy={part[0].y} r="1.65" fill="currentColor"/>:
-   <path key={i} d={dayCurve(sparkTrend(part)).path} stroke="currentColor" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" fill="none"/>
+   <path key={i} d={dayCurve(part).path} stroke="currentColor" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" fill="none"/>
   )}
  </svg>
 }
 export function List({selected,data,choose,days}:{selected:View|null,data:Data,choose:(k:View)=>void,days:Partial<Record<Kind,Point[]>>}){
  const {t,short}=useLocale()
- const scale=sidebarScale(data,days.instagram??[])
  function caption(k:Kind,n:number){
   if(isSearch(k))return t('每日搜索指数','Daily search index','일별 검색 지수','日別検索指数')
   if(k==='instagram')return t('官方发布','Posts','공식 게시물','公式投稿')+' · '+n+t(' 篇',n===1?' post':' posts','개','件')
@@ -120,7 +120,7 @@ export function List({selected,data,choose,days}:{selected:View|null,data:Data,c
  const rows=days[k]??data.tracks[k]??[]
  return <button type="button" key={k} style={tones(k)} className={'watch'+(selected===k?' active':'')} onClick={()=>choose(k)} aria-pressed={selected===k}>
  <Mark k={k}/><span className="watchtitle">{k==='instagram'?'Instagram':short(k)}<small>{caption(k,(data.tracks[k]??[]).length)}</small></span>
- <Spark rows={rows} maximum={scale[k]} kind={k}/>
+ <Spark rows={rows} kind={k}/>
  </button>})}
  {g===1&&<button type="button" className={'watch'+(selected==='brand'?' active':'')} style={tones('brand')} aria-pressed={selected==='brand'} onClick={()=>choose('brand')}>
   <Mark k="brand"/><span className="watchtitle">{t('品牌月报','Brand report','브랜드평판','ブランド月報')}<small>{t('韩国品牌评价','Korean brand reputation','한국 브랜드평판','韓国ブランド評判')}</small></span>
