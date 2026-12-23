@@ -59,3 +59,7 @@
 .pc-input[data-narrow] .pc-nearby .pc-bar{opacity:.88}
 .pc-input[data-narrow] .pc-nearby .pc-likes{opacity:.95}
 
+/* While browsing, the chosen day stands out clearly from the rest. */
+.pc-input[data-centered] .pc-nearby .pc-bar,.pc-input[data-centered] .pc-nearby .pc-likes{opacity:.4}
+.pc-bar,.pc-likes{transition:opacity .22s ease}
+@media(prefers-reduced-motion:reduce){.pc-bar,.pc-likes{transition:none}}
