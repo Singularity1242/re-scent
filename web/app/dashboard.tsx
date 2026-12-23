@@ -26,7 +26,7 @@ import Honors,{type HonorProps} from './honors'
 import {resolveHonorYear} from '@/lib/pulse/honor-stats'
 import {useState,useEffect,useCallback,useRef} from 'react'
 import {Clock3,ChevronDown,ChevronRight,ChartNoAxesCombined} from 'lucide-react'
-import {status,kinds,type Data,type Kind,type Point} from '@/lib/pulse/model'
+import {status,shownKinds,type Data,type Kind,type Point} from '@/lib/pulse/model'
 import {Mark,Curve,List,Cover,meta,dateText,tones,isSearch,stamp,md,fmt,counter,type View} from './visual'
 import {MetricDelta,About,RecordDetails,Modal} from './details'
 type Pane='record'|'info'|'batch'|'review'|null
@@ -256,7 +256,7 @@ function Board({initial,now,audience,honors,startFirst=false,initialKind='video'
       if(requested!==currentMonth(now))pinMonth(requested)
       setOverview(true)
      }
-     if(k!=='brand'&&k!=='honors'&&kinds.includes(k))setKind(k)
+     if(k!=='brand'&&k!=='honors'&&shownKinds.includes(k))setKind(k)
     }catch{}
     setRun(n=>n||1)
    })
@@ -380,10 +380,10 @@ function Board({initial,now,audience,honors,startFirst=false,initialKind='video'
  <div ref={workspace} className="workspace" style={workspaceFloor?{minHeight:workspaceFloor,overflowAnchor:'none'}:undefined}>
  <nav className="mobile-nav" aria-label={t('数据分类','Categories','카테고리','カテゴリー')}>
  <div className="contentNav" role="group" aria-label={t('官方内容','Official posts','공식 콘텐츠','公式投稿')}>
- {kinds.filter(k=>!isSearch(k)).map(navButton)}
+ {shownKinds.filter(k=>!isSearch(k)).map(navButton)}
  </div>
  <div className="infoNav" role="group" aria-label={t('搜索、榜单与成就','Search, charts & honors','검색·순위·수상','検索・ランキング・受賞')}>
- {kinds.filter(isSearch).map(navButton)}
+ {shownKinds.filter(isSearch).map(navButton)}
  <button type="button" style={tones('brand')} className={!a.selected&&brand?'selected':''} aria-pressed={!a.selected&&brand} aria-label={t('品牌月报','Brand report','브랜드평판','ブランド月報')} onClick={()=>choose('brand')}><Mark k="brand"/><span>{t('品牌','Brand','브랜드','ブランド')}</span></button>
  <button type="button" style={tones('honors')} className={!a.selected&&achievements?'selected':''} aria-pressed={!a.selected&&achievements} aria-label={t('奖项与成就','Awards & honors','수상 및 위촉','受賞・就任歴')} onClick={()=>choose('honors')}><Mark k="honors"/><span>{t('成就','Awards','수상','受賞')}</span></button>
  </div>

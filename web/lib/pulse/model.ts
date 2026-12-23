@@ -8,6 +8,9 @@ export const tolerance=(_at?:string,_id?:string)=>WINDOW
 export const DAY = 86400000
 export const kinds = ['video','shorts','live','instagram','tiktok','google','naver'] as const
 export type Kind = typeof kinds[number]
+// Naver has no automatic source yet. Its records are kept; remove it from this list to show it again.
+const hiddenKinds:readonly Kind[]=['naver']
+export const shownKinds=kinds.filter(k=>!hiddenKinds.includes(k))
 export type Channel = Exclude<Kind,'google'|'naver'>
 export type Field = 'views'|'likes'
 export type Entry = {kind:Channel,visibility?:'removed'|'visible',repostOf?:string,url:string,title:string,label?:string,at:string,endedAt?:string,replayAt?:string,timeBasis:'published'|'actual'|'scheduled'|'replay',method:'listing'|'snapshot'|'hourly',observed?:string,views?:number,likes?:number,hourly?:number[],source:string,reviewed:string,note?:string}

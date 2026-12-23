@@ -1,6 +1,6 @@
 'use client'
 import {ChevronRight} from 'lucide-react'
-import {kinds,type Data,type Kind} from '@/lib/pulse/model'
+import {shownKinds,type Data,type Kind} from '@/lib/pulse/model'
 import {Mark,tones} from './visual'
 import {useLocale} from './locale'
 
@@ -15,7 +15,7 @@ export default function Review({data,month,kind,onChoose}:Props){
  }
  return <div className="details monthReview">
   <div className="monthReviewDate"><strong>{month.replace('-','.')}</strong><span>KST</span></div>
-  {[kinds.slice(0,5),kinds.slice(5)].map((list,i)=><section key={i} className={i?'reviewSearch':undefined}>
+  {[shownKinds.slice(0,5),shownKinds.slice(5)].map((list,i)=><section key={i} className={i?'reviewSearch':undefined}>
    <h4>{i?t('搜索趋势','Search trends','검색 추이','検索トレンド'):t('本站收录的官方发布','Official posts on file','기록된 공식 게시물','収録した公式投稿')}</h4>
    {list.map(k=><button key={k} type="button" onClick={()=>onChoose(k)} style={tones(k)} aria-current={k===kind?'true':undefined}>
     <Mark k={k}/><span>{k==='instagram'?'Instagram':short(k)}</span>{i===0&&<b>{total(k)}</b>}<ChevronRight size={16} aria-hidden="true"/>

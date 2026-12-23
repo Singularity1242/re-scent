@@ -1,5 +1,6 @@
 """Once a day: the four follower counts at 23:50 KST, and yesterday's search index."""
 from datetime import date, datetime, timedelta
+import os
 import sys
 import time
 
@@ -33,6 +34,8 @@ def followers(audience, status, day):
 def search(archive, status, today):
     """One query per month and platform. Its newest finished day can be a day or two old."""
     for name, reader in sources.SEARCH.items():
+        if name == "naver" and not os.environ.get("NAVER_CLIENT_ID"):
+            continue            # hidden on the site until there is a key
         for back in (1, 2, 3):
             last = (date.fromisoformat(today) - timedelta(back)).isoformat()
             runs = archive.setdefault(name, [])

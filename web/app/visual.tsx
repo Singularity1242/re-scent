@@ -10,7 +10,7 @@ import {usePlotScroll,type BrowseProps} from './plot-scroll'
 import {useImperativeHandle,useState,useId, type CSSProperties} from 'react'
 import {useChartFrame} from './chart-frame'
 import {Radio,ChartNoAxesCombined,Clock3,Trophy} from 'lucide-react'
-import {kinds, type Point,type Kind,type Data,DAY,dayAt,precise,youtubeID} from '@/lib/pulse/model'
+import {shownKinds, type Point,type Kind,type Data,DAY,dayAt,precise,youtubeID} from '@/lib/pulse/model'
 
 export const meta={
  video:{name:'YouTube 长视频',short:'长视频',tone:'#ef4046',dark:'#ff696c',home:'https://www.youtube.com/@RESCENE_official/videos'},
@@ -38,7 +38,7 @@ export const time=(s:string)=>s.slice(11,16)
 export const stamp=(s:string)=>md(s)+' '+time(s)
 export const cnDate=(s:string)=>Number(s.slice(5,7))+' 月 '+Number(s.slice(8,10))+' 日'
 export const isSearch=(k:Kind)=>k==='naver'||k==='google'
-export const kindList=kinds
+export const kindList=shownKinds
 // Align the painted shapes within the same square at every display size.
 // Filled symbols need slightly more breathing room than open strokes.
 function PlatformIcon({k}:{k:View}){
@@ -114,7 +114,7 @@ export function List({selected,data,choose,days}:{selected:View|null,data:Data,c
   return name+' · '+n+unit
  }
  return <div className="watchlist">
- {[kinds.slice(0,5),kinds.slice(5)].map((group,g)=><div className="group" key={g}>
+ {[shownKinds.slice(0,5),shownKinds.slice(5)].map((group,g)=><div className="group" key={g}>
  <h3>{g?t('搜索、榜单与成就','Search, charts & honors','검색·순위·수상','検索・ランキング・受賞'):t('官方内容','Official posts','공식 콘텐츠','公式コンテンツ')}</h3>
  {group.map(k=>{
  const rows=days[k]??data.tracks[k]??[]

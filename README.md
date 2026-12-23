@@ -13,7 +13,7 @@ RESCENE 非官方、非营利的数据记录站。全部在 GitHub 上自动运�
 | 2027 年以前 | 后来整理的数据，部分是近似值，照常参与平均和涨跌 |
 | Shorts、TikTok、Instagram | 同一天（韩国时间）合成一组显示平均，月平均每条算一次 |
 | 四个平台粉丝数 | 每天韩国时间 23:50 读一次 |
-| Google、Naver 指数 | 每天记一次，只记已结束的日子 |
+| Google 指数 | 每天记一次，只记已结束的日子 |
 
 ## 文件
 
@@ -24,4 +24,4 @@ RESCENE 非官方、非营利的数据记录站。全部在 GitHub 上自动运�
 
 ## 密钥
 
-放在 Settings → Secrets and variables → Actions：`YOUTUBE_API_KEY` 必需，`NAVER_CLIENT_ID` 和 `NAVER_CLIENT_SECRET` 可选。
+放在 Settings → Secrets and variables → Actions：`YOUTUBE_API_KEY` 必需，`NAVER_CLIENT_ID` 和 `NAVER_CLIENT_SECRET` 可选。Naver 现在藏着，数据还在；有了密钥，把 `web/lib/pulse/model.ts` 里 `hiddenKinds` 的 `naver` 去掉再打包就会显示。
