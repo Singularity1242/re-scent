@@ -8,7 +8,7 @@ import time
 
 import feed
 import sources
-from core import AUTOMATIC, ROOT, WINDOW, add_reading, attempt, due, explain_gaps, kst, load, merge, publish, save, settled
+from core import AUTOMATIC, FIRST_DAY, ROOT, WINDOW, add_reading, attempt, due, explain_gaps, kst, load, merge, publish, save, settled
 
 HORIZON = 190 * 60
 OFFSETS = (-60, 0, 60, 120)     # a safety read, the mark itself, then two retries only if needed
@@ -18,10 +18,11 @@ def discover(posts, status):
     for name, listing in (("youtube_posts", lambda: sources.youtube_posts({p["id"]: p for p in posts})),
                           ("tiktok_posts", sources.tiktok_posts)):
         found = attempt(status, name, listing, lambda rows: f"{len(rows)} listed")
+        for item in found or []:
+            cover = item.pop("cover", None)
+            if cover and item["at"][:10] >= FIRST_DAY:
+                sources.save_cover(cover, ROOT / "site/tiktok" / (item["id"][3:] + ".webp"))
         merge(posts, found or [], time.time())
-    for post in posts:
-        if post.get("cover"):
-            sources.save_cover(post.pop("cover"), ROOT / "site/tiktok" / (post["id"][3:] + ".webp"))
 
 
 def read(posts, status):
