@@ -59,5 +59,3 @@
 .pc-input[data-narrow] .pc-nearby .pc-bar{opacity:.88}
 .pc-input[data-narrow] .pc-nearby .pc-likes{opacity:.95}
 
-/* Approximate readings share the bars but never look like an on-time one. */
-.pulse-combo [data-approx] .pc-bar,.pulse-combo [data-approx] .pc-likes{fill-opacity:.42}

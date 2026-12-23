@@ -115,7 +115,6 @@ export default function Combo({events,focused,paging,overview,showOverview,likes
    const available=slot?.width??step
    const {width:col,gap,narrow:thin}=barLayout(available,small)
    const w=likesOnly?Math.min(small?30:50,available*.54):thin&&single?Math.min(available*.5,col*1.5):col
-   const approx=!!(row.approximate||likes.get(row.id)?.approximate)
    const missing=v==null&&l==null,active=!overview&&selected===i
    const left=single?x-w/2:x-gap/2-w,right=single?x-w/2:x+gap/2
    const cap=Math.min(available-4,available>96?75:64)
@@ -128,7 +127,7 @@ export default function Combo({events,focused,paging,overview,showOverview,likes
    const dateVisibility=compact?edgeOpacity(x,17):1
    const timeVisibility=timestamp.length>5?edgeOpacity(x,25):dateVisibility
    const waiting=missing&&(row.pending||/未满|尚未发布|待核/.test(status(row,now)))
-   return <g key={row.id} opacity={visibility*(focused ? .68+.32*power:1)} className={active?'pc-current':'pc-nearby'} data-approx={approx||undefined}>
+   return <g key={row.id} opacity={visibility*(focused ? .68+.32*power:1)} className={active?'pc-current':'pc-nearby'}>
     {!empty&&<>
      {missing&&active&&listingText&&<line x1={x} x2={x} y1={top} y2={base} stroke="var(--color)" opacity=".33" strokeDasharray="2 5"/>}
      {missing?((dense||available<15)&&!waiting||active&&listingText?null:<text x={x} y={(base+top)/2} textAnchor="middle">{compact?(active||available<12||x<9||x>span-9?'':waiting?'…':'—'):missingLabel(row)}</text>):<>
