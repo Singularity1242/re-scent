@@ -1,35 +1,36 @@
 {
  "sources": {
   "youtube_followers": {
-   "ok": false,
-   "checked": "2026-12-24T04:37:32+09:00",
-   "detail": "Unavailable: YOUTUBE_API_KEY is not set"
+   "ok": true,
+   "checked": "2026-12-24T04:40:37+09:00",
+   "detail": "test 1510000",
+   "last_ok": "2026-12-24T04:40:37+09:00"
   },
   "spotify_followers": {
    "ok": true,
-   "checked": "2026-12-24T04:37:32+09:00",
+   "checked": "2026-12-24T04:40:37+09:00",
    "detail": "test 2537359",
-   "last_ok": "2026-12-24T04:37:32+09:00"
+   "last_ok": "2026-12-24T04:40:37+09:00"
   },
   "instagram_followers": {
    "ok": false,
-   "checked": "2026-12-24T04:37:32+09:00",
+   "checked": "2026-12-24T04:40:38+09:00",
    "detail": "Unavailable: Instagram: sign-in page, HTTPError 429"
   },
   "tiktok_followers": {
    "ok": true,
-   "checked": "2026-12-24T04:37:33+09:00",
-   "detail": "test 913864",
-   "last_ok": "2026-12-24T04:37:33+09:00"
+   "checked": "2026-12-24T04:40:38+09:00",
+   "detail": "test 913863",
+   "last_ok": "2026-12-24T04:40:38+09:00"
   },
   "google_search": {
    "ok": false,
-   "checked": "2026-12-24T04:37:35+09:00",
+   "checked": "2026-12-24T04:40:39+09:00",
    "detail": "Unavailable: google: incomplete month"
   },
   "naver_search": {
    "ok": false,
-   "checked": "2026-12-24T04:37:36+09:00",
+   "checked": "2026-12-24T04:40:39+09:00",
    "detail": "Unavailable: Naver key is not set"
   }
  }
