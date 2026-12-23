@@ -27,7 +27,6 @@ export default function CardDownload({kind,point:p,views,likes,likesOnly=false}:
    const search=isSearch(kind),color=meta[kind].tone,ink='#191a20',sub='#606573',mint='#0c776b'
    const v=views?.value,l=likes?.value
    const modes=[views,likes].filter(row=>row?.value!=null).map(row=>sampleMode(row))
-   const approx=!!(views?.approximate||likes?.approximate)
    const showTimes=modes.some(mode=>mode!=='exact')
    const sampled=(row?:Point)=>{
     const stamp=sampledAt(row)
@@ -73,7 +72,7 @@ export default function CardDownload({kind,point:p,views,likes,likesOnly=false}:
    }else{
     const stat=(x:number,word:string,value:number|null|undefined,tone:string,estimate?:string)=>{
      label(word,x,395,32,520,sub,420)
-     label(value==null?(estimate??'—'):(approx?'≈':'')+fmt(value),x,488,73,670,value==null&&!estimate?sub:tone,425)
+     label(value==null?(estimate??'—'):fmt(value),x,488,73,670,value==null&&!estimate?sub:tone,425)
     }
     stat(90,kind==='instagram'?t('浏览量','Views','조회 수','閲覧数'):t('播放量','Views','조회 수','再生数'),v,ink)
     stat(563,t('点赞数','Likes','좋아요','いいね'),l,mint)

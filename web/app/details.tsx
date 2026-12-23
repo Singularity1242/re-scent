@@ -57,7 +57,7 @@ function targetOf(p:Point){
  return p.item&&!p.conflictTime?deadline(p.item):undefined
 }
 function endpointText(p?:Point){
- return p?.value==null?'—':(p.approximate?'≈':'')+fmt(p.value)
+ return p?.value==null?'—':fmt(p.value)
 }
 export function RecordDetails({kind,p,views:originalViews,likes,now,likesOnly=false}:{kind:Kind,p:Point,views?:Point,likes?:Point,now:number,likesOnly?:boolean}){
  const {t,date,name,title,state}=useLocale()
@@ -167,10 +167,10 @@ export function About({kind}:{kind:Kind}){
    'We track total views and likes. For premieres and live streams, the clock starts when they actually begin.',
    '누적 조회 수와 좋아요 수를 기록합니다. 최초 공개와 라이브는 실제 시작 시각부터 계산합니다.',
    '累計再生数と高評価数を記録します。プレミア公開とライブ配信は実際の開始時刻が起点です。')
- }{t('以发布满 3 小时为准，在前后 5 分钟内读数，选最接近的一次。错过就留空，不估算。偏差超过 5 分钟的早期数据标「≈」，不与准时数据一起平均。',
-   ' We read within ±5 minutes of the 3-hour mark and keep the closest reading. Missed readings stay blank. Early figures outside that window are marked ≈ and are never averaged with on-time readings.',
-   ' 공개 3시간 시점의 전후 5분 안에 측정해 가장 가까운 값을 사용합니다. 놓친 값은 비워 두며, 범위를 벗어난 초기 값은 ≈로 표시하고 평균에 섞지 않습니다.',
-   '公開3時間後の前後5分以内に計測し、最も近い値を使います。逃した値は空欄のままとし、範囲外の初期データは「≈」を付けて平均に含めません。')}</p></section></div>
+ }{t('以发布满 3 小时为准，在前后 5 分钟内读数，选最接近的一次。错过就留空，不估算。偏差超过 5 分钟的早期数据用淡色柱子表示，不与准时数据一起平均。',
+   ' We read within ±5 minutes of the 3-hour mark and keep the closest reading. Missed readings stay blank. Early figures outside that window use lighter bars and are never averaged with on-time readings.',
+   ' 공개 3시간 시점의 전후 5분 안에 측정해 가장 가까운 값을 사용합니다. 놓친 값은 비워 두며, 범위를 벗어난 초기 값은 옅은 막대로 표시하고 평균에 섞지 않습니다.',
+   '公開3時間後の前後5分以内に計測し、最も近い値を使います。逃した値は空欄のままとし、範囲外の初期データは淡い棒で示し、平均に含めません。')}</p></section></div>
  <div><Hourglass/><section><h3>{t('为什么选 3 小时？','Why 3 hours?','왜 3시간인가요?','なぜ3時間？')}</h3><p>{t(
   '3 小时给观众留出了观看和互动的时间，也方便比较不同作品的早期热度。这些数字不代表作品的最终表现。',
   'Three hours gives people time to watch and interact. It lets us compare early interest across releases. Long-term performance may differ.',

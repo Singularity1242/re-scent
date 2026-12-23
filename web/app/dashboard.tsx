@@ -43,7 +43,7 @@ function LedgerValue({point,likes=false}:{point?:Point,likes?:boolean}){
  const absent=point?.value==null
  const hint=absent?t('缺测','No data','기록 없음','記録なし'):point?.approximate?t('近似值，不计入准时平均','Approximate, excluded from on-time averages','근사치, 정시 평균에서 제외','近似値。定刻の平均には含めません'):undefined
  return <strong className={likes?'reaction':undefined} data-absent={absent||undefined} title={hint} aria-label={hint}>
-  {point?.approximate&&!absent?'≈':''}{num(point?.value)}
+  {num(point?.value)}
  </strong>
 }
 type ExtraSection=Exclude<View,Kind>
@@ -347,7 +347,7 @@ function Board({initial,now,audience,honors,startFirst=false,initialKind='video'
  const allMonth=t('全月','Full month','월 전체','月全体')
  const range=count?md(rows[0].at)+(md(rows[0].at)===md(rows[count-1].at)?'':' – '+md(rows[count-1].at)):''
  function meanMetric(label:string,stat:ReturnType<typeof monthlyAverage>){
-  const amount=(stat.approximate?'≈':'')+num(stat.mean)
+  const amount=num(stat.mean)
   return <div><div className="pairTitle"><span>{label}</span>
    {stat.count>0&&<small className="metricSample">{t(stat.count+' '+unit,'n = '+stat.count,stat.count+(kind==='live'?'회':'개'),stat.count+(kind==='live'?'回':'件'))}</small>}
   </div><strong className={stat.mean==null?'noMetric':amount.length>9?'longMean':undefined}>{amount}</strong></div>
@@ -412,8 +412,8 @@ function Board({initial,now,audience,honors,startFirst=false,initialKind='video'
  {hasReadings&&<div className="paired" aria-live={progress===1?'polite':'off'}>
  {average&&averageLikes?<>{!likesOnly&&meanMetric(kind==='instagram'?t('平均浏览','Avg. views','평균 조회수','平均閲覧数'):t('平均播放','Avg. views','평균 조회수','平均再生数'),average)}
  {meanMetric(t('平均点赞','Avg. likes','평균 좋아요','平均いいね'),averageLikes)}</>:<>
- {!likesOnly&&<div><div className="pairTitle"><span>{selectedBatch&&kind!=='instagram'?t('平均播放','Avg. views','평균 조회수','平均再生数'):selectedBatch?t('平均浏览','Avg. views','평균 조회수','平均閲覧数'):kind==='instagram'?t('浏览量','Views','조회수','閲覧数'):t('播放量','Views','조회수','再生数')}</span>{value!=null&&viewHistory[index-1]?.value!=null&&<MetricDelta data={viewHistory} i={index}/>}</div><strong className={value==null?'noMetric':undefined}>{value==null?(listingText?'—':missingText):(current?.approximate?'≈':'')+num(bars[selected]?.views)}</strong></div>}
- <div><div className="pairTitle"><span>{selectedBatch?t('平均点赞','Avg. likes','평균 좋아요','平均いいね'):t('点赞数','Likes','좋아요','いいね')}</span>{likeValue!=null&&likeHistory[likeIndex-1]?.value!=null&&<MetricDelta data={likeHistory} i={likeIndex}/>}</div><strong className={likeValue==null?'noMetric':undefined}>{likeValue==null?(listingText?'—':missingText):(likesById.get(current!.id)?.approximate?'≈':'')+num(bars[selected]?.likes)}</strong></div>
+ {!likesOnly&&<div><div className="pairTitle"><span>{selectedBatch&&kind!=='instagram'?t('平均播放','Avg. views','평균 조회수','平均再生数'):selectedBatch?t('平均浏览','Avg. views','평균 조회수','平均閲覧数'):kind==='instagram'?t('浏览量','Views','조회수','閲覧数'):t('播放量','Views','조회수','再生数')}</span>{value!=null&&viewHistory[index-1]?.value!=null&&<MetricDelta data={viewHistory} i={index}/>}</div><strong className={value==null?'noMetric':undefined}>{value==null?(listingText?'—':missingText):num(bars[selected]?.views)}</strong></div>}
+ <div><div className="pairTitle"><span>{selectedBatch?t('平均点赞','Avg. likes','평균 좋아요','平均いいね'):t('点赞数','Likes','좋아요','いいね')}</span>{likeValue!=null&&likeHistory[likeIndex-1]?.value!=null&&<MetricDelta data={likeHistory} i={likeIndex}/>}</div><strong className={likeValue==null?'noMetric':undefined}>{likeValue==null?(listingText?'—':missingText):num(bars[selected]?.likes)}</strong></div>
  {(comparison||listingText)&&<small className="compareHint">{listingText||comparisonName}</small>}
  </>}
  </div>}

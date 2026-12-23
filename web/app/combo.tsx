@@ -82,7 +82,7 @@ export default function Combo({events,focused,paging,overview,showOverview,likes
    ...likesOnly?[]:[shareWord+' '+shareText(likeShare(current.value,hearts[selected]))]].join(lang==='zh'?'，':', '):''
  // The monthly figures live in the header. Only label a selected, centred pair.
  const focus=compact&&focused&&!overview?bars[selected]:undefined
- const focusText=focus&&current&&!listingText?(focus.views!=null||focus.likes!=null?(current.approximate?'≈':'')+fmt(focus.views??focus.likes!):missingLabel(current)):''
+ const focusText=focus&&current&&!listingText?(focus.views!=null||focus.likes!=null?fmt(focus.views??focus.likes!):missingLabel(current)):''
  const focusPad=Math.max(28,focusText.length*4.4+3)
  const focusVisibility=edgeOpacity(cx(selected),focusPad)
  const share=compact&&current?likeShare(current.value,hearts[selected]):null
@@ -134,7 +134,7 @@ export default function Combo({events,focused,paging,overview,showOverview,likes
      {missing?((dense||available<15)&&!waiting||active&&listingText?null:<text x={x} y={(base+top)/2} textAnchor="middle">{compact?(active||available<12||x<9||x>span-9?'':waiting?'…':'—'):missingLabel(row)}</text>):<>
      {v!=null&&<path className="pc-bar" d={slimBar(left,base,w,h)}/>}
      {l!=null&&<path className="pc-likes" fill="var(--like)" d={slimBar(right,base,w,b)}/>}
-     {!overview&&!compact&&<text className={v==null?'pc-count pc-like-count':'pc-count'} x={x} y={base-Math.max(h,b)-9} textAnchor="middle">{(approx?'≈':'')+fmt(bar.views??bar.likes??0)}</text>}
+     {!overview&&!compact&&<text className={v==null?'pc-count pc-like-count':'pc-count'} x={x} y={base-Math.max(h,b)-9} textAnchor="middle">{fmt(bar.views??bar.likes??0)}</text>}
      </>}
      {!likesOnly&&!compact&&pct!=null&&<rect className="pc-pill" x={x-cap/2} y={base+10} width={cap} height="24" rx="8"/>}
      {!likesOnly&&!compact&&<text className="pc-pct" x={x} y={base+27} textAnchor="middle">{shareText(pct)}</text>}
