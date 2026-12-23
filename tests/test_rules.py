@@ -42,6 +42,14 @@ class Rules(unittest.TestCase):
         self.assertEqual(f("2026-12-31T23:20:00+09:00"), "2026-12-31")
         self.assertEqual(f("2027-01-01T00:40:00+09:00"), "2026-12-31")
         self.assertIsNone(f("2027-01-01T03:34:00+09:00"))
+    def test_followers_once_a_day_and_plausible(self):
+        rows = {"youtube": [{"date": "2026-12-23", "count": 1510000}]}
+        with mock.patch.object(daily, "PLATFORMS", ("youtube",)), mock.patch.object(daily.time, "sleep"), \
+             mock.patch.object(core, "print", lambda *a, **k: None, create=True):
+            for value in (12, 1520000, 1530000):
+                with mock.patch.dict(sources.FOLLOWERS, youtube=lambda: (value, None)):
+                    daily.followers(rows, {}, "2026-12-24")
+        self.assertEqual([r["count"] for r in rows["youtube"]], [1510000, 1520000])
     def test_duration(self):
         self.assertEqual([sources.seconds(x) for x in ("PT1M2S", "P0D", "PT1H", None)], [62, 0, 3600, 0])
 
@@ -59,7 +67,7 @@ class Run(unittest.TestCase):
         with mock.patch.object(collect, "time", clock), mock.patch.object(collect, "load", lambda f, d: posts if "posts" in f else {}), \
              mock.patch.object(collect, "save", lambda f, v: saved.update({f: v})), mock.patch.object(collect, "publish", lambda m: None), \
              mock.patch.object(collect.feed, "build", lambda: None), mock.patch.object(collect, "discover", lambda p, s: None), \
-             mock.patch.object(collect, "print", lambda *a, **k: None, create=True), \
+             mock.patch.object(core, "print", lambda *a, **k: None, create=True), \
              mock.patch.object(sources, "youtube_counts", yt), mock.patch.object(sources, "tiktok_counts", tt):
             collect.main()
         return clock, reads
@@ -71,6 +79,9 @@ class Run(unittest.TestCase):
     def test_nothing_due_exits_at_once(self):
         p = post(); start = core.due(p) - 12000
         self.assertEqual(self.simulate(start, [p])[0].now, start)
+    def test_long_wait(self):
+        p = post(); d = core.due(p)
+        self.simulate(d - 11000, [p]); self.assertLessEqual(abs(epoch(core.best(p, "views")["t"]) - d), 2)
     def test_retries_after_failure(self):
         p = post(); d = core.due(p)
         self.simulate(d - 600, [p], lambda t: t < d + 100)

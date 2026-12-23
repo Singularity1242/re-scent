@@ -1,5 +1,4 @@
 """Public figures from the official accounts. Every function checks whose data it got."""
-import base64
 from datetime import date, timedelta
 import json
 import os
@@ -125,53 +124,68 @@ def youtube_counts(posts):
 
 
 # ---------------------------------------------------------------- TikTok
-def yt_dlp(*args, timeout=75):
-    result = subprocess.run([sys.executable, "-m", "yt_dlp", "--ignore-config", "--no-cache-dir", "--simulate",
-                             "--no-warnings", "--socket-timeout", "12", "--retries", "1", *args],
-                            capture_output=True, timeout=timeout)
-    if result.returncode:
-        raise Unavailable("TikTok: " + result.stderr.decode("utf-8", "replace").strip()[-200:])
-    return json.loads(result.stdout)
-
-
-def tiktok_row(entry):
-    code = str(entry.get("id") or "")
-    owner = str(entry.get("uploader_id") or TT_OWNER)
-    # Photo posts have no running time and are not videos.
-    if not re.fullmatch(r"\d{19}", code) or owner != TT_OWNER or not entry.get("timestamp") or not entry.get("duration"):
-        return None
-    title = (entry.get("title") or entry.get("description") or "TikTok").strip().splitlines()
-    counts = {m: entry[k] for m, k in (("views", "view_count"), ("likes", "like_count")) if type(entry.get(k)) is int}
-    pictures = [t["url"] for t in entry.get("thumbnails") or [] if str(t.get("url", "")).startswith("https://")]
-    return {"id": "tt:" + code, "kind": "tiktok", "title": (title[0] if title else "TikTok")[:120],
-            "at": kst(entry["timestamp"]), "basis": "published", "url": f"{TT_HOME}/video/{code}"}, counts, pictures
+def tiktok_page(url, scope):
+    """The data block that every public TikTok page carries."""
+    script = re.search(r'<script[^>]*id="__UNIVERSAL_DATA_FOR_REHYDRATION__"[^>]*>(.+?)</script>', get(url), re.S)
+    data = json.loads(script[1])["__DEFAULT_SCOPE__"].get(scope) if script else None
+    if not data:
+        raise Unavailable("TikTok page without data")
+    return data
 
 
 def tiktok_listing(limit=30):
-    listing = yt_dlp("-J", "--flat-playlist", "--playlist-end", str(limit), TT_HOME)
-    rows = [r for r in map(tiktok_row, listing.get("entries") or []) if r]
+    result = subprocess.run([sys.executable, "-m", "yt_dlp", "--ignore-config", "--no-cache-dir", "--simulate", "--no-warnings",
+                             "--socket-timeout", "12", "-J", "--flat-playlist", "--playlist-end", str(limit), TT_HOME],
+                            capture_output=True, timeout=75)
+    if result.returncode:
+        raise Unavailable("TikTok: " + result.stderr.decode("utf-8", "replace").strip()[-200:])
+    # Photo posts have no running time and are not videos.
+    rows = [e for e in json.loads(result.stdout).get("entries") or []
+            if re.fullmatch(r"\d{19}", str(e.get("id"))) and e.get("timestamp") and e.get("duration")
+            and str(e.get("uploader_id") or TT_OWNER) == TT_OWNER]
     if not rows:
         raise Unavailable("TikTok returned no posts")
     return rows
 
 
-def tiktok_counts(posts):
-    wanted = {p["id"]: p for p in posts}
-    out = {}
-    try:
-        out = {item["id"]: counts for item, counts, _ in tiktok_listing() if item["id"] in wanted and counts}
-    except (Unavailable, subprocess.TimeoutExpired):
-        pass
-    for key, post in wanted.items():
-        if len(out.get(key, {})) == 2:
-            continue
-        try:
-            row = tiktok_row(yt_dlp("-J", "--no-playlist", post["url"], timeout=40))
-            if row and row[0]["id"] == key:
-                out[key] = {**row[1], **out.get(key, {})}
-        except (Unavailable, subprocess.TimeoutExpired):
-            continue
+def tiktok_posts():
+    out = []
+    for e in tiktok_listing():
+        title = (e.get("title") or e.get("description") or "TikTok").strip().splitlines()[0]
+        covers = [t["url"] for t in e.get("thumbnails") or [] if str(t.get("url", "")).startswith("https://")]
+        out.append({"id": "tt:" + e["id"], "kind": "tiktok", "title": title[:120], "at": kst(e["timestamp"]),
+                    "basis": "published", "url": f"{TT_HOME}/video/{e['id']}", **({"cover": covers[0]} if covers else {})})
     return out
+
+
+def tiktok_counts(posts):
+    """The video page has the full numbers. The listing, rounded to hundreds, is the backup."""
+    out = {}
+    for post in posts:
+        try:
+            item = tiktok_page(post["url"], "webapp.video-detail")["itemInfo"]["itemStruct"]
+            if item["id"] == post["id"][3:] and str(item["author"]["id"]) == TT_OWNER:
+                stats = item.get("statsV2") or item["stats"]
+                out[post["id"]] = {"views": int(stats["playCount"]), "likes": int(stats["diggCount"])}
+        except (Unavailable, OSError, KeyError, ValueError):
+            pass
+    if len(out) < len(posts):
+        for e in tiktok_listing():
+            out.setdefault("tt:" + e["id"], {"views": e.get("view_count"), "likes": e.get("like_count")})
+    return {p["id"]: out[p["id"]] for p in posts if p["id"] in out}
+
+
+def save_cover(url, file):
+    """A cover is decoration. A failed download is not a problem."""
+    if file.exists():
+        return
+    try:
+        with urlopen(Request(url, headers={"User-Agent": AGENT}), timeout=15) as response:
+            body = response.read(3_000_000)
+            if response.headers.get_content_type().startswith("image/"):
+                file.write_bytes(body)
+    except OSError:
+        pass
 
 
 # ---------------------------------------------------------------- Daily followers
@@ -182,32 +196,18 @@ def youtube_followers():
 
 
 def tiktok_followers():
-    html = get(TT_HOME)
-    script = re.search(r'<script[^>]*id="__UNIVERSAL_DATA_FOR_REHYDRATION__"[^>]*>(.+?)</script>', html, re.S)
-    if not script:
-        raise Unavailable("TikTok profile without data")
-    info = json.loads(script[1])["__DEFAULT_SCOPE__"].get("webapp.user-detail", {}).get("userInfo")
-    if not info or str(info["user"]["id"]) != TT_OWNER:
-        raise Unavailable("TikTok profile not returned")
+    info = tiktok_page(TT_HOME, "webapp.user-detail")["userInfo"]
+    if str(info["user"]["id"]) != TT_OWNER:
+        raise Unavailable("TikTok returned another account")
     return int(info["statsV2"]["followerCount"]), "statsV2"
 
 
 def spotify_listeners():
-    html = get(SPOTIFY)
-    texts = [html]
-    for blob in re.findall(r'<script[^>]*type="text/plain"[^>]*>([A-Za-z0-9+/=\s]+)</script>', html):
-        try:
-            texts.append(base64.b64decode(blob).decode("utf-8", "replace"))
-        except ValueError:
-            continue
-    for text in texts:
-        found = {int(n) for n in re.findall(r'"monthlyListeners"\s*:\s*(\d{4,})', text)}
-        if len(found) == 1:
-            return found.pop(), None
-    shown = re.search(r">\s*(\d{1,3}(?:,\d{3})+)\s+monthly listeners", html)
-    if shown:
-        return int(shown[1].replace(",", "")), None
-    raise Unavailable("Spotify page without a full number")
+    # Browsers get an empty app shell. A plain client gets the finished page with the number in it.
+    shown = re.search(r'monthly-listeners-label">([\d,]+) monthly listeners', get(SPOTIFY, {"User-Agent": "rescene-data/1.0"}))
+    if not shown:
+        raise Unavailable("Spotify page without a full number")
+    return int(shown[1].replace(",", "")), None
 
 
 def instagram_followers():
