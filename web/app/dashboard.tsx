@@ -376,7 +376,7 @@ function Board({initial,now,audience,honors,startFirst=false,initialKind='video'
  <div className="tools"><ThemeButton/><LanguagePicker/></div>
  </div></header>
  <main className="bound columns">
- <aside><nav className="panel" aria-label={t('数据分类','Categories','카테고리','カテゴリー')}><List data={monthly} days={Object.fromEntries(dailyKinds.map(k=>[k,days[k].views]))} selected={a.selected?null:view} choose={choose}/></nav></aside>
+ <aside><nav className="panel" aria-label={t('数据分类','Categories','카테고리','カテゴリー')}><List data={monthly} selected={a.selected?null:view} choose={choose}/></nav></aside>
  <div ref={workspace} className="workspace" style={workspaceFloor?{minHeight:workspaceFloor,overflowAnchor:'none'}:undefined}>
  <nav className="mobile-nav" aria-label={t('数据分类','Categories','카테고리','カテゴリー')}>
  <div className="contentNav" role="group" aria-label={t('官方内容','Official posts','공식 콘텐츠','公式投稿')}>
