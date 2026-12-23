@@ -1,16 +1,17 @@
 {
- "updated": "2026-12-24T04:37:44+09:00",
+ "updated": "2026-12-24T04:41:40+09:00",
  "sources": {
   "youtube_posts": {
-   "ok": false,
-   "checked": "2026-12-24T04:37:41+09:00",
-   "detail": "Unavailable: YOUTUBE_API_KEY is not set"
+   "ok": true,
+   "checked": "2026-12-24T04:41:34+09:00",
+   "detail": "150 listed",
+   "last_ok": "2026-12-24T04:41:34+09:00"
   },
   "tiktok_posts": {
    "ok": true,
-   "checked": "2026-12-24T04:37:41+09:00",
+   "checked": "2026-12-24T04:41:37+09:00",
    "detail": "30 listed",
-   "last_ok": "2026-12-24T04:37:41+09:00"
+   "last_ok": "2026-12-24T04:41:37+09:00"
   }
  }
 }
