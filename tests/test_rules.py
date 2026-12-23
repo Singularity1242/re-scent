@@ -33,9 +33,9 @@ class Rules(unittest.TestCase):
         self.assertFalse(core.on_time(p, core.best(p, "views")))
         core.add_reading(p, d + 90, {"views": 7}, "s"); self.assertEqual(core.best(p, "views")["views"], 7)
     def test_gap_reasons_and_no_fill(self):
-        late = post(found="2026-12-25T22:00:00+09:00"); tried = post(tries=4); off = post(); ig = post(kind="instagram")
-        core.explain_gaps([late, tried, off, ig], epoch(AT) + 20000)
-        self.assertEqual([x["missed"] for x in (late, tried, off, ig)], ["found_late", "source_failed", "not_running", "unsupported"])
+        late = post(found="2026-12-25T22:00:00+09:00"); tried = post(tries=4); off = post()
+        core.explain_gaps([late, tried, off], epoch(AT) + 20000)
+        self.assertEqual([x["missed"] for x in (late, tried, off)], ["found_late", "source_failed", "not_running"])
         self.assertIsNone(feed.point(late, "views")["value"])
     def test_merge_keeps_readings(self):
         p = post(readings=[{"t": AT, "views": 1, "src": "s"}]); rows = [p]

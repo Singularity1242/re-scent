@@ -15,8 +15,6 @@ from core import epoch, kst
 YT_CHANNEL = "UCtKtCiaWRz-d3EZn2xd1mdA"
 TT_OWNER = "7322095026471879687"
 TT_HOME = "https://www.tiktok.com/@rescene_official"
-IG_HOME = "https://www.instagram.com/rescene_official/"
-IG_OWNER = "64343094562"
 SPOTIFY = "https://open.spotify.com/artist/5deOsjuFTKrNMJW3rKuL8S"
 AGENT = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
          "(KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36")
@@ -175,6 +173,59 @@ def tiktok_counts(posts):
     return {p["id"]: out[p["id"]] for p in posts if p["id"] in out}
 
 
+# ---------------------------------------------------------------- Instagram
+def graph(path, fields):
+    token = os.environ.get("INSTAGRAM_TOKEN", "").strip()
+    if not token:
+        raise Unavailable("INSTAGRAM_TOKEN is not set")
+    try:
+        return json.loads(get(f"https://graph.facebook.com/{path}?{urlencode({'fields': fields})}",
+                              {"Authorization": "Bearer " + token}))
+    except HTTPError as error:
+        # Only the code is logged. Meta's message can repeat the token.
+        try:
+            reason = json.loads(error.read())["error"]
+            detail = f"code {reason.get('code')}/{reason.get('error_subcode')}"
+        except (ValueError, KeyError, TypeError):
+            detail = f"HTTP {error.code}"
+        raise Unavailable("Instagram API " + detail) from None
+
+
+def instagram_api(fields):
+    """Meta's official way to read another professional account's public figures."""
+    pages = graph("me/accounts", "instagram_business_account").get("data", [])
+    own = next((p["instagram_business_account"]["id"] for p in pages if p.get("instagram_business_account")), None)
+    if not own:
+        raise Unavailable("Instagram: the token sees no linked account")
+    found = graph(own, f"business_discovery.username(rescene_official){{username,{fields}}}")["business_discovery"]
+    if found["username"] != "rescene_official":
+        raise Unavailable("Instagram returned another account")
+    return found
+
+
+def instagram_media(fields):
+    rows = instagram_api(f"media.limit(30){{permalink,{fields}}}").get("media", {}).get("data", [])
+    if not rows:
+        raise Unavailable("Instagram returned no posts")
+    return {"ig:" + re.search(r"/(?:p|reel|tv)/([\w-]+)", r["permalink"])[1]: r for r in rows}
+
+
+def instagram_posts():
+    out = []
+    for key, row in instagram_media("timestamp,media_type,media_url,thumbnail_url").items():
+        at = kst(epoch(row["timestamp"]))
+        kind = "Reel" if "/reel/" in row["permalink"] else "Post"
+        cover = row.get("thumbnail_url") or (row.get("media_url") if row.get("media_type") != "VIDEO" else None)
+        out.append({"id": key, "kind": "instagram", "title": f"RESCENE Instagram {kind} · {at[5:7]}/{at[8:10]} {at[11:16]} KST",
+                    "at": at, "basis": "published", "url": row["permalink"], **({"cover": cover} if cover else {})})
+    return out
+
+
+def instagram_counts(posts):
+    rows = instagram_media("like_count")
+    return {p["id"]: {"likes": rows[p["id"]].get("like_count")} for p in posts if p["id"] in rows}
+
+
 def save_cover(url, file):
     """A cover is decoration. A failed download is not a problem."""
     if file.exists():
@@ -211,23 +262,7 @@ def spotify_listeners():
 
 
 def instagram_followers():
-    problems = []
-    for url, headers in ((IG_HOME, {}),
-                         ("https://www.instagram.com/api/v1/users/web_profile_info/?username=rescene_official",
-                          {"X-IG-App-ID": "936619743392459", "Referer": IG_HOME})):
-        try:
-            text = get(url, headers)
-        except (HTTPError, OSError) as error:
-            problems.append(type(error).__name__ + " " + str(getattr(error, "code", "")))
-            continue
-        if IG_OWNER not in text:
-            problems.append("sign-in page")
-            continue
-        found = {int(n) for n in re.findall(r'"(?:follower_count|edge_followed_by)"\s*:\s*(?:\{"count"\s*:\s*)?(\d+)', text)}
-        if len(found) == 1:
-            return found.pop(), None
-        problems.append("no full number")
-    raise Unavailable("Instagram: " + ", ".join(problems))
+    return int(instagram_api("followers_count")["followers_count"]), None
 
 
 FOLLOWERS = {"youtube": youtube_followers, "tiktok": tiktok_followers,

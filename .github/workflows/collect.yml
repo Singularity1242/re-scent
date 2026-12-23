@@ -27,3 +27,4 @@ jobs:
           python collector/collect.py ${{ inputs.test && '--test' || '' }}
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}

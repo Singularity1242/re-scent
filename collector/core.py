@@ -12,7 +12,6 @@ THREE_HOURS = 10800
 WINDOW = 300          # a reading counts as on time within five minutes of the mark
 FIRST_DAY = "2026-12-01"
 CONTENT = ("video", "shorts", "live", "instagram", "tiktok")
-AUTOMATIC = ("video", "shorts", "live", "tiktok")
 PLATFORMS = ("youtube", "spotify", "instagram", "tiktok")
 
 
@@ -47,7 +46,7 @@ def publish(message):
         return
     def git(*args, check=True):
         return subprocess.run(["git", *args], cwd=ROOT, check=check, capture_output=True, text=True)
-    git("add", "data", "site/data", "site/tiktok")
+    git("add", "data", "site/data", "site/tiktok", "site/instagram")
     if git("diff", "--cached", "--quiet", check=False).returncode == 0:
         return
     git("commit", "-m", message)
@@ -117,9 +116,7 @@ def explain_gaps(posts, now):
         if now <= due(post) + WINDOW or post.get("missed") or \
                 all(best(post, m) for m in needed(post)):
             continue
-        if post["kind"] not in AUTOMATIC:
-            post["missed"] = "unsupported"
-        elif epoch(post["found"]) > due(post) + WINDOW:
+        if epoch(post["found"]) > due(post) + WINDOW:
             post["missed"] = "found_late"
         else:
             post["missed"] = "source_failed" if post.get("tries") else "not_running"

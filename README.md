@@ -7,6 +7,7 @@ RESCENE 非官方、非营利的数据记录站。全部在 GitHub 上自动运�
 | 内容 | 怎么记 |
 |---|---|
 | 长视频、Shorts、直播、TikTok | 发布（直播为开播）满 3 小时读一次播放和点赞，之后不再追踪 |
+| Instagram | 同样满 3 小时读一次，只记点赞 |
 | 找新作品 | 每天 9 次，算出满 3 小时的时刻，提前等着 |
 | 读数时间 | 提前 1 分钟留底，到点读一次，失败才在 2 分钟内重试，选最接近的 |
 | 错过 | 留空并写明原因，不估算、不用后来的数字补 |
@@ -24,4 +25,4 @@ RESCENE 非官方、非营利的数据记录站。全部在 GitHub 上自动运�
 
 ## 密钥
 
-放在 Settings → Secrets and variables → Actions：`YOUTUBE_API_KEY` 必需，`NAVER_CLIENT_ID` 和 `NAVER_CLIENT_SECRET` 可选。Naver 现在藏着，数据还在；有了密钥，把 `web/lib/pulse/model.ts` 里 `hiddenKinds` 的 `naver` 去掉再打包就会显示。
+放在 Settings → Secrets and variables → Actions：`YOUTUBE_API_KEY` 和 `INSTAGRAM_TOKEN`（Meta 系统用户 reader 的密钥，只有读取权限）必需，`NAVER_CLIENT_ID` 和 `NAVER_CLIENT_SECRET` 可选。Naver 现在藏着，数据还在；有了密钥，把 `web/lib/pulse/model.ts` 里 `hiddenKinds` 的 `naver` 去掉再打包就会显示。

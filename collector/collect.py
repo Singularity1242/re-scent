@@ -8,7 +8,7 @@ import time
 
 import feed
 import sources
-from core import AUTOMATIC, FIRST_DAY, ROOT, WINDOW, add_reading, attempt, due, explain_gaps, kst, load, merge, publish, save, settled
+from core import FIRST_DAY, ROOT, WINDOW, add_reading, attempt, due, explain_gaps, kst, load, merge, publish, save, settled
 
 HORIZON = 190 * 60
 OFFSETS = (-60, 0, 60, 120)     # a safety read, the mark itself, then two retries only if needed
@@ -16,18 +16,21 @@ OFFSETS = (-60, 0, 60, 120)     # a safety read, the mark itself, then two retri
 
 def discover(posts, status):
     for name, listing in (("youtube_posts", lambda: sources.youtube_posts({p["id"]: p for p in posts})),
-                          ("tiktok_posts", sources.tiktok_posts)):
+                          ("tiktok_posts", sources.tiktok_posts),
+                          ("instagram_posts", sources.instagram_posts)):
         found = attempt(status, name, listing, lambda rows: f"{len(rows)} listed")
         for item in found or []:
             cover = item.pop("cover", None)
             if cover and item["at"][:10] >= FIRST_DAY:
-                sources.save_cover(cover, ROOT / "site/tiktok" / (item["id"][3:] + ".webp"))
+                folder, suffix = ("instagram", ".jpg") if item["kind"] == "instagram" else ("tiktok", ".webp")
+                sources.save_cover(cover, ROOT / "site" / folder / (item["id"][3:] + suffix))
         merge(posts, found or [], time.time())
 
 
 def read(posts, status):
     for name, prefix, reader in (("youtube_counts", "yt:", sources.youtube_counts),
-                                 ("tiktok_counts", "tt:", sources.tiktok_counts)):
+                                 ("tiktok_counts", "tt:", sources.tiktok_counts),
+                                 ("instagram_counts", "ig:", sources.instagram_counts)):
         batch = [p for p in posts if p["id"].startswith(prefix)]
         if not batch:
             continue
@@ -65,7 +68,8 @@ def store(posts, status):
 def check():
     """Read the newest posts now, only to see that the numbers arrive. Nothing is recorded."""
     posts = load("data/posts.json", [])
-    for reader, prefix in ((sources.youtube_counts, "yt:"), (sources.tiktok_counts, "tt:")):
+    for reader, prefix in ((sources.youtube_counts, "yt:"), (sources.tiktok_counts, "tt:"),
+                           (sources.instagram_counts, "ig:")):
         print(attempt({}, "check " + prefix, lambda: reader([p for p in posts if p["id"].startswith(prefix)][-4:])))
 
 
@@ -76,7 +80,7 @@ def main():
         discover(posts, status)
         store(posts, status)
         now = time.time()
-        queue = sorted((p for p in posts if p["kind"] in AUTOMATIC and not settled(p)
+        queue = sorted((p for p in posts if not settled(p)
                         and now < due(p) + WINDOW and due(p) < end), key=due)
         if not queue:
             return
