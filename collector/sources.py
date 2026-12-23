@@ -240,7 +240,7 @@ def month_run(kind, source, last, days):
     expected = [(date.fromisoformat(first) + timedelta(i)).isoformat()
                 for i in range((date.fromisoformat(last) - date.fromisoformat(first)).days + 1)]
     if [d for d, _ in days] != expected or not all(0 <= v <= 100 for _, v in days):
-        raise Unavailable(f"{kind}: incomplete month")
+        raise Unavailable(f"{kind}: {last} is not out yet, newest finished day {days[-1][0] if days else None}")
     return {"kind": kind, "region": "KR", "terms": TERMS, "first": first, "last": last,
             "source": source, "reviewed": kst(time.time()), "days": [list(d) for d in days]}
 
