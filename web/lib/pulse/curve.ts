@@ -3,32 +3,15 @@
 // on each interval stay between the actual endpoint values.
 export type XY={x:number,y:number}
 
-// A sidebar line spans just 70 SVG units. Average nearby points within
-// one uninterrupted run, then draw at most ten smooth intervals.
-export function sparkTrend(points:XY[]){
- if(points.length<3)return points
- const start=points[0].x,span=points.at(-1)!.x-start
- const intervals=Math.max(1,Math.round(span/7))
- if(points.length<=intervals+1)return points
- const spacing=span/intervals
- return Array.from({length:intervals+1},(_,i)=>{
-  const x=start+i*spacing
-  let sum=0,weight=0
-  for(const p of points){
-   const w=Math.max(0,1-Math.abs(p.x-x)/spacing)
-   sum+=p.y*w
-   weight+=w
-  }
-  return {x,y:sum/weight}
- })
-}
-
-// Each sidebar line fills its own height so its ups and downs show. A series
-// that moves less than 30% of its peak stays proportionally flatter.
+// The main chart's shape, slightly calmer: zero at the bottom, the series' own
+// peak at the top. Longer runs blend each day a little with its neighbours.
 export function fitSpark(runs:XY[][]){
- const values=runs.flat().map(p=>p.y),high=Math.max(...values),low=Math.min(...values)
- const range=Math.max(high-low,high*.3,1),middle=(high+low)/2
- return runs.map(run=>run.map(p=>({x:p.x,y:16-24*(p.y-middle)/range})))
+ const calm=runs.map(run=>run.length<8?run:run.map((p,i)=>{
+  const a=run[i-1]??p,b=run[i+1]??p
+  return {x:p.x,y:(a.y+2*p.y+b.y)/4}
+ }))
+ const high=Math.max(1,...calm.flat().map(p=>p.y))
+ return calm.map(run=>run.map(p=>({x:p.x,y:29-26*p.y/high})))
 }
 
 export function dayCurve(points:XY[]){

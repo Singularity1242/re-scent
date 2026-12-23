@@ -4,7 +4,7 @@ import {asset} from '@/lib/base'
 import {isReel} from '@/lib/pulse/groups'
 import {validCount,type audienceScale} from '@/lib/pulse/chart-scale'
 import {monthAxis} from '@/lib/pulse/scroll'
-import {dayCurve,fitSpark,sparkTrend} from '@/lib/pulse/curve'
+import {dayCurve,fitSpark} from '@/lib/pulse/curve'
 import Remine from './remine'
 import {usePlotScroll,type BrowseProps} from './plot-scroll'
 import {useImperativeHandle,useState,useId, type CSSProperties} from 'react'
@@ -94,7 +94,7 @@ function Spark({rows,kind}:{rows:Point[],kind:Kind}){
   t('3 小时播放量','3-hour views','3시간 조회수','3時間後の再生数')
  const range=md(rows[first].at)+(first===last?'':'–'+md(rows[last].at))
  const pathPoints=isSearch(kind)?points.flatMap((p,i)=>i&&dayAt(samples[i].at)-dayAt(samples[i-1].at)!==DAY?[null,p]:[p]):points
- const runs=fitSpark(segments(pathPoints).map(sparkTrend))
+ const runs=fitSpark(segments(pathPoints))
  return <svg className="spark" viewBox="0 0 76 32" aria-hidden="true">
   <title>{label+' · '+range+' KST'}</title>
   <rect width="76" height="32" fill="transparent"/>
