@@ -11,17 +11,10 @@ export function isReel(p:Point):boolean {
 const chronological=(a:Point,b:Point)=>a.at.localeCompare(b.at)||a.id.localeCompare(b.id)
 const usable=(p:Point)=>p.value!=null&&!p.pending&&!p.conflict&&!p.conflictTime&&!p.removed
 
-// One rule everywhere: on-time readings are averaged on their own. Approximate
-// readings are only averaged when there is no on-time reading, and say so.
+// Every reading on file counts the same.
 export function average(rows:Point[]){
  const read=rows.filter(usable)
- const onTime=read.filter(p=>!p.approximate)
- const used=onTime.length?onTime:read
- return {
-  count:used.length,
-  mean:used.length?used.reduce((sum,p)=>sum+p.value!,0)/used.length:null,
-  approximate:!onTime.length&&read.length>0
- }
+ return {count:read.length,mean:read.length?read.reduce((sum,p)=>sum+p.value!,0)/read.length:null}
 }
 
 // Display only. Each post keeps its own release time, target and reading.
@@ -40,8 +33,8 @@ export function groupByDay(views:Point[],likes:Point[]):{views:Point[],likes:Poi
   if(members.length===1){outViews.push(members[0]);outLikes.push(reactions[0]);continue}
   const id='day:'+day
   const combine=(rows:Point[]):Point=>{
-   const {mean,approximate}=average(rows)
-   return {id,at:members[0].at,label:String(members.length),source:'',reviewed:'',value:mean,approximate,members:members.length}
+   const {mean}=average(rows)
+   return {id,at:members[0].at,label:String(members.length),source:'',reviewed:'',value:mean,members:members.length}
   }
   groups.set(id,members)
   const sampled=members.filter((p,i)=>usable(p)||usable(reactions[i])).length

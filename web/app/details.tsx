@@ -70,14 +70,6 @@ export function RecordDetails({kind,p,views:originalViews,likes,now,likesOnly=fa
  const actualTimes=target&&((viewTime&&viewTime!==target)||(likeTime&&likeTime!==target))
  const modes=[sampleMode(views),sampleMode(likes)]
  const sources=!item&&p.source?[p.source]:[]
- const counters=[...new Set([views,likes].flatMap(row=>{
-  if(!item||row?.value==null||!row.source||row.source===item.url)return []
-  try{
-   const link=new URL(row.source)
-   if(link.protocol!=='https:'||link.username||link.password)return []
-   return [link.href]
-  }catch{return []}
- }))]
  const missing=views?.value==null&&likes?.value==null
  const photo=kind==='instagram'&&!isReel(p)
  const korea=t('韩国','Korea','한국','韓国')
@@ -102,7 +94,6 @@ export function RecordDetails({kind,p,views:originalViews,likes,now,likesOnly=fa
   {p.repostOf&&<div><span>{t('发布类型','Post type','게시 유형','投稿の種類')}</span><b>{t('重新发布','Reposted','재게시','再投稿')}</b></div>}
   {target&&<div><span>{t('满 3 小时','3h mark','3시간 시점','3時間後')}</span><b>{longTime(target)}</b></div>}
  {modes.includes('within_20m')?<div><span>{t('采样范围','Window','측정 범위','計測範囲')}</span><b>{t('3 小时 ±20 分钟','3 h ±20 min','3시간 ±20분','3時間 ±20分')}</b></div>:modes.includes('within_5m')&&<div><span>{t('采样范围','Window','측정 범위','計測範囲')}</span><b>{t('3 小时 ±5 分钟','3 h ±5 min','3시간 ±5분','3時間 ±5分')}</b></div>}
- {modes.includes('reference')&&<div><span>{t('采样类型','Sample type','측정 유형','計測区分')}</span><b>{t('近似 · 不计入准时平均','Approximate · excluded from averages','근사치 · 평균 제외','近似値 · 平均に含めない')}</b></div>}
  {actualTimes&&viewTime&&<div><span>{viewTime===likeTime?
   t('实际采样','Sampled','실측 시각','実測時刻'):photo?
   t('浏览采样','Views sampled','조회 수 측정','閲覧数の計測'):t('播放采样','Plays sampled','재생 수 측정','再生数の計測')
@@ -117,10 +108,6 @@ export function RecordDetails({kind,p,views:originalViews,likes,now,likesOnly=fa
  {item&&missing&&p.missed&&<p>{t('没有读到：','No reading: ','미측정: ','未計測：')+missedText(p.missed,t)}</p>}
  {p.run&&<p>{t('100 是该平台本次查询的最高日指数。出现新高后，之前的指数可能随之调整。','100 marks the peak in this query. A new peak may rescale earlier values.','이번 조회의 일별 최고 지수가 100입니다. 최고치가 바뀌면 이전 값도 조정될 수 있습니다.','今回の検索期間の最高値を100とします。最高値が変わると過去の指数も変動することがあります。')}</p>}
 
- {counters.length>0&&<div className="readingSources">
-  <span>{t('采样来源','Count source','측정 출처','計測元')}</span>
-  {counters.map(s=><a key={s} href={s} target="_blank" rel="noreferrer">{urlName(s)}</a>)}
- </div>}
  <div className="actionlinks">
  {item&&<a href={item.url} target="_blank" rel="noreferrer"><Link2 size={17}/>{t('官方原帖','Original post','공식 원문','公式投稿')}</a>}
  {sources.map(s=><a key={s} href={s} target="_blank" rel="noreferrer"><Database size={16}/>{urlName(s)}</a>)}
@@ -167,10 +154,10 @@ export function About({kind}:{kind:Kind}){
    'We track total views and likes. For premieres and live streams, the clock starts when they actually begin.',
    '누적 조회 수와 좋아요 수를 기록합니다. 최초 공개와 라이브는 실제 시작 시각부터 계산합니다.',
    '累計再生数と高評価数を記録します。プレミア公開とライブ配信は実際の開始時刻が起点です。')
- }{t('以发布满 3 小时为准，在前后 5 分钟内读数，选最接近的一次。错过就留空，不估算。偏差超过 5 分钟的早期数据会在作品详情里注明，不与准时数据一起平均。',
-   ' We read within ±5 minutes of the 3-hour mark and keep the closest reading. Missed readings stay blank. Early figures outside that window are noted in the post details and are never averaged with on-time readings.',
-   ' 공개 3시간 시점의 전후 5분 안에 측정해 가장 가까운 값을 사용합니다. 놓친 값은 비워 두며, 범위를 벗어난 초기 값은 게시물 상세에 표시하고 평균에 섞지 않습니다.',
-   '公開3時間後の前後5分以内に計測し、最も近い値を使います。逃した値は空欄のままとし、範囲外の初期データは投稿の詳細に明記し、平均に含めません。')}</p></section></div>
+ }{t('以发布满 3 小时为准，在前后 5 分钟内读数，选最接近的一次。错过就留空，不估算。2027 年以前的数据是后来整理的，部分为近似值，也有缺漏。',
+   ' We read within ±5 minutes of the 3-hour mark and keep the closest reading. Missed readings stay blank. Figures from before 2027 were compiled afterwards. Some are approximate and some are missing.',
+   ' 공개 3시간 시점의 전후 5분 안에 측정해 가장 가까운 값을 사용합니다. 놓친 값은 비워 두며, 2027년 이전 수치는 나중에 정리한 것으로 일부는 근사치이며 누락도 있습니다.',
+   '公開3時間後の前後5分以内に計測し、最も近い値を使います。逃した値は空欄のままとし、2027年より前の数値は後からまとめたもので、一部は概算で、欠けているものもあります。')}</p></section></div>
  <div><Hourglass/><section><h3>{t('为什么选 3 小时？','Why 3 hours?','왜 3시간인가요?','なぜ3時間？')}</h3><p>{t(
   '3 小时给观众留出了观看和互动的时间，也方便比较不同作品的早期热度。这些数字不代表作品的最终表现。',
   'Three hours gives people time to watch and interact. It lets us compare early interest across releases. Long-term performance may differ.',

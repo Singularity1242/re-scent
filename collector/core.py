@@ -84,11 +84,11 @@ def needed(post):
 def best(post, metric):
     """The reading closest to the three-hour mark. An earlier one wins a tie."""
     rows = [r for r in post.get("readings", []) if isinstance(r.get(metric), int)]
-    return min(rows, key=lambda r: (abs(epoch(r["t"]) - due(post)), epoch(r["t"])), default=None)
+    return min(rows, key=lambda r: (bool(r.get("estimate")), abs(epoch(r["t"]) - due(post)), epoch(r["t"])), default=None)
 
 
 def on_time(post, reading):
-    return reading is not None and abs(epoch(reading["t"]) - due(post)) <= WINDOW
+    return reading is not None and not reading.get("estimate") and abs(epoch(reading["t"]) - due(post)) <= WINDOW
 
 
 def settled(post):

@@ -88,9 +88,9 @@
     "id": "yt:1q7Z_Y1x8hs",
     "at": "2026-12-01T17:00:26+09:00",
     "label": "😉🫦",
-    "value": null,
+    "value": 87211,
     "source": "https://www.youtube.com/watch?v=1q7Z_Y1x8hs",
-    "reviewed": "2026-12-22T06:17:32+09:00",
+    "reviewed": "2026-12-01T20:00:26+09:00",
     "item": {
      "kind": "shorts",
      "url": "https://www.youtube.com/watch?v=1q7Z_Y1x8hs",
@@ -101,7 +101,8 @@
      "source": "https://www.youtube.com/watch?v=1q7Z_Y1x8hs",
      "reviewed": "2026-12-22T06:17:32+09:00"
     },
-    "missed": "archive"
+    "observed": "2026-12-01T20:00:26+09:00",
+    "approximate": true
    },
    {
     "id": "yt:bwwaV0vdYKs",
@@ -167,9 +168,9 @@
     "id": "yt:hwnNIMlVd7M",
     "at": "2026-12-05T23:30:24+09:00",
     "label": "2026 AAA 🏆🖤",
-    "value": null,
+    "value": 101439,
     "source": "https://www.youtube.com/watch?v=hwnNIMlVd7M",
-    "reviewed": "2026-12-22T06:17:32+09:00",
+    "reviewed": "2026-12-06T02:30:24+09:00",
     "item": {
      "kind": "shorts",
      "url": "https://www.youtube.com/watch?v=hwnNIMlVd7M",
@@ -180,15 +181,16 @@
      "source": "https://www.youtube.com/watch?v=hwnNIMlVd7M",
      "reviewed": "2026-12-22T06:17:32+09:00"
     },
-    "missed": "archive"
+    "observed": "2026-12-06T02:30:24+09:00",
+    "approximate": true
    },
    {
     "id": "yt:4dwVI_fg3AM",
     "at": "2026-12-06T20:00:38+09:00",
     "label": "고양이 귀여워하는 중",
-    "value": null,
+    "value": 85682,
     "source": "https://www.youtube.com/watch?v=4dwVI_fg3AM",
-    "reviewed": "2026-12-22T06:17:32+09:00",
+    "reviewed": "2026-12-06T23:00:38+09:00",
     "item": {
      "kind": "shorts",
      "url": "https://www.youtube.com/watch?v=4dwVI_fg3AM",
@@ -199,15 +201,16 @@
      "source": "https://www.youtube.com/watch?v=4dwVI_fg3AM",
      "reviewed": "2026-12-22T06:17:32+09:00"
     },
-    "missed": "archive"
+    "observed": "2026-12-06T23:00:38+09:00",
+    "approximate": true
    },
    {
     "id": "yt:G8KE4M_4K1Q",
     "at": "2026-12-07T15:00:30+09:00",
     "label": "다 죽자 등장",
-    "value": null,
+    "value": 239388,
     "source": "https://www.youtube.com/watch?v=G8KE4M_4K1Q",
-    "reviewed": "2026-12-22T06:17:32+09:00",
+    "reviewed": "2026-12-07T18:00:30+09:00",
     "item": {
      "kind": "shorts",
      "url": "https://www.youtube.com/watch?v=G8KE4M_4K1Q",
@@ -218,15 +221,16 @@
      "source": "https://www.youtube.com/watch?v=G8KE4M_4K1Q",
      "reviewed": "2026-12-22T06:17:32+09:00"
     },
-    "missed": "archive"
+    "observed": "2026-12-07T18:00:30+09:00",
+    "approximate": true
    },
    {
     "id": "yt:7fEpAXQTJQU",
     "at": "2026-12-08T15:00:05+09:00",
     "label": "나를 부르는 echo🔊 ꒰ 𝐖𝐢𝐭𝐡 ꒱ 나니와단시 선배님",
-    "value": null,
+    "value": 28058,
     "source": "https://www.youtube.com/watch?v=7fEpAXQTJQU",
-    "reviewed": "2026-12-22T06:17:32+09:00",
+    "reviewed": "2026-12-08T18:00:05+09:00",
     "item": {
      "kind": "shorts",
      "url": "https://www.youtube.com/watch?v=7fEpAXQTJQU",
@@ -237,15 +241,16 @@
      "source": "https://www.youtube.com/watch?v=7fEpAXQTJQU",
      "reviewed": "2026-12-22T06:17:32+09:00"
     },
-    "missed": "archive"
+    "observed": "2026-12-08T18:00:05+09:00",
+    "approximate": true
    },
    {
     "id": "yt:Kf0VZlp7Mg4",
     "at": "2026-12-08T16:00:13+09:00",
     "label": "같이 한번 해볼래",
-    "value": null,
+    "value": 67219,
     "source": "https://www.youtube.com/watch?v=Kf0VZlp7Mg4",
-    "reviewed": "2026-12-22T06:17:32+09:00",
+    "reviewed": "2026-12-08T19:00:13+09:00",
     "item": {
      "kind": "shorts",
      "url": "https://www.youtube.com/watch?v=Kf0VZlp7Mg4",
@@ -256,15 +261,16 @@
      "source": "https://www.youtube.com/watch?v=Kf0VZlp7Mg4",
      "reviewed": "2026-12-22T06:17:32+09:00"
     },
-    "missed": "archive"
+    "observed": "2026-12-08T19:00:13+09:00",
+    "approximate": true
    },
    {
     "id": "yt:KDNx-drjXfs",
     "at": "2026-12-08T17:00:04+09:00",
     "label": "천송이가 랩을 한다 쏭쏭쏭",
-    "value": null,
+    "value": 160207,
     "source": "https://www.youtube.com/watch?v=KDNx-drjXfs",
-    "reviewed": "2026-12-22T06:17:32+09:00",
+    "reviewed": "2026-12-08T20:00:04+09:00",
     "item": {
      "kind": "shorts",
      "url": "https://www.youtube.com/watch?v=KDNx-drjXfs",
@@ -275,15 +281,16 @@
      "source": "https://www.youtube.com/watch?v=KDNx-drjXfs",
      "reviewed": "2026-12-22T06:17:32+09:00"
     },
-    "missed": "archive"
+    "observed": "2026-12-08T20:00:04+09:00",
+    "approximate": true
    },
    {
     "id": "yt:3A3PWhhcskQ",
     "at": "2026-12-09T15:00:22+09:00",
     "label": "#채령 선배님에게 빠져들지 Do you? @ITZY",
-    "value": null,
+    "value": 119335,
     "source": "https://www.youtube.com/watch?v=3A3PWhhcskQ",
-    "reviewed": "2026-12-22T06:17:32+09:00",
+    "reviewed": "2026-12-09T18:00:22+09:00",
     "item": {
      "kind": "shorts",
      "url": "https://www.youtube.com/watch?v=3A3PWhhcskQ",
@@ -294,15 +301,16 @@
      "source": "https://www.youtube.com/watch?v=3A3PWhhcskQ",
      "reviewed": "2026-12-22T06:17:32+09:00"
     },
-    "missed": "archive"
+    "observed": "2026-12-09T18:00:22+09:00",
+    "approximate": true
    },
    {
     "id": "yt:cX3eRXa0hlU",
     "at": "2026-12-09T16:00:38+09:00",
     "label": "잡아먹을지도 몰라요 @plave_official",
-    "value": null,
+    "value": 72103,
     "source": "https://www.youtube.com/watch?v=cX3eRXa0hlU",
-    "reviewed": "2026-12-22T06:17:32+09:00",
+    "reviewed": "2026-12-09T19:00:38+09:00",
     "item": {
      "kind": "shorts",
      "url": "https://www.youtube.com/watch?v=cX3eRXa0hlU",
@@ -313,15 +321,16 @@
      "source": "https://www.youtube.com/watch?v=cX3eRXa0hlU",
      "reviewed": "2026-12-22T06:17:32+09:00"
     },
-    "missed": "archive"
+    "observed": "2026-12-09T19:00:38+09:00",
+    "approximate": true
    },
    {
     "id": "yt:A70Yepo5zik",
     "at": "2026-12-09T17:00:29+09:00",
     "label": "나를 부르는 echo🔊 ꒰ 𝐖𝐢𝐭𝐡 ꒱ #TAEHYUN",
-    "value": null,
+    "value": 45472,
     "source": "https://www.youtube.com/watch?v=A70Yepo5zik",
-    "reviewed": "2026-12-22T06:17:32+09:00",
+    "reviewed": "2026-12-09T20:00:29+09:00",
     "item": {
      "kind": "shorts",
      "url": "https://www.youtube.com/watch?v=A70Yepo5zik",
@@ -332,7 +341,8 @@
      "source": "https://www.youtube.com/watch?v=A70Yepo5zik",
      "reviewed": "2026-12-22T06:17:32+09:00"
     },
-    "missed": "archive"
+    "observed": "2026-12-09T20:00:29+09:00",
+    "approximate": true
    },
    {
     "id": "yt:hPJZIP1EqGA",
@@ -358,9 +368,9 @@
     "id": "yt:PmuWOo5T_TI",
     "at": "2026-12-11T16:00:23+09:00",
     "label": "멋진 막내들 😎🕺",
-    "value": null,
+    "value": 92504,
     "source": "https://www.youtube.com/watch?v=PmuWOo5T_TI",
-    "reviewed": "2026-12-22T06:17:32+09:00",
+    "reviewed": "2026-12-11T19:00:23+09:00",
     "item": {
      "kind": "shorts",
      "url": "https://www.youtube.com/watch?v=PmuWOo5T_TI",
@@ -371,7 +381,8 @@
      "source": "https://www.youtube.com/watch?v=PmuWOo5T_TI",
      "reviewed": "2026-12-22T06:17:32+09:00"
     },
-    "missed": "archive"
+    "observed": "2026-12-11T19:00:23+09:00",
+    "approximate": true
    },
    {
     "id": "yt:R04wVKEFu_I",
@@ -497,9 +508,9 @@
     "id": "yt:ATkhLzmAyLw",
     "at": "2026-12-15T17:00:39+09:00",
     "label": "#방찬 #창빈 선배님에게 빠져들지 Do you? @StrayKids",
-    "value": null,
+    "value": 56228,
     "source": "https://www.youtube.com/watch?v=ATkhLzmAyLw",
-    "reviewed": "2026-12-22T06:15:08+09:00",
+    "reviewed": "2026-12-15T20:00:39+09:00",
     "item": {
      "kind": "shorts",
      "url": "https://www.youtube.com/watch?v=ATkhLzmAyLw",
@@ -510,7 +521,8 @@
      "source": "https://www.youtube.com/watch?v=ATkhLzmAyLw",
      "reviewed": "2026-12-22T06:15:08+09:00"
     },
-    "missed": "archive"
+    "observed": "2026-12-15T20:00:39+09:00",
+    "approximate": true
    },
    {
     "id": "yt:TrUHLIy1nN4",
@@ -636,9 +648,9 @@
     "id": "yt:fb4xQkiElhs",
     "at": "2026-12-23T17:00:00+09:00",
     "label": "RESCENE Shorts · 12/23 17:00 KST",
-    "value": null,
+    "value": 181234,
     "source": "https://www.youtube.com/watch?v=fb4xQkiElhs",
-    "reviewed": "2026-12-23T17:39:50+09:00",
+    "reviewed": "2026-12-23T20:00:00+09:00",
     "item": {
      "kind": "shorts",
      "url": "https://www.youtube.com/watch?v=fb4xQkiElhs",
@@ -649,15 +661,16 @@
      "source": "https://www.youtube.com/watch?v=fb4xQkiElhs",
      "reviewed": "2026-12-23T17:39:50+09:00"
     },
-    "missed": "archive"
+    "observed": "2026-12-23T20:00:00+09:00",
+    "approximate": true
    },
    {
     "id": "yt:4tA-fY4EyNw",
     "at": "2026-12-23T17:30:10+09:00",
     "label": "RESCENE Shorts · 12/23 17:30 KST",
-    "value": null,
+    "value": 99288,
     "source": "https://www.youtube.com/watch?v=4tA-fY4EyNw",
-    "reviewed": "2026-12-23T17:39:50+09:00",
+    "reviewed": "2026-12-23T20:30:10+09:00",
     "item": {
      "kind": "shorts",
      "url": "https://www.youtube.com/watch?v=4tA-fY4EyNw",
@@ -668,15 +681,16 @@
      "source": "https://www.youtube.com/watch?v=4tA-fY4EyNw",
      "reviewed": "2026-12-23T17:39:50+09:00"
     },
-    "missed": "not_running"
+    "observed": "2026-12-23T20:30:10+09:00",
+    "approximate": true
    },
    {
     "id": "yt:1WYw1CKocoM",
     "at": "2026-12-23T18:00:25+09:00",
     "label": "RESCENE Shorts · 12/23 18:00 KST",
-    "value": null,
+    "value": 80181,
     "source": "https://www.youtube.com/watch?v=1WYw1CKocoM",
-    "reviewed": "2026-12-23T18:39:46+09:00",
+    "reviewed": "2026-12-23T21:00:25+09:00",
     "item": {
      "kind": "shorts",
      "url": "https://www.youtube.com/watch?v=1WYw1CKocoM",
@@ -687,7 +701,8 @@
      "source": "https://www.youtube.com/watch?v=1WYw1CKocoM",
      "reviewed": "2026-12-23T18:39:46+09:00"
     },
-    "missed": "archive"
+    "observed": "2026-12-23T21:00:25+09:00",
+    "approximate": true
    }
   ],
   "live": [

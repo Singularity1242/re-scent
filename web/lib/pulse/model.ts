@@ -90,7 +90,7 @@ export function materialize(all:Observation[]):Data{
 }
 export function difference(data:Point[],i:number){
  const prev=data[i-1],cur=data[i]
- if(!prev||prev.value==null||cur?.value==null||prev.at===cur.at||prev.approximate||cur.approximate)return null
+ if(!prev||prev.value==null||cur?.value==null||prev.at===cur.at)return null
  if(cur.run&&(cur.at.slice(0,7)!==prev.at.slice(0,7)||dayAt(cur.at)-dayAt(prev.at)!==DAY))return null
  return {delta:cur.value-prev.value,rate:prev.value?(cur.value-prev.value)/prev.value*100:null,prev}
 }

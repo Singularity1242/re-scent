@@ -28,6 +28,10 @@ class Rules(unittest.TestCase):
         core.add_reading(p, d - 60, {"views": 5, "likes": 2}, "s"); core.add_reading(p, d, {"views": 6}, "s")
         self.assertEqual((core.best(p, "views")["views"], core.best(p, "likes")["likes"]), (6, 2))
         self.assertFalse(core.settled(p))
+    def test_real_reading_beats_estimate(self):
+        p = post(); d = core.due(p); p["readings"] = [{"t": kst(d), "views": 5, "src": "s", "estimate": True}]
+        self.assertFalse(core.on_time(p, core.best(p, "views")))
+        core.add_reading(p, d + 90, {"views": 7}, "s"); self.assertEqual(core.best(p, "views")["views"], 7)
     def test_gap_reasons_and_no_fill(self):
         late = post(found="2026-12-25T22:00:00+09:00"); tried = post(tries=4); off = post(); ig = post(kind="instagram")
         core.explain_gaps([late, tried, off, ig], epoch(AT) + 20000)

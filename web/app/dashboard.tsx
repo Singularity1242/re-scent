@@ -41,7 +41,7 @@ const num=(v?:number|null)=>v==null?'—':fmt(v)
 function LedgerValue({point,likes=false}:{point?:Point,likes?:boolean}){
  const {t}=useLocale()
  const absent=point?.value==null
- const hint=absent?t('缺测','No data','기록 없음','記録なし'):point?.approximate?t('近似值，不计入准时平均','Approximate, excluded from on-time averages','근사치, 정시 평균에서 제외','近似値。定刻の平均には含めません'):undefined
+ const hint=absent?t('缺测','No data','기록 없음','記録なし'):undefined
  return <strong className={likes?'reaction':undefined} data-absent={absent||undefined} title={hint} aria-label={hint}>
   {num(point?.value)}
  </strong>
@@ -480,7 +480,7 @@ function Board({initial,now,audience,honors,startFirst=false,initialKind='video'
  </>}
  <footer className={achievements?'honorFooter':undefined}>
  {!achievements&&!a.selected&&<>
- {brand?<div className="footerSource brandFooter"><span>{t('韩国企业评判研究所','Korea Corporate Reputation Research Institute','한국기업평판연구소','韓国企業評判研究所')}</span></div>:<div className="footerSource"><span>{search?t('数据来源','Source','출처','出典'):t('官方账号','Official account','공식 계정','公式アカウント')}</span><a href={search?(samples.at(-1)?.source||preset.home):preset.home} target="_blank" rel="noreferrer">{search?preset.name:note}</a>
+ {brand?<div className="footerSource brandFooter"><a href="https://kbri.co.kr/contents/analysis_1.php" target="_blank" rel="noreferrer">{t('韩国企业评判研究所','Korea Corporate Reputation Research Institute','한국기업평판연구소','韓国企業評判研究所')}</a></div>:<div className="footerSource"><span>{search?t('数据来源','Source','출처','出典'):t('官方账号','Official account','공식 계정','公式アカウント')}</span><a href={search?(samples.at(-1)?.source||preset.home):preset.home} target="_blank" rel="noreferrer">{search?preset.name:note}</a>
  {current?.item&&<><span>·</span><a href={current.item.url} target="_blank" rel="noreferrer">{t('原帖','Original','원문','元投稿')}</a></>}</div>}
  <button type="button" className="infoLink" aria-haspopup="dialog" onClick={()=>show('info')}><Mark k={view}/>{t('统计说明','Method','집계 기준','集計方法')}</button>
  </>}
