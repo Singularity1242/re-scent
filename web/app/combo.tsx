@@ -86,10 +86,10 @@ export default function Combo({events,focused,paging,overview,showOverview,likes
  const focusPad=Math.max(28,focusText.length*4.4+3)
  const focusVisibility=edgeOpacity(cx(selected),focusPad)
  // The figure is the view count, so it follows the views bar.
- const both=focus?.views!=null&&focus.likes!=null
+ const both=!likesOnly&&(focus?.views!=null||focus?.likes!=null)
  const high=dense||both     // narrow slots: the figure goes to the top, clear of the neighbours
  const pair=barLayout(step,small)
- const focusX=cx(selected)-(both?(pair.gap+pair.width)/2:0)
+ const focusX=cx(selected)+(both?(pair.gap+pair.width)/2*(focus?.views==null?1:-1):0)
  const share=compact&&current?likeShare(current.value,hearts[selected]):null
  return <div className="pulse-combo">
  {!empty&&!likesOnly&&<div className="pc-legend"><span><i/>{word}</span><span><i/>{likesWord}</span>{(!overview||!compact)&&<span className="pc-rate">{shareWord}{compact?' '+shareText(share):''}</span>}</div>}
@@ -116,7 +116,8 @@ export default function Combo({events,focused,paging,overview,showOverview,likes
    const bar=bars[i]
    const h=bar.height*(base-top),b=bar.fill*(base-top)
    const power=emphasis(i)
-   const single=v==null||l==null
+   // A missing like count leaves its place empty. The views bar keeps its width and position.
+   const single=likesOnly||v==null&&l==null
    const available=slot?.width??step
    const {width:col,gap,narrow:thin}=barLayout(available,small)
    const w=likesOnly?Math.min(small?30:50,available*.54):thin&&single?Math.min(available*.5,col*1.5):col
@@ -138,8 +139,8 @@ export default function Combo({events,focused,paging,overview,showOverview,likes
      {missing?((dense||available<15)&&!waiting||active&&listingText?null:<text x={x} y={(base+top)/2} textAnchor="middle">{compact?(active||available<12||x<9||x>span-9?'':waiting?'…':'—'):missingLabel(row)}</text>):<>
      {v!=null&&<path className="pc-bar" d={slimBar(left,base,w,h)}/>}
      {l!=null&&<path className="pc-likes" fill="var(--like)" d={slimBar(right,base,w,b)}/>}
-     {!overview&&!compact&&<text className={v==null?'pc-count pc-like-count':'pc-count'} x={single?x:left+w/2}
-      y={base-(single?Math.max(h,b):h)-9} textAnchor="middle">{fmt(bar.views??bar.likes??0)}</text>}
+     {!overview&&!compact&&<text className={v==null?'pc-count pc-like-count':'pc-count'} x={single?x:(v==null?right:left)+w/2}
+      y={base-(v==null?b:h)-9} textAnchor="middle">{fmt(bar.views??bar.likes??0)}</text>}
      </>}
      {!likesOnly&&!compact&&pct!=null&&<rect className="pc-pill" x={x-cap/2} y={base+10} width={cap} height="24" rx="8"/>}
      {!likesOnly&&!compact&&<text className="pc-pct" x={x} y={base+27} textAnchor="middle">{shareText(pct)}</text>}
