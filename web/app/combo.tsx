@@ -85,9 +85,11 @@ export default function Combo({events,focused,paging,overview,showOverview,likes
  const focusText=focus&&current&&!listingText?(focus.views!=null||focus.likes!=null?fmt(focus.views??focus.likes!):missingLabel(current)):''
  const focusPad=Math.max(28,focusText.length*4.4+3)
  const focusVisibility=edgeOpacity(cx(selected),focusPad)
- // The figure is the view count, so it sits on the views bar and not between the two.
+ // Both figures of the chosen day, views on the left and likes on the right like the bars.
+ const both=focus?.views!=null&&focus.likes!=null
+ const high=dense||both     // narrow slots: figures go to the top, clear of the neighbours
  const pair=barLayout(step,small)
- const focusX=cx(selected)-(focus?.views!=null&&focus.likes!=null?(pair.gap+pair.width)/2:0)
+ const focusX=cx(selected)-(both?(pair.gap+pair.width)/2:0)
  const share=compact&&current?likeShare(current.value,hearts[selected]):null
  return <div className="pulse-combo">
  {!empty&&!likesOnly&&<div className="pc-legend"><span><i/>{word}</span><span><i/>{likesWord}</span>{(!overview||!compact)&&<span className="pc-rate">{shareWord}{compact?' '+shareText(share):''}</span>}</div>}
@@ -122,6 +124,7 @@ export default function Combo({events,focused,paging,overview,showOverview,likes
    const left=single?x-w/2:x-gap/2-w,right=single?x-w/2:x+gap/2
    const cap=Math.min(available-4,available>96?75:64)
    const halfBar=single?w/2:w+gap/2
+   const level=!single&&Math.abs(h-b)<18     // tops too close for two labels in a column each
    const halfSlot=compact?halfBar:Math.max(halfBar,Math.min(step*.48,45))
    const visibility=slot?1:edgeOpacity(x,halfSlot)
    if(!visibility)return null
@@ -136,7 +139,11 @@ export default function Combo({events,focused,paging,overview,showOverview,likes
      {missing?((dense||available<15)&&!waiting||active&&listingText?null:<text x={x} y={(base+top)/2} textAnchor="middle">{compact?(active||available<12||x<9||x>span-9?'':waiting?'…':'—'):missingLabel(row)}</text>):<>
      {v!=null&&<path className="pc-bar" d={slimBar(left,base,w,h)}/>}
      {l!=null&&<path className="pc-likes" fill="var(--like)" d={slimBar(right,base,w,b)}/>}
-     {!overview&&!compact&&<text className={v==null?'pc-count pc-like-count':'pc-count'} x={single?x:left+w/2} y={base-(single?Math.max(h,b):h)-9} textAnchor="middle">{fmt(bar.views??bar.likes??0)}</text>}
+     {!overview&&!compact&&(single?
+      <text className={v==null?'pc-count pc-like-count':'pc-count'} x={x} y={base-Math.max(h,b)-9} textAnchor="middle">{fmt(bar.views??bar.likes??0)}</text>:<>
+      <text className="pc-count" x={level?x-3:left+w/2} y={base-h-9} textAnchor={level?'end':'middle'}>{fmt(bar.views??0)}</text>
+      {active&&<text className="pc-count pc-like-count" x={level?x+3:right+w/2} y={base-(level?h:b)-9} textAnchor={level?'start':'middle'}>{fmt(bar.likes??0)}</text>}
+     </>)}
      </>}
      {!likesOnly&&!compact&&pct!=null&&<rect className="pc-pill" x={x-cap/2} y={base+10} width={cap} height="24" rx="8"/>}
      {!likesOnly&&!compact&&<text className="pc-pct" x={x} y={base+27} textAnchor="middle">{shareText(pct)}</text>}
@@ -153,11 +160,15 @@ export default function Combo({events,focused,paging,overview,showOverview,likes
  })}
  {calendar?.ticks.map(({day,x,label})=><text key={day} className="pc-date" x={x} y={base+tail+21} textAnchor="middle">{label}</text>)}
  {!empty&&focus&&focusText&&focusVisibility>0&&<g className="pc-current" opacity={focusVisibility}>
-  {dense&&(focus.views!=null||focus.likes!=null)&&<line x1={focusX} x2={focusX} y1={top-5}
+  {high&&(focus.views!=null||focus.likes!=null)&&<line x1={focusX} x2={focusX} y1={top-5}
    y2={base-(focus.views==null?focus.fill:focus.height)*(base-top)-2} stroke={focus.views==null?'var(--like)':'currentColor'} strokeDasharray="2 3" opacity=".65"/>}
-  <text className={focus.views==null&&focus.likes!=null?'pc-count pc-like-count':'pc-count'} textAnchor="middle"
-   x={focusX}
-   y={focus.views==null&&focus.likes==null?(base+top)/2:dense?top-11:base-(focus.views==null?focus.fill:focus.height)*(base-top)-9}>{focusText}</text>
+  {(()=>{
+   const y=focus.views==null&&focus.likes==null?(base+top)/2:high?top-11:base-Math.max(focus.height,focus.fill)*(base-top)-9
+   const middle=cx(selected)
+   return both?<><text className="pc-count" textAnchor="end" x={middle-5} y={y}>{focusText}</text>
+    <text className="pc-count pc-like-count" textAnchor="start" x={middle+5} y={y}>{fmt(focus.likes!)}</text></>:
+    <text className={focus.views==null&&focus.likes!=null?'pc-count pc-like-count':'pc-count'} textAnchor="middle" x={middle} y={y}>{focusText}</text>
+  })()}
  </g>}
  </g>
  </svg>

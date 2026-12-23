@@ -63,3 +63,6 @@
 .pc-input[data-centered] .pc-nearby .pc-bar,.pc-input[data-centered] .pc-nearby .pc-likes{opacity:.27}
 .pc-bar,.pc-likes{transition:opacity .22s ease}
 @media(prefers-reduced-motion:reduce){.pc-bar,.pc-likes{transition:none}}
+.pc-input[data-centered] .pc-nearby :is(.pc-count,.pc-pill,.pc-pct){opacity:.4}
+.pc-input[data-centered] .pc-nearby .pc-date{opacity:.6}
+.pc-count,.pc-pill,.pc-pct{transition:opacity .12s linear}
