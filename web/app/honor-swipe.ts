@@ -1,0 +1,119 @@
+'use client'
+import {useRef,useState,useLayoutEffect,type PointerEvent,type MouseEvent,type KeyboardEvent} from 'react'
+import {axisLock,damp} from '@/lib/pulse/scroll'
+import {honorStep} from '@/lib/pulse/honor-stats'
+
+type Pointer={id:number,x:number,y:number,lastX:number,time:number,velocity:number,pitch:number,locked:boolean,start:number}
+export function useHonorSwipe(index:number,length:number,change:(n:number)=>void,slots:number,limit=1){
+ const drag=useRef<Pointer|null>(null)
+ const moved=useRef(false)
+ const wheel=useRef({last:0,amount:0,done:false})
+ const frame=useRef(0)
+ const live=useRef(index)
+ const [position,setPosition]=useState(index)
+ const bounded=(i:number)=>Math.max(0,Math.min(length-1,i))
+ function display(n:number){
+  live.current=n
+  setPosition(n)
+ }
+ function stop(){
+  cancelAnimationFrame(frame.current)
+  frame.current=0
+ }
+ // A release only covers the remaining fraction of the same path. A direct
+ // jump between distant months must not spin through unrelated trophies.
+ function settle(target:number){
+  stop()
+  const start=live.current,span=target-start
+  if(Math.abs(span)<.001||Math.abs(span)>limit+.15||matchMedia('(prefers-reduced-motion: reduce)').matches){
+   display(target)
+   return
+  }
+  const duration=105+190*Math.min(1,Math.sqrt(Math.abs(span)))
+  const at=performance.now()
+  function tick(now:number){
+   const t=Math.min(1,Math.max(0,(now-at)/duration))
+   if(t===1){display(target);frame.current=0;return}
+   display(target-span*(1-t)**3)
+   frame.current=requestAnimationFrame(tick)
+  }
+  frame.current=requestAnimationFrame(tick)
+ }
+ function cancel(){
+  if(!drag.current)return
+  drag.current=null
+  settle(index)
+ }
+ useLayoutEffect(()=>{
+  drag.current=null
+  settle(index)
+  window.addEventListener('blur',cancel)
+  return ()=>{stop();window.removeEventListener('blur',cancel)}
+ },[index,length])
+ const events={
+  'data-browse':'true',
+  onPointerDown(e:PointerEvent<HTMLDivElement>){
+   if(!e.isPrimary||e.button!==0)return
+   moved.current=false
+   if(!e.currentTarget.clientWidth)return
+   stop()
+   const pitch=e.currentTarget.clientWidth/slots
+   drag.current={id:e.pointerId,x:e.clientX,y:e.clientY,lastX:e.clientX,time:e.timeStamp,velocity:0,pitch,locked:false,start:live.current}
+   const target=(e.target as HTMLElement).closest('button')??e.currentTarget
+   target.setPointerCapture(e.pointerId)
+  },
+  onPointerMove(e:PointerEvent<HTMLDivElement>){
+   const d=drag.current
+   if(!d||e.pointerId!==d.id)return
+   const dx=d.x-e.clientX
+   if(!d.locked){
+    const axis=axisLock(dx,e.clientY-d.y)
+    if(!axis)return
+    moved.current=true
+    if(axis==='y'){cancel();return}
+    d.locked=true
+   }
+   if(e.timeStamp>d.time){
+    d.velocity=(d.lastX-e.clientX)/(e.timeStamp-d.time)
+    d.time=e.timeStamp;d.lastX=e.clientX
+   }
+   const unbounded=d.start+dx/d.pitch
+   const next=Math.max(index-limit,Math.min(index+limit,unbounded))
+   display(damp(next,length,d.pitch))
+  },
+  onPointerUp(e:PointerEvent<HTMLDivElement>){
+   const d=drag.current
+   if(d?.id!==e.pointerId)return
+   drag.current=null
+   const distance=d.start-index+(d.x-e.clientX)/d.pitch
+   const step=d.locked?honorStep(distance,e.timeStamp-d.time<80?d.velocity:0,limit):0
+   const next=bounded(index+step)
+   if(next!==index)change(next)
+   else settle(index)
+  },
+  onPointerCancel:cancel,onLostPointerCapture:cancel,
+  onClickCapture(e:MouseEvent<HTMLDivElement>){
+   if(moved.current&&e.detail){e.preventDefault();e.stopPropagation()}
+   moved.current=false
+  },
+  onWheel(e:React.WheelEvent<HTMLDivElement>){
+   if(e.ctrlKey||drag.current||Math.abs(e.deltaX)<1.35*Math.abs(e.deltaY))return
+   const w=wheel.current
+   if(e.timeStamp-w.last>170){w.amount=0;w.done=false}
+   w.last=e.timeStamp
+   w.amount+=e.deltaX
+   if(!w.done&&Math.abs(w.amount)>32){
+    const next=bounded(index+Math.sign(w.amount))
+    if(next!==index)change(next)
+    w.done=true
+   }
+  },
+  onKeyDown(e:KeyboardEvent<HTMLDivElement>){
+   const n=({ArrowLeft:index-1,ArrowRight:index+1,Home:0,End:length-1} as Record<string,number>)[e.key]
+   if(n==null)return
+   e.preventDefault()
+   change(bounded(n))
+  }
+ }
+ return {position,events}
+}

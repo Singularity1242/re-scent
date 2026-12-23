@@ -1,0 +1,22 @@
+.monthPicker{position:relative;flex:none;margin-inline-start:auto;font-variant-numeric:tabular-nums}
+.monthPicker button{display:flex;align-items:center;justify-content:center;border-radius:8px;font-weight:540;line-height:1.25}
+.monthPicker button:disabled{color:var(--fade)}
+.monthPicker .monthTrigger{width:44px;height:44px;margin-inline-end:-5px;color:var(--sub);border:5px solid transparent;background:var(--soft);background-clip:padding-box;border-radius:15px}
+.monthPicker .monthTrigger[aria-expanded=true]{color:var(--strong);background-color:var(--paint)}
+.monthPopover{position:absolute;z-index:6;right:0;top:calc(100% + 7px);width:min(260px,100vw - 56px);overflow-y:auto;overscroll-behavior:contain;padding:9px;background:var(--card);border-radius:17px;box-shadow:0 7px 30px #0d182724,0 0 0 1px var(--edge)}
+.monthPopover[data-above=true]{top:auto;bottom:calc(100% + 7px)}
+.monthYear{display:flex;align-items:center;justify-content:center;min-height:40px;padding-bottom:6px;border-bottom:1px solid var(--edge);font-size:1rem}
+.monthYear label{position:relative}
+.monthYear select{appearance:none;font:inherit;font-weight:620;cursor:pointer;border:0;color:var(--ink);background:var(--soft);border-radius:9px;padding:6px 29px 6px 12px}
+.monthYear svg{position:absolute;right:8px;top:50%;transform:translateY(-50%);pointer-events:none}
+.monthGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding-top:7px;font-size:.88rem}
+.monthGrid button{min-height:38px}
+.monthGrid [aria-pressed=true]{color:var(--strong);background:var(--paint);font-weight:680}
+.monthPopover :focus-visible{outline-offset:-2px}
+.monthPicker[data-year-only] .monthTrigger{width:auto;gap:6px;padding-inline:10px;font-size:.91rem;letter-spacing:.012em}
+.monthPicker[data-year-only] .monthPopover{width:max-content;max-width:calc(100vw - 56px)}
+.monthPicker[data-year-only] .monthGrid{padding:0}
+.monthPicker[data-year-only] .monthGrid button{min-width:72px}
+@media(hover:hover){
+ .monthPicker button:enabled:hover{color:var(--strong);background-color:var(--paint)}
+}

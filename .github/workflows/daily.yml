@@ -1,0 +1,32 @@
+name: 每日粉丝数和搜索指数
+on:
+  workflow_dispatch:
+    inputs:
+      test: {description: 只测试能不能读到，不记录, type: boolean, default: true}
+  schedule:
+    # 韩国时间 23:12 启动，等到 23:50 再读。后两次是备用，已经记过就跳过。
+    - cron: '12 14 * * *'
+    - cron: '42 14 * * *'
+    - cron: '20 15 * * *'
+    # 韩国时间中午再查一次搜索指数
+    - cron: '20 3 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: daily
+jobs:
+  daily:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: '3.13'}
+      - run: |
+          git config user.name rescene-bot
+          git config user.email rescene-bot@users.noreply.github.com
+          python collector/daily.py ${{ inputs.test && '--test' || '' }}
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          NAVER_CLIENT_ID: ${{ secrets.NAVER_CLIENT_ID }}
+          NAVER_CLIENT_SECRET: ${{ secrets.NAVER_CLIENT_SECRET }}

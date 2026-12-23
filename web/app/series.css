@@ -1,0 +1,365 @@
+.scoreRow{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin:var(--metric-gap) 0 4px}
+.scoreRow .metric{margin:0}
+/* Size each metric to its widest reading, including decimal IG averages.
+   Share tracks with the header and expanded posts. Keep the chevron separate. */
+.records{container-type:inline-size}
+.ledger{
+ --columns:minmax(0,1fr) minmax(max-content,16%) minmax(max-content,14%) 16px;
+ display:grid;grid-template-columns:var(--columns);column-gap:12px
+}
+.ledgerHead,.ledgerRow,.batch,.batchChildren:not([hidden]){
+ display:grid;grid-column:1/-1;grid-template-columns:var(--columns);grid-template-columns:subgrid;column-gap:inherit
+}
+.ledgerHead,.ledgerRow{width:100%;align-items:center;text-align:right}
+.ledgerHead span:not(:first-child),.ledgerRow strong{white-space:nowrap;justify-self:center;font-variant-numeric:tabular-nums}
+.ledgerRow .titles small{white-space:normal;overflow-wrap:anywhere}
+.ledgerHead{font-size:.845rem;color:var(--sub);padding:0 0 10px}
+.ledgerHead>:first-child,.ledgerRow .work{text-align:left}
+.ledgerRow{border-top:1px solid var(--edge);padding:13px 0;position:relative}
+.ledgerRow .work{grid-column:1}
+.ledgerRow .cover{display:grid;flex-shrink:0}
+.ledgerRow .disclose{grid-column:4}
+.ledgerRow strong{align-self:center;font-size:1.025rem;font-weight:580;letter-spacing:-.2px}
+.ledgerRow[aria-current=true] .titles b,.ledgerRow[aria-current=true] strong{color:var(--strong)}
+@media(hover:hover){.ledgerRow:hover{background:var(--soft);box-shadow:-7px 0 var(--soft),7px 0 var(--soft)}}
+@container(max-width:530px){
+.ledger{column-gap:9px}
+.ledgerHead{font-size:.78rem;padding-bottom:8px}
+.ledgerRow .work{gap:8px}
+.ledgerRow .titles b{font-size:.89rem}
+.ledgerRow .titles small{font-size:.75rem}
+.ledgerRow .titles small{line-height:1.4}
+.ledgerRow strong{font-size:.91rem}
+.ledgerRow .cover{width:48px;height:39px}
+.ledgerRow .cover.shorts,.ledgerRow .cover.tiktok{width:34px;height:48px}
+.ledgerRow .cover.instagram{width:42px;height:53px}
+}
+@container(max-width:340px){
+.ledger{column-gap:8px}
+.ledgerRow .work{gap:6px}
+.ledgerRow .cover{width:38px;height:35px}
+.ledgerRow .titles small{font-size:.69rem}
+.ledgerRow .titles b,.ledgerRow strong{font-size:.835rem}
+}
+@media(max-width:370px){.heading h1{font-size:1.03rem}}
+
+.activeTime{font-size:.88rem;color:var(--sub);white-space:nowrap}
+.paired{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:var(--metric-gap) 0 10px;container-type:inline-size}
+.paired>div{min-width:0}
+.paired>div:nth-child(2){text-align:right}
+.pairTitle{display:flex;align-items:center;gap:8px;font-size:.9rem;line-height:1.6;color:var(--sub);font-weight:520}
+.paired>div:nth-child(2) .pairTitle{flex-direction:row-reverse}
+.paired strong{display:block;font-size:clamp(1.5rem,8.1cqw,2.85rem);font-weight:655;line-height:1.23;letter-spacing:-.045em}
+.pairTitle .deltawrap b{font-size:.8rem;padding:0 6px;border-radius:6px}
+@media(max-width:540px){
+ .activeTime{font-size:.8rem}
+ .paired{margin-bottom:8px;gap:8px}
+ .pairTitle{gap:5px;font-size:.875rem}
+ .pairTitle .deltawrap b{font-size:.75rem;padding:1px 4px}
+ .heading{flex-wrap:wrap}
+}
+@media(max-width:365px){
+ .activeTime{font-size:.75rem}
+ .paired strong{font-size:clamp(1.25rem,8.1cqw,1.65rem)}
+}
+
+/* Instagram batches use the same numeric columns as their source posts. */
+.batchStack{position:relative;display:block;flex:none;width:72px;height:59px;isolation:isolate}
+.batchStack .cover[class]{position:absolute;top:4%;left:0;width:60%;height:92%;border-radius:8px;box-shadow:0 0 0 1.5px var(--card),0 1px 4px #0002;transform:rotate(-6deg)}
+.batchStack .cover[class]:nth-child(2){left:20%;transform:rotate(0)}
+.batchStack .cover[class]:last-child{left:40%;transform:rotate(6deg)}
+.batchStack .cover[class]:nth-child(2):last-child{left:31%}
+.batchHead .titles small{white-space:normal;text-wrap:balance}
+.batchHead strong,.batchChild strong{font-variant-numeric:tabular-nums}
+.batchHead .disclose,.batchLink svg{transition:transform .18s ease;color:var(--sub)}
+.batchHead[aria-expanded=true] .disclose,.batchLink[aria-expanded=true] svg{transform:rotate(180deg)}
+.batchChildren{padding-left:0}
+.batchChild{padding:10px 0;color:var(--ink)}
+.batchChild .work{padding-left:16px}
+.batchChild .work .cover.instagram{width:42px;height:52px}
+.batchChild .titles b,.batchChild strong{font-size:.94rem;font-weight:520}
+.batchChild::before{content:"";position:absolute;width:2px;top:0;bottom:0;left:3px;background:var(--paint)}
+.batchChild:first-child::before{border-radius:2px 2px 0 0;top:10px}
+.batchChild:last-child::before{border-radius:0 0 2px 2px;bottom:10px}
+@container(max-width:530px){
+ .batchStack{width:51px;height:44px}
+ .batchStack .cover[class]{border-radius:6px}
+ .batchChild .work{padding-left:10px}
+ .batchChild .work .cover.instagram{width:31px;height:39px;border-radius:6px}
+ .batchChild .titles b,.batchChild strong{font-size:.86rem}
+ .batchHead strong,.batchChild strong{font-size:clamp(.835rem,4cqw,.91rem);letter-spacing:-.2px}
+ .batchHead .titles small,.batchChild .titles small{white-space:normal;overflow:visible;line-height:1.35}
+}
+@container(max-width:340px){
+ .batchStack{width:43px;height:37px}
+ .batchChild .work{padding-left:7px}
+ .batchChild .work .cover.instagram{width:28px;height:35px}
+ .batchChild::before{left:0}
+ .batchHead .titles small,.batchChild .titles small{font-size:.72rem}
+}
+@media(prefers-reduced-motion:reduce){.batchHead .disclose,.batchLink svg{transition:none}}
+
+.reportHeading{justify-content:flex-start;gap:12px;flex-wrap:wrap}
+.reportHeading .activeTime{margin-inline-start:auto}
+.reportType{display:inline-flex;align-items:center;gap:5px;color:var(--strong);background:var(--paint);font-size:.79rem;font-weight:590;line-height:1.45;padding:4px 9px;border-radius:8px;white-space:nowrap}
+@media(max-width:960px){
+ .reportHeading{gap:5px 8px}
+ .reportType{order:-1;flex-basis:100%;padding:0;background:none}
+}
+.ledgerRow[aria-current=true] strong{text-shadow:0 0 7px color-mix(in srgb,var(--strong) 23%,transparent)}
+.repostTag{font-weight:600;color:var(--strong);font-size:.81em;margin-right:3px}
+.work .cover.instagram.reel img{object-fit:cover}
+.posthero .cover.instagram.reel img{background:#111}
+footer .eventNote{display:flex;align-items:center;gap:6px;font-variant-numeric:tabular-nums}
+footer .eventNote{min-height:36px;font-size:.76rem;line-height:1.35;font-weight:450}
+footer time{letter-spacing:.01em;font-weight:500}
+footer .eventNote>span{text-spacing-trim:space-all;text-indent:0}
+.mainpanel .detailLink{min-width:0;max-width:100%}
+.about>div:last-child{margin-bottom:4px}
+.sheet .coverageNote{margin-top:16px;padding-top:12px;border-top:1px solid var(--edge);color:var(--sub);font-size:.875rem;line-height:1.6;text-wrap:pretty}
+.coverageNote time,.siteAbout time,.monthReview time{white-space:nowrap}
+.about>div svg{flex-shrink:0}
+@media(max-width:430px){.ledgerHead{line-height:1.35}}
+
+.tools,.languagePicker{display:flex;align-items:center}
+.tools{gap:22px;flex-shrink:0}
+.languagePicker{position:relative;min-height:44px;padding:0 12px;gap:6px;white-space:nowrap;color:var(--ink);font-size:.875rem;font-weight:550;isolation:isolate}
+.languagePicker:before{content:"";position:absolute;inset:4px 0;background:color-mix(in srgb,var(--ink) 6%,transparent);border-radius:99px;z-index:-1}
+.languagePicker svg:last-of-type{color:var(--sub)}
+.languagePicker select{font:inherit;font-size:16px;position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.languagePicker:focus-within:before{outline:2px solid var(--blue);outline-offset:2px}
+.languagePicker:hover:before{background:color-mix(in srgb,var(--ink) 9%,transparent)}
+.shell:not([data-lang="zh"]) .eventNote>span{text-indent:0}
+.shell[data-lang="ko"] .about,.shell[data-lang="ko"] .detailtitle{word-break:keep-all}
+.ledgerRow .titles b,.detailtitle h3,.originalTitle{overflow-wrap:anywhere}
+@media(max-width:630px){
+ .languagePicker{font-size:.82rem;padding:0 10px;gap:5px}
+ .languagePicker:before{inset:5px 0}
+ .headrow span{white-space:nowrap}
+ .shell:not([data-lang="zh"]) .infobox>div{gap:8px}
+ .shell:not([data-lang="zh"]) .infobox>div>b{flex-shrink:0}
+ .shell[data-lang="ja"] .pairTitle{font-size:.8rem}
+ .shell[data-lang="ja"] .pc-legend,.shell[data-lang="ko"] .pc-legend{font-size:.79rem}
+}
+@media(max-width:390px){
+ .shell:not([data-lang="zh"]) footer{font-size:.75rem}
+ .shell:not([data-lang="zh"]) .pc-legend{gap:9px}
+ .shell:not([data-lang="zh"]) .pc-legend span{gap:4px}
+ .brand{white-space:nowrap}
+}
+@media(max-width:355px){
+ .languagePicker svg:first-child{display:none}
+ .languagePicker{padding:0 8px;gap:3px}
+ .shell:not([data-lang="zh"]) .headrow{font-size:.72rem}
+ .shell:not([data-lang="zh"]) footer{font-size:.7rem}
+ .shell:not([data-lang="zh"]) .activeTime{font-size:.7rem}
+ .shell:not([data-lang="zh"]) .ledgerHead{font-size:.72rem}
+}
+
+/* Balance the sprites between the label and date, even when their widths differ. */
+footer .eventNote{display:grid;grid-template-columns:max-content minmax(0,1fr) max-content;gap:8px}
+footer .lineup{width:min(100%,96px);height:44px;display:grid;place-items:center;justify-self:center;border-radius:9px}
+.lineup>svg{height:auto;pointer-events:none;overflow:visible}
+.lineup-glow{display:none}
+:root[data-theme="dark"] .lineup-glow{display:inline}
+@media(min-width:901px){footer .lineup{width:120px}}
+@media(max-width:365px){
+ footer .eventNote{gap:6px}
+ footer .eventNote{font-size:.705rem}
+ footer .lineup{max-width:84px}
+}
+
+.paired strong,.scoreValue{font-variant-numeric:tabular-nums}
+.valuebar .scoreValue{display:inline-grid}
+.scoreValue span{grid-area:1/1}
+.scoreValue [aria-hidden]{visibility:hidden}
+.ledgerRow:not(.batchChild) .work{min-height:56px}
+@media(max-width:760px){
+ .ledgerRow{padding-block:11px}
+ .ledgerRow:not(.batchChild) .work{min-height:52px}
+}
+@media(max-width:370px){
+ .mainpanel .heading:not(.reportHeading){flex-wrap:nowrap}
+ .mainpanel .heading h1{font-size:1rem}
+ .mainpanel .activeTime{font-size:.7rem}
+}
+
+.mainpanel{scroll-margin-top:16px}
+/* Give populated charts the same outer bounds. Extra room goes to the SVG,
+   including any space freed by an absent legend, percentage row or note. */
+.mainpanel:not(.countGraph):has(>.paired,>.curve>.chartinput){
+ display:flex;flex-direction:column;min-height:var(--chart-height)
+}
+.mainpanel>.paired{margin-bottom:0}
+.mainpanel>.paired+.pulse-combo{display:flex;flex-direction:column;flex:1 0 auto}
+.mainpanel>.paired+.pulse-combo>.pc-plot,.mainpanel:not(.countGraph)>.curve:has(>.chartinput){
+ flex:1 0 0;contain:size
+}
+.mainpanel>.scoreRow{margin-bottom:0}
+.mainpanel:not(.countGraph)>.curve:has(>.chartinput){margin-block:var(--title-gap) 6px}
+/* Hide only the final numbers and bars until the first frame. Fall back to
+   the server-rendered values if the app cannot load. */
+.mainpanel[data-preparing] :is(.paired strong,.scoreValue,.pc-bar,.pc-likes,.pc-count,.curve svg){
+ animation:holdChart 0s 2.5s backwards!important
+}
+@keyframes holdChart{from{opacity:0}}
+
+.searchDetails{display:none}
+@media(max-width:540px){
+ .searchTerms{display:none}
+ .searchDetails{display:inline}
+ .mainpanel .graphcaption{gap:8px}
+}
+.monthRecords{flex-wrap:wrap;gap:2px 6px}
+.monthRecords .reviewLink{margin-left:auto}
+.monthRecords h2{display:flex;align-items:center;flex-wrap:wrap}
+@container(max-width:310px){.monthRecords .reviewLink svg{display:none}}
+/* A comparison belongs to both counters. Keep it out of either number's column. */
+.compareHint{position:absolute;z-index:1;bottom:0;left:50%;transform:translate(-50%,50%);background:var(--card);font-size:.765rem;color:var(--sub);padding:0 10px;white-space:nowrap}
+.mainpanel .paired+.pulse-combo{margin-top:var(--metric-gap)}
+.mainpanel .paired strong.noMetric{color:var(--sub);font-weight:520;font-size:clamp(1rem,5cqw,1.375rem);letter-spacing:0;line-height:clamp(1.7rem,10.31cqw,3rem)}
+.shell{--reaction:#0c776b}
+:root[data-theme="dark"] .shell{--reaction:#63d8c0}
+.ledgerRow[aria-current=true] strong.reaction,.infobox b.color.reaction{color:var(--reaction);text-shadow:none}
+.ledgerRow[aria-current=true] strong[data-absent],.ledgerRow strong[data-absent]{color:var(--sub);font-weight:420;text-shadow:none}
+.peakHint{display:inline-flex;align-items:center;gap:7px}
+.peakHint:before{content:"";width:1px;height:1em;background:var(--edge);margin-inline:3px}
+.searchLedger{display:grid;grid-template-columns:minmax(0,1fr) minmax(max-content,14%) minmax(max-content,18%) 16px;column-gap:clamp(12px,4cqw,30px)}
+.searchLedger .headrow,.searchLedger .post{grid-column:1/-1;display:grid;grid-template-columns:subgrid;column-gap:inherit;align-items:center}
+.searchLedger .post{min-height:56px;line-height:1.35}
+.searchLedger .post>*{grid-column:auto;grid-row:1;align-self:center}
+.searchLedger .post time{font-size:.96rem;font-weight:530;letter-spacing:-.012em}
+.searchLedger .headrow span:nth-child(3){border:0;padding:0}
+.searchLedger .post.highlight time,.searchLedger .post.highlight .amount{color:var(--strong);font-weight:650}
+.searchLedger .post .amount,.searchLedger .deltawrap{font-variant-numeric:tabular-nums}
+.searchLedger .disclose{color:var(--mid)}
+@container(max-width:430px){
+ .searchLedger{column-gap:clamp(8px,3.5cqw,15px)}
+ .searchLedger .post{min-height:52px}
+ .searchLedger .post time{font-size:.9rem}
+}
+@container(max-width:300px){.searchLedger .post time{font-size:.84rem}}
+.details .kindChip{display:inline-block;font-size:.78rem;line-height:1.3;font-weight:550;letter-spacing:0;margin-left:8px;border-radius:6px;color:var(--strong);background:var(--paint);padding:2px 6px}
+.details .detailtitle small{line-height:1.9}
+.about>div svg{color:var(--strong)}
+.reviewLink{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:34px;color:var(--strong);font-size:.86rem;font-weight:540}
+@container(max-width:330px){.reviewLink{font-size:.78rem;gap:3px}.rowheading h2{font-size:1rem}.rowheading h2 span{margin-left:5px;padding:1px 5px}}
+.actionlinks .saveCard{display:flex;justify-content:center;gap:6px;align-items:center;border-radius:13px;background:var(--soft);color:var(--ink);min-height:44px;font-size:.9rem;padding:10px 16px;font-weight:560}
+.actionlinks .saveCard:hover{background:var(--edge)}
+@media(max-width:365px){.actionlinks .saveCard{padding:8px 10px;font-size:.83rem}}
+.details .actionlinks{flex-wrap:wrap}
+.cardPreview{flex-basis:100%;min-width:0;scroll-margin-block:12px}
+.cardPreview img{width:100%;height:auto;display:block;border-radius:14px;margin:6px 0 10px;-webkit-touch-callout:default}
+.cardPreview a{width:100%}
+.monthReviewDate{display:flex;gap:8px;align-items:baseline}
+.monthReviewDate strong{font-size:1.42rem;letter-spacing:-.03em}
+.monthReviewDate span,.monthReview h4{font-size:.84rem;color:var(--sub)}
+.monthReview h4{margin-bottom:6px}
+.monthReview button{display:grid;width:100%;grid-template-columns:32px minmax(0,1fr) auto 16px;align-items:center;gap:10px;border-top:1px solid var(--edge);min-height:54px}
+.monthReview button .mark{width:32px;height:32px;border-radius:10px}
+.monthReview button .mark svg{width:20px;height:20px}
+.monthReview button>svg{color:var(--mid)}
+.monthReview button b{font-size:.96rem;font-weight:580}
+.monthReview button[aria-current] span:not(.mark){font-weight:650}
+.monthReview button>span:not(.mark){overflow-wrap:anywhere}
+.monthReview .reviewSearch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px}
+.monthReview .reviewSearch h4{grid-column:1/-1}
+.monthReview .reviewSearch button{grid-template-columns:32px minmax(0,1fr) 16px;gap:clamp(4px,1.7vw,10px)}
+@media(max-width:345px){.monthReview .reviewSearch{grid-template-columns:1fr}}
+.monthReview p{border-top:1px solid var(--edge);margin:0;padding-top:14px;font-size:.85rem}
+@media(max-width:385px){
+ .monthReview button{gap:7px;font-size:.88rem}
+ .monthReview button b{font-size:.86rem}
+}
+
+.mainpanel [data-browse],.mainpanel[data-plot-card],.mainpanel[data-plot-card] :is(.chartinput,.pc-plot,.pc-input){touch-action:pan-y pinch-zoom}
+.mainpanel[data-plot-card]{cursor:pointer;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;overscroll-behavior-x:contain}
+.mainpanel[data-plot-card] [role=slider]{cursor:grab}
+.mainpanel[data-plot-card] [role=slider]:active{cursor:grabbing}
+.mainpanel,.records{-webkit-user-select:none;user-select:none}
+.records img{-webkit-user-drag:none}
+.monthTotal{font-size:.84rem;color:var(--sub);text-align:center;padding:6px 0 var(--title-gap);font-variant-numeric:tabular-nums}
+.mainpanel [data-browse]{cursor:grab}
+.mainpanel [data-browse]:active{cursor:grabbing}
+.workspace{min-width:0}
+.shell{overflow-x:clip}
+.pc-nearby{transition:opacity .16s}
+.pc-input[data-centered] .pc-current :is(.pc-bar,.pc-likes){filter:none}
+.pc-input[data-centered] .pc-count{text-shadow:none}
+.pc-input[data-centered] .pc-nearby{transition:none}
+.mainpanel [data-browse]{overscroll-behavior-x:contain;-webkit-touch-callout:none}
+.chartinput[data-centered] text:not(.hot){opacity:.84}
+.chartinput[data-centered] text.hot{font-weight:750}
+@media(prefers-reduced-motion:reduce){.pc-nearby{transition:none}}
+
+/* Only the clipped data layer travels. Grid, labels, counters and panels stay put. */
+.monthTotal span{white-space:nowrap}
+.mainpanel .paired .pairTitle{min-height:1.65em}
+.mainpanel .paired strong,.mainpanel .paired strong.noMetric{line-height:clamp(1.7rem,10.3125cqw,3rem)}
+@media(prefers-reduced-motion:no-preference){
+ .plotContent{animation:plotReveal .24s ease-out}
+ .mainpanel[data-entry="1"]{--plot-in:46px}
+ .mainpanel[data-entry="-1"]{--plot-in:-46px}
+ .mainpanel[data-entry] .plotContent{animation:plotArrival .35s cubic-bezier(.18,.78,.24,1)}
+ .pc-bar,.pc-likes{transition:opacity .12s linear}
+ @keyframes plotArrival{from{opacity:.14;transform:translateX(var(--plot-in))}to{opacity:1;transform:translateX(0)}}
+ @keyframes plotReveal{from{opacity:.2}to{opacity:1}}
+}
+.emptyPlot{min-height:142px;overflow:hidden}
+.monthTotal{min-height:2.3em}
+.monthRange{min-width:0;font-size:.84rem;font-variant-numeric:tabular-nums;color:var(--sub)}
+.metricSample{font-size:.77rem;white-space:nowrap;line-height:1.45;padding:1px 5px;border-radius:6px;background:var(--soft)}
+.mainpanel .paired strong.longMean{font-size:min(6.4cqw,2.35rem)}
+@media(max-width:365px){.monthRange,.metricSample{font-size:.7rem}}
+footer .infoLink .mark{width:17px;height:17px;background:transparent}
+footer .infoLink .mark svg{width:100%;height:100%}
+footer .infoLink .mark:is(.video,.shorts) svg path:last-child{fill:var(--paper)}
+
+/* A month with no Instagram views has just one numeric track. */
+.shell[data-likes-only]{--reaction:var(--strong)}
+.shell[data-likes-only] .pulse-combo{--like:var(--color)}
+.shell[data-likes-only] .mainpanel .paired{grid-template-columns:1fr;border-bottom:0;padding-bottom:0;gap:6px}
+.shell[data-likes-only] .mainpanel .paired:after{display:none}
+.shell[data-likes-only] .paired .pairTitle:before{content:"";width:9px;height:9px;background:var(--color);border-radius:50%}
+.shell[data-likes-only] .ledger{--columns:minmax(0,1fr) minmax(max-content,19%) 16px}
+.shell[data-likes-only] .ledgerRow .disclose{grid-column:3}
+.shell[data-likes-only] .pc-input .pc-count.pc-like-count{fill:var(--strong)}
+.shell[data-likes-only] .compareHint{inset:auto 0 0 auto;transform:none;padding:0;line-height:1.4;max-width:49%;white-space:normal;text-align:right}
+.shell[data-likes-only] .paired .noMetric{max-width:49%;white-space:nowrap}
+.shell[data-likes-only] .paired .pairTitle:has(.deltawrap)+strong{max-width:54%}
+.brandInfo section{flex:1;min-width:0}
+footer .brandFooter>span:first-child{display:block;overflow-wrap:anywhere}
+@media(max-width:900px){
+ .shell .mobile-nav{grid-template-columns:minmax(0,5fr) minmax(0,4fr);gap:10px}
+ .mobile-nav>div{display:grid;gap:3px}
+ .mobile-nav .contentNav{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .mobile-nav .infoNav{grid-template-columns:repeat(4,minmax(0,1fr));border-left:1px solid var(--edge);padding-left:10px}
+}
+@media(max-width:700px){
+ .shell .mobile-nav{--nav-space:15px;grid-template-columns:minmax(0,1fr);gap:var(--nav-space);margin:3px 0 var(--nav-space)}
+ .mobile-nav .infoNav{border-left:0;border-top:1px solid var(--edge);padding:var(--nav-space) 0 0}
+ .shell .mobile-nav button{min-width:0;min-height:60px;border-radius:13px;font-size:clamp(.75rem,3.2vw,.85rem);gap:4px}
+ .shell .mobile-nav .mark{width:26px;height:26px}
+ /* Fixed tracks keep each symbol in place when the active label grows bolder. */
+ .shell .infoNav{--symbol:19px;--title:3.4em}
+ .shell[data-lang=ja] .infoNav{--title:4em}
+ .shell .infoNav button{display:grid;grid-template-columns:var(--symbol) var(--title);justify-items:center;min-height:44px;gap:4px;font-weight:500}
+ .shell .infoNav button.selected{font-weight:660}
+ .shell .infoNav .mark,.shell .infoNav .mark svg{width:var(--symbol);height:var(--symbol)}
+}
+@media(max-width:360px){
+ .shell .mobile-nav>div{gap:1px}
+ .shell .infoNav button{gap:3px;font-size:.73rem}
+ .shell .infoNav{--symbol:18px}
+}
+@media(min-width:901px) and (max-height:695px){.columns>aside{position:static}}
+@media(min-width:901px) and (max-height:810px){
+ .watchlist{padding-top:14px}
+ .watch{padding-block:9px}
+ .group+.group{margin-top:9px;padding-top:12px}
+}
+
+@media(prefers-reduced-motion:no-preference){
+ .mainpanel[data-overview] .pc-input .plotContent{animation:monthOverview .32s ease-out}
+ @keyframes monthOverview{from{opacity:.58}to{opacity:1}}
+}

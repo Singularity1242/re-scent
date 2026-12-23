@@ -1,0 +1,63 @@
+.pulse-combo{position:relative;container-type:inline-size;margin:15px 0 6px;color:var(--color);--like:#128477;--like-soft:#e0f5ef;font-variant-numeric:tabular-nums}
+:root[data-theme="dark"] .pulse-combo{--like:#63d8c0;--like-soft:#203934}
+.pc-legend,.pc-legend span,.pc-empty{display:flex;align-items:center}
+.pc-legend{font-size:.875rem;color:var(--sub);gap:16px;margin:0 0 12px;font-weight:500}
+.pc-legend span{gap:6px}
+.pc-legend i{width:10px;height:12px;background:var(--color);border-radius:3px}
+.pc-legend span:nth-child(2) i{background:var(--like)}
+.pc-legend .pc-rate{margin-left:auto;color:var(--like)}
+.pc-empty{position:absolute;inset:0 0 auto;justify-content:center;flex-direction:column;gap:7px;border-radius:16px;color:var(--sub);height:78px;background:var(--soft);font-size:.9rem;pointer-events:none}
+.pc-empty svg{color:var(--strong)}
+.pc-input{overflow:hidden;touch-action:pan-y;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.pc-input:focus-visible{outline:2px solid var(--strong);outline-offset:2px;border-radius:10px}
+.pc-input svg{display:block}
+.pc-input text{fill:var(--sub);font-size:13px;letter-spacing:-.15px}
+.pc-input .pc-count{font-size:14px;fill:var(--ink);font-weight:550}
+.pc-input .pc-current .pc-date,.pc-input .pc-current .pc-count{font-weight:700;fill:var(--strong)}
+.pc-bar{fill:var(--color);opacity:.76}
+.pc-likes{opacity:.87}
+.pc-current .pc-bar,.pc-current .pc-likes{opacity:1}
+.pc-input .pc-pct{fill:var(--like);font-weight:630;font-size:14px}
+.pc-pill{fill:var(--like-soft)}
+.pc-current .pc-pill{fill:var(--like)}
+.pc-input .pc-current .pc-pill+.pc-pct{fill:var(--card)}
+@media(max-width:480px){.pc-input .pc-count,.pc-input .pc-pct{font-size:13px}.pc-legend{gap:12px;margin-bottom:9px}}
+.mainpanel .paired{padding:0 0 16px;border-bottom:1px solid var(--edge);position:relative}
+.mainpanel .paired:after{content:"";position:absolute;top:4px;bottom:18px;left:50%;width:1px;background:var(--edge)}
+.mainpanel .paired .pairTitle {gap:6px}
+.mainpanel .pairTitle .deltawrap b{padding:1px 6px;background:var(--soft);font-weight:570}
+.mainpanel .pairTitle .deltawrap b.up,.mainpanel .pairTitle .deltawrap b.down{background:color-mix(in srgb,currentColor 9%,var(--card))}
+.mainpanel .paired strong{font-size:clamp(1.36rem,8.25cqw,2.4rem);line-height:1.25;letter-spacing:-.036em;margin-top:4px}
+.mainpanel .paired .pairTitle{flex-wrap:wrap}
+@media(max-width:480px){
+ .pulse-combo {margin-top:12px}
+ .mainpanel .paired .pairTitle{gap:4px}
+ .mainpanel .pairTitle .deltawrap b{font-size:.77rem;padding:1px 4px}
+}
+@media(max-width:365px){.mainpanel .paired .pairTitle{font-size:.8rem}}
+.pc-current .pc-bar{filter:drop-shadow(0 0 3px color-mix(in srgb,var(--color) 38%,transparent))}
+.pc-current .pc-likes{filter:drop-shadow(0 0 2.5px color-mix(in srgb,var(--like) 29%,transparent))}
+.pc-current .pc-count{text-shadow:0 0 6px color-mix(in srgb,var(--strong) 32%,transparent)}
+.pc-input .pc-count.pc-like-count,.pc-input .pc-current .pc-like-count{fill:var(--like)}
+.pc-current .pc-like-count{text-shadow:0 0 6px color-mix(in srgb,var(--like) 26%,transparent)}
+
+/* Reserve the plot's measured footprint before the first client render. */
+.pc-input .pc-initial{width:100%}
+.pc-input .pc-time{font-size:.75rem;font-weight:480;fill:var(--sub)}
+.pc-plot{display:flex;align-items:flex-start;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.pc-plot .pc-input{flex:1;min-width:0}
+.pc-axis{flex:none;fill:var(--sub);font-size:.83rem;font-variant-numeric:tabular-nums;user-select:none}
+@container (max-width:479px){.pc-axis{font-size:.75rem}}
+.pc-compact .pc-count{paint-order:stroke;stroke:var(--card);stroke-width:3px;stroke-linejoin:round}
+.pc-compact .pc-date,.pc-compact .pc-time{font-size:11px}
+.pc-compact .pc-current .pc-time,.pc-compact .pc-selected-date{font-weight:700;fill:var(--strong)}
+@container (max-width:350px){
+ .pulse-combo .pc-legend{font-size:.76rem;gap:8px;flex-wrap:wrap}
+ .pc-legend span{gap:4px}
+}
+.pc-input[data-narrow] .pc-current :is(.pc-bar,.pc-likes){filter:none}
+.pc-input[data-narrow] .pc-nearby .pc-bar{opacity:.88}
+.pc-input[data-narrow] .pc-nearby .pc-likes{opacity:.95}
+
+/* Approximate readings share the bars but never look like an on-time one. */
+.pulse-combo [data-approx] .pc-bar,.pulse-combo [data-approx] .pc-likes{fill-opacity:.42}

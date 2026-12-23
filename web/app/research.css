@@ -1,0 +1,89 @@
+.study,.siteAbout{--quiet:color-mix(in srgb,var(--ink) 75%,var(--sub));--accent:light-dark(#415cb0,#afc1ff);--subtle:color-mix(in srgb,var(--accent) 10%,var(--card));scroll-margin-top:18px}
+.study{container-type:inline-size;--accent:var(--strong)}
+.study summary,.siteAbout summary{cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.study summary::-webkit-details-marker,.siteAbout summary::-webkit-details-marker{display:none}
+.study details[open]>summary>svg,.siteAbout[open]>summary>svg{transform:rotate(180deg)}
+.study summary>svg,.siteAbout summary>svg{color:var(--sub)}
+.study a,.study button,.siteAbout summary{border-radius:8px}
+.study a{display:inline-flex;align-items:center;justify-content:center;min-height:36px;gap:4px;font-weight:500;font-size:.875rem;color:var(--accent);white-space:nowrap}
+.study a:focus-visible,.study button:focus-visible,.study summary:focus-visible,.siteAbout summary:focus-visible{outline-offset:0}
+.study p,.siteAbout p{font-size:1rem;line-height:1.72;margin:12px 0;color:var(--quiet);overflow-wrap:anywhere;text-wrap:pretty}
+.study p:last-child{margin-bottom:0}
+.study .studyHint,.artistGrid small{font-size:.875rem;color:var(--sub);line-height:1.55}
+.siteAbout summary{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:51px;font-weight:580;font-size:.94rem}
+.siteAbout p:first-child{margin-top:0;text-wrap:balance}
+.groupReport .heading{flex-wrap:wrap}
+.groupReport .metric{width:100%}
+.groupReport .valuebar strong{font-size:clamp(1.5rem,10.4cqw,3.25rem);letter-spacing:-.038em}
+.groupReport .rankBars{min-height:220px}
+.groupReport .rankBars .chartinput{outline-offset:0}
+.groupReport .rankBars .chartinput text{font-size:clamp(.71rem,3.75cqw,.82rem)}
+.groupReport .rankBars .chartinput text.hot{font-weight:680}
+.artistGrid,.artistLine{display:grid;align-items:center;grid-template-columns:minmax(0,1fr) minmax(0,.94fr) minmax(0,1.23fr) 16px;gap:8px}
+.artistGrid>span:nth-child(3){text-align:right}
+.artistGrid.studyHint{padding-bottom:10px}
+.memberReport details{border-top:1px solid var(--edge)}
+.memberReport summary{min-height:66px;padding:10px 0;font-size:.98rem}
+.artistGrid b{font-weight:630;letter-spacing:-.012em}
+.artistGrid small{display:block;line-height:1.45;margin-top:1px}
+.artistGrid .rankMove{display:flex;align-items:center;gap:3px;width:max-content;white-space:nowrap;font-weight:560}
+.rankMove svg{width:1.05em;height:1.05em;flex:none}
+.artistGrid>*{overflow-wrap:anywhere}
+.artistHistory{border-radius:14px;background:var(--soft);padding:12px 14px 13px;margin:0 0 12px}
+.artistLine{grid-template-columns:minmax(0,.75fr) minmax(0,1fr) minmax(0,1.4fr);font-size:.88rem}
+.artistLine>*:nth-child(2){justify-self:start}.artistLine>*:last-child{justify-self:end}
+.artistLine[aria-current=true]{color:var(--strong);font-weight:680}
+.artistLine:not(.studyHint){min-height:35px;font-variant-numeric:tabular-nums}
+.artistHistory .studyHint{margin:2px 0 5px}
+.memberReport>p.studyHint{border-top:1px solid var(--edge);padding:12px 0 6px;margin:0}
+footer .siteAbout{grid-column:1/-1;min-width:0}
+.siteAbout summary{min-height:42px;color:var(--sub);font-size:.88rem}
+.siteAbout[open] summary{color:var(--ink)}
+.siteAbout>div{padding:8px 0 16px}
+.siteAbout p.respect{
+ margin:16px calc(-1 * var(--pad));
+ padding:14px var(--pad);
+ color:var(--ink);
+ background:var(--card);
+ box-shadow:var(--shadow);
+ border-radius:16px;
+ font-size:.94rem;
+ line-height:1.65;
+ font-weight:500;
+ text-wrap:pretty;
+}
+.siteAbout .respect span{display:inline-block;max-width:100%}
+.shell[data-lang="zh"] .siteAbout p{line-break:strict}
+.shell[data-lang="zh"] .siteAbout .respect+p,.siteAbout p.archiveInfo{text-wrap:balance}
+.shell[data-lang="zh"] .about p{text-wrap:balance;line-break:strict}
+.shell[data-lang="ko"] .siteAbout p{word-break:keep-all}
+.siteAbout p.archiveInfo{margin:18px 0 0;padding-top:14px;border-top:1px solid var(--edge);font-size:.875rem;color:var(--sub);line-height:1.6}
+@media(hover:hover){.siteAbout summary:hover{color:var(--accent)}.study .artistGrid:not(.studyHint):hover{background:var(--soft)}}
+@container(max-width:395px){
+ .artistGrid{grid-template-columns:minmax(0,.96fr) minmax(0,.8fr) minmax(0,1.28fr) 16px;gap:6px}
+ .memberReport summary{font-size:.92rem}
+ .artistGrid small,.study .studyHint{font-size:.83rem}
+ .artistHistory{padding-inline:10px}
+}
+@container(max-width:292px){
+ .memberReport summary{font-size:.875rem}
+ .artistGrid{gap:4px}
+ .artistHistory .artistLine{font-size:.82rem}
+}
+@media(min-width:901px){.study,.siteAbout{scroll-margin-top:26px}}
+
+.readingSources{display:flex;align-items:center;flex-wrap:wrap;gap:2px 14px}
+.memberReport,.groupReport{font-variant-numeric:tabular-nums}
+.readingSources a{display:inline-flex;align-items:center;min-height:42px;color:var(--accent);font-weight:560}
+.readingSources{font-size:.875rem;color:var(--sub);margin:12px 0 -10px;overflow-wrap:anywhere}
+.readingSources a{color:var(--strong);text-decoration:underline;text-underline-offset:3px}
+@container(max-width:327px){
+ .groupReport .valuebar{gap:7px}
+ .groupReport .deltawrap.wide b{font-size:.79rem;padding:2px 5px}
+ .groupReport .deltawrap.wide span{font-size:.73rem}
+ .memberReport .monthRecords h2 span{font-size:.74rem}
+}
+
+.memberReport[data-without-ranks] .artistGrid{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) 16px}
+.memberReport[data-without-ranks] .artistGrid>span:nth-child(2){text-align:right}
+.artistLine{grid-template-columns:minmax(0,.96fr) minmax(0,.93fr) minmax(0,1.42fr)}

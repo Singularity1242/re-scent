@@ -1,0 +1,67 @@
+.honorPanel{container-type:inline-size}
+.mainpanel.honorPanel .heading{flex-wrap:wrap;gap:13px;margin-bottom:var(--metric-gap)}
+.honorSummary{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px}
+.honorTotal{color:var(--sub);font-size:.94rem;font-weight:520;white-space:nowrap}
+.honorPanel [data-browse]{touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab}
+.honorPanel [data-browse] button{touch-action:pan-y pinch-zoom}
+.honorPanel [data-browse]:active,.honorPanel [data-browse]:active button{cursor:grabbing}
+.honorPanel .honorYears button:active{transform:none}
+.honorPanel .honorYears{display:flex;flex-wrap:wrap;max-width:100%;gap:2px;overflow:hidden}
+.honorYears button{flex:1 0 auto;min-height:34px;padding:6px 13px;font-size:.875rem;font-variant-numeric:tabular-nums}
+.honorYears button:focus-visible{outline-offset:-3px}
+.honorPanel .honorYears button[aria-pressed=true]{color:var(--strong)}
+.honorShowcase{position:relative;color:var(--ink)}
+.honorPanel [role=slider]:focus-visible{outline-offset:-3px;border-radius:10px}
+.honorStage{height:clamp(180px,81cqw,410px);position:relative;isolation:isolate;overflow:hidden}
+.honorStage::before{content:'';position:absolute;inset:24% 0 23%;border-radius:clamp(12px,4cqw,18px);background:linear-gradient(110deg,#090a0f,#12141c 48%,#0b0c12);box-shadow:inset 0 5px 14px #0008,inset 0 0 0 1px #0003;pointer-events:none}
+.honorItem{--side:min(79cqw,398px);position:absolute;display:grid;place-items:center;width:var(--side);height:var(--side);margin:calc(var(--side) / -2) 0 0 calc(var(--side) / -2);transition:none;cursor:pointer}
+.honorItem:is([data-model=show],[data-model=ska]){--side:min(61cqw,392px)}
+.honorItem:is([data-model=diploma],[data-model=scroll],[data-model=kexpo]){--side:min(67cqw,398px)}
+.honorItem::before{content:'';position:absolute;inset:88% 24% 0;background:radial-gradient(ellipse,#0007,transparent 68%);pointer-events:none;z-index:-1}
+/* Keep the clear margins of the enlarged image off the two side targets. */
+.honorItem[aria-pressed=true]::after{content:'';position:absolute;inset:0 max(0px,calc(var(--side) / 2 - 27cqw));pointer-events:auto;cursor:grab}
+.honorItem img,.honorItem canvas{display:block;grid-area:1/1;width:100%;height:100%;pointer-events:none;-webkit-user-drag:none;min-width:0;min-height:0;filter:drop-shadow(0 2px 2px #0005) drop-shadow(4px 10px 7px #0006)}
+.honorItem :is(img,canvas){transform:translateX(var(--art-offset,0%))}
+.honorItem canvas:not([data-frame]),.honorItem canvas[data-frame]~img,.honorItem img:not([data-visible]){visibility:hidden}
+.honorCaption{display:grid;text-align:center;justify-items:center;gap:5px;padding:6px var(--pad) 19px}
+.honorCaption strong{line-height:1.35;font-size:clamp(1.1rem,4.9cqw,1.42rem);font-weight:650;overflow-wrap:anywhere;text-wrap:balance}
+.honorCaption div{display:flex;align-items:center;justify-content:center;gap:5px 10px;flex-wrap:wrap;color:var(--sub);font-size:.88rem}
+.honorCaption time{color:var(--strong);font-variant-numeric:tabular-nums}
+.honorCaption span{display:flex;align-items:center;gap:10px}
+.honorCaption span::before{content:'';height:12px;width:1px;background:var(--edge)}
+.honorMonths{position:relative;height:var(--caption-height);overflow:hidden;border-top:1px solid var(--edge)}
+.honorMonths button{position:absolute;top:4px;bottom:5px;width:20%;display:grid;justify-items:center;align-content:center;gap:3px;color:var(--sub);transition:color .19s}
+.honorMonths b{font-weight:540;font-size:.94rem}
+.honorMonths button[aria-pressed=true]{color:var(--strong)}
+.honorMonths [aria-pressed=true] b{font-weight:700}
+.honorMonths::before{content:"";position:absolute;left:calc(50% - 14px);width:28px;height:2.5px;background:var(--strong);border-radius:0 0 3px 3px}
+.honorLedger ol{list-style:none;padding:0;margin:0}
+.honorLedger li+li{border-top:1px solid var(--edge)}
+.honorLedger button{display:grid;width:100%;grid-template-columns:3.2em 18px minmax(0,1fr);gap:13px;align-items:center;min-height:68px;padding-block:10px;font-size:.95rem;line-height:1.4}
+.honorLedger time,.honorLedger small,.honorLedger svg{color:var(--sub)}
+.honorLedger svg{justify-self:center}
+.honorLedger time{font-variant-numeric:tabular-nums;font-size:.9rem}
+.honorLedger small{display:block;font-size:.835rem;margin-top:2px}
+.honorLedger b{font-weight:580;overflow-wrap:anywhere}
+.honorLedger button[aria-pressed=true] :is(time,svg,b){color:var(--strong)}
+.honorLedger button[aria-pressed=true] b{font-weight:660}
+.honorFooter::before{display:none}
+@media(hover:hover){
+ .honorLedger button:hover b,.honorMonths button:hover{color:var(--strong)}
+}
+@container(max-width:560px){
+ .honorSummary{width:100%;justify-content:space-between;column-gap:8px}
+ .honorTotal{font-size:.875rem}
+ .honorPanel .honorYears{width:100%}
+ .honorPanel .honorYears button{min-height:36px;padding-inline:6px}
+}
+@container(max-width:505px){
+ .honorStage::before{inset-block:26%}
+ .honorCaption{padding-bottom:15px;gap:4px}
+ .honorCaption div{font-size:.8125rem}
+}
+@media(prefers-reduced-motion:no-preference){
+ .honorCaption,.honorLedger ol{animation:honorFade .26s ease both}
+ @keyframes honorFade{from{opacity:.28;transform:translateY(3px)}}
+}
+@media(prefers-reduced-motion:reduce){.honorPanel button,.honorLedger button{transition:none}}

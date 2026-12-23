@@ -1,0 +1,21 @@
+/* The audience card mounts on demand. Allocate its plot independently of
+   the first SVG and the presence of a precision note or previous reading. */
+.mainpanel.countGraph{
+ display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 1fr auto auto;
+ min-height:var(--chart-height)
+}
+.countGraph>.curve{margin-block:var(--title-gap) 6px;min-width:0}
+.countGraph .chartinput{position:absolute;inset:0}
+.countGraph .chartinput>svg{width:100%;height:100%}
+.countGraph>.graphcaption{grid-row:5}
+.countStats{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:5px 12px;margin:var(--metric-gap) 0 0;font-variant-numeric:tabular-nums}
+.countStats small+small,.countStats b{text-align:right}
+.countStats small{display:block;color:var(--sub);font-size:.83rem}
+.countStats strong{grid-column:1;grid-row:2;font-size:clamp(1.55rem,8.25vw,2.4rem);line-height:1.25;letter-spacing:-.04em}
+.countStats b{grid-column:2;grid-row:2;font-size:1.05rem}
+.countPrecision{text-wrap:balance;margin:6px 0 12px;text-align:center;color:var(--sub);font-size:.86rem;line-height:1.5}
+.countGraph .graphcaption{justify-content:center;color:var(--sub);font-size:.86rem}
+.countRow{width:100%;display:grid;grid-template-columns:1fr auto 1fr;gap:8px;text-align:left;align-items:center;min-height:calc(var(--caption-height) - 2px);padding:12px 0;border-top:1px solid var(--edge);font-variant-numeric:tabular-nums;font-size:.93rem}
+.countRow b{text-align:center}
+.countRow :last-child{text-align:right}
+.countRow[aria-pressed=true]{color:var(--strong)}
