@@ -1,16 +1,16 @@
 {
- "updated": "2026-12-24T04:33:57+09:00",
+ "updated": "2026-12-24T04:37:44+09:00",
  "sources": {
   "youtube_posts": {
    "ok": false,
-   "checked": "2026-12-24T04:33:51+09:00",
+   "checked": "2026-12-24T04:37:41+09:00",
    "detail": "Unavailable: YOUTUBE_API_KEY is not set"
   },
   "tiktok_posts": {
    "ok": true,
-   "checked": "2026-12-24T04:33:53+09:00",
-   "detail": "30 listed, 0 new",
-   "last_ok": "2026-12-24T04:33:53+09:00"
+   "checked": "2026-12-24T04:37:41+09:00",
+   "detail": "30 listed",
+   "last_ok": "2026-12-24T04:37:41+09:00"
   }
  }
 }
