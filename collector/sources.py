@@ -269,15 +269,15 @@ def google_trends(last):
 
 
 def naver_datalab(last):
-    """The official API needs a free Naver developer ID. Without one this stays blank."""
+    """The official search trend API (NAVER API HUB). Without a key this stays blank."""
     client, secret = (os.environ.get(k, "").strip() for k in ("NAVER_CLIENT_ID", "NAVER_CLIENT_SECRET"))
     if not client or not secret:
         raise Unavailable("Naver key is not set")
     body = {"startDate": last[:8] + "01", "endDate": last, "timeUnit": "date",
             "keywordGroups": [{"groupName": "RESCENE", "keywords": TERMS}]}
     try:
-        reply = get("https://openapi.naver.com/v1/datalab/search",
-                    {"X-Naver-Client-Id": client, "X-Naver-Client-Secret": secret, "Content-Type": "application/json"},
+        reply = get("https://naverapihub.apigw.ntruss.com/search-trend/v1/search",
+                    {"X-NCP-APIGW-API-KEY-ID": client, "X-NCP-APIGW-API-KEY": secret, "Content-Type": "application/json"},
                     json.dumps(body).encode())
     except HTTPError as error:
         raise Unavailable(f"Naver DataLab: HTTP {error.code}") from None
