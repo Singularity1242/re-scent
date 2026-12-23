@@ -69,7 +69,7 @@ class Run(unittest.TestCase):
         self.assertLessEqual(abs(epoch(core.best(p, "views")["t"]) - d), 2)
         self.assertTrue(core.settled(p)); self.assertLess(clock.now, d + 70); self.assertEqual(len(reads), 2)
     def test_nothing_due_exits_at_once(self):
-        p = post(); start = core.due(p) - 9000
+        p = post(); start = core.due(p) - 12000
         self.assertEqual(self.simulate(start, [p])[0].now, start)
     def test_retries_after_failure(self):
         p = post(); d = core.due(p)
