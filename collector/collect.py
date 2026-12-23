@@ -61,6 +61,13 @@ def store(posts, status):
     publish("Three-hour readings")
 
 
+def check():
+    """Read the newest posts now, only to see that the numbers arrive. Nothing is recorded."""
+    posts = load("data/posts.json", [])
+    for reader, prefix in ((sources.youtube_counts, "yt:"), (sources.tiktok_counts, "tt:")):
+        print(attempt({}, "check " + prefix, lambda: reader([p for p in posts if p["id"].startswith(prefix)][-4:])))
+
+
 def main():
     posts, status = load("data/posts.json", []), load("data/status.json", {})
     end = time.time() + HORIZON
@@ -80,4 +87,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    check() if "--test" in sys.argv else main()

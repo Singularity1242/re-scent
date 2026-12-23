@@ -1,6 +1,8 @@
 name: 三小时读数
 on:
   workflow_dispatch:
+    inputs:
+      test: {description: 只测试能不能读到，不记录, type: boolean, default: false}
   schedule:
     # 韩国时间 00:40 03:20 05:53 08:40 11:20 13:53 16:40 19:20 21:53，每天 9 次
     - cron: '40 15,23,7 * * *'
@@ -22,6 +24,6 @@ jobs:
       - run: |
           git config user.name rescene-bot
           git config user.email rescene-bot@users.noreply.github.com
-          python collector/collect.py
+          python collector/collect.py ${{ inputs.test && '--test' || '' }}
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
