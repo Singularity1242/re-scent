@@ -1,6 +1,6 @@
 """Find new posts, wait for each three-hour mark, read it, and stop.
 
-A run looks 70 minutes ahead. GitHub may start a scheduled run late, and this
+A run looks 90 minutes ahead. GitHub may start a scheduled run late, and this
 gives every mark at least one earlier run that is already waiting for it.
 """
 from concurrent.futures import ThreadPoolExecutor
@@ -12,10 +12,10 @@ import feed
 import sources
 from core import (AUTOMATIC, ROOT, WINDOW, add_reading, due, explain_gaps, kst, load, merge, publish, save, settled)
 
-LOOKAHEAD = 70 * 60
+LOOKAHEAD = 90 * 60
 MAX_RUN = 150 * 60
-REFRESH = 15 * 60
-OFFSETS = [-120, 0, 60, 120, 180, 240, 285]     # a safety read, the mark itself, then retries only if needed
+REFRESH = 60 * 60
+OFFSETS = [-60, 0, 60, 120]     # a safety read, the mark itself, then two retries only if needed
 
 
 def note(status, name, ok, detail=""):
