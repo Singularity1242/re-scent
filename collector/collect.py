@@ -1,141 +1,83 @@
-"""Find new posts, wait for each three-hour mark, read it, and stop.
+"""Three-hour readings. Find posts, wait for the mark, copy two numbers, stop.
 
 Nine runs a day, at most 2 h 50 min apart, so every post is found before its
 mark. A run waits for each mark that falls before the next run.
 """
-from concurrent.futures import ThreadPoolExecutor
-import subprocess
 import sys
 import time
 
 import feed
 import sources
-from core import (AUTOMATIC, ROOT, WINDOW, add_reading, due, explain_gaps, kst, load, merge, publish, save, settled)
+from core import AUTOMATIC, ROOT, WINDOW, add_reading, attempt, due, explain_gaps, kst, load, merge, publish, save, settled
 
-LOOKAHEAD = 190 * 60
-MAX_RUN = 200 * 60
-REFRESH = 60 * 60
-OFFSETS = [-60, 0, 60, 120]     # a safety read, the mark itself, then two retries only if needed
-
-
-def note(status, name, ok, detail=""):
-    row = status.setdefault("sources", {}).setdefault(name, {})
-    row.update(ok=ok, checked=kst(time.time()), detail=detail)
-    if ok:
-        row["last_ok"] = row["checked"]
-    print(row["checked"], name, "ok" if ok else "FAILED", detail, flush=True)
-
-
-def save_cover(item, pictures):
-    file = ROOT / "site" / "tiktok" / (item["id"][3:] + ".webp")
-    if file.exists() or not pictures:
-        return
-    try:
-        request = sources.Request(pictures[0], headers={"User-Agent": sources.AGENT})
-        with sources.urlopen(request, timeout=15) as response:
-            body = response.read(3_000_000)
-        if response.headers.get_content_type().startswith("image/") and len(body) > 200:
-            file.write_bytes(body)
-    except OSError:
-        pass                                      # a cover is decoration, never a reason to stop
+HORIZON = 190 * 60
+OFFSETS = (-60, 0, 60, 120)     # a safety read, the mark itself, then two retries only if needed
 
 
 def discover(posts, status):
-    now = time.time()
-    known = {p["id"]: p for p in posts}
-    try:
-        found = sources.youtube_posts(known)
-        added = merge(posts, found, now)
-        note(status, "youtube_posts", True, f"{len(found)} listed, {len(added)} new")
-    except Exception as error:                    # one platform never stops the other
-        note(status, "youtube_posts", False, f"{type(error).__name__}: {error}"[:200])
-    try:
-        rows = sources.tiktok_listing()
-        added = {p["id"] for p in merge(posts, [r[0] for r in rows], now)}
-        for item, _, pictures in rows:
-            if item["id"] in added:
-                save_cover(item, pictures)
-        note(status, "tiktok_posts", True, f"{len(rows)} listed, {len(added)} new")
-    except Exception as error:
-        note(status, "tiktok_posts", False, f"{type(error).__name__}: {error}"[:200])
+    for name, listing in (("youtube_posts", lambda: sources.youtube_posts({p["id"]: p for p in posts})),
+                          ("tiktok_posts", sources.tiktok_posts)):
+        found = attempt(status, name, listing, lambda rows: f"{len(rows)} listed")
+        merge(posts, found or [], time.time())
+    for post in posts:
+        if post.get("cover"):
+            sources.save_cover(post.pop("cover"), ROOT / "site/tiktok" / (post["id"][3:] + ".webp"))
 
 
 def read(posts, status):
-    groups = {"youtube": [p for p in posts if p["id"].startswith("yt:")],
-              "tiktok": [p for p in posts if p["id"].startswith("tt:")]}
-    readers = {"youtube": sources.youtube_counts, "tiktok": sources.tiktok_counts}
-    def one(name):
-        try:
-            return readers[name](groups[name]), time.time(), ""
-        except Exception as error:
-            return {}, time.time(), f"{type(error).__name__}: {error}"[:200]
-    names = [n for n in groups if groups[n]]
-    with ThreadPoolExecutor(2) as pool:
-        for name, (counts, when, problem) in zip(names, pool.map(one, names)):
-            hits = 0
-            for post in groups[name]:
-                post["tries"] = post.get("tries", 0) + 1
-                hits += add_reading(post, when, counts.get(post["id"], {}), post["url"])
-            note(status, name + "_counts", hits == len(groups[name]), problem or f"{hits}/{len(groups[name])} read")
+    for name, prefix, reader in (("youtube_counts", "yt:", sources.youtube_counts),
+                                 ("tiktok_counts", "tt:", sources.tiktok_counts)):
+        batch = [p for p in posts if p["id"].startswith(prefix)]
+        if not batch:
+            continue
+        counts = attempt(status, name, lambda: reader(batch), lambda r: f"{len(r)}/{len(batch)} read") or {}
+        for post in batch:
+            post["tries"] = post.get("tries", 0) + 1
+            add_reading(post, time.time(), counts.get(post["id"], {}), post["url"])
 
 
-def store(posts, status, message):
+def read_group(group, status):
+    """Posts whose marks are close together share one series of reads."""
+    moments = sorted({due(p) + o for p in group for o in OFFSETS})
     now = time.time()
-    explain_gaps(posts, now)
-    status["updated"] = kst(now)
+    if any(due(p) < now for p in group):
+        moments = [now] + [m for m in moments if m > now]       # joined late: read at once
+    for moment in moments:
+        if all(map(settled, group)):
+            return
+        time.sleep(max(0, moment - time.time()))
+        batch = [p for p in group if not settled(p) and abs(due(p) - time.time()) <= WINDOW
+                 and time.time() >= due(p) + OFFSETS[0] - 1]
+        if batch:
+            read(batch, status)
+
+
+def store(posts, status):
+    explain_gaps(posts, time.time())
+    status["updated"] = kst(time.time())
     save("data/posts.json", posts)
     save("data/status.json", status)
     feed.build()
-    publish(message)
-
-
-def waiting(posts, now, until):
-    return [p for p in posts if p["kind"] in AUTOMATIC and not settled(p)
-            and due(p) + WINDOW > now and due(p) - WINDOW < until]
-
-
-def next_slot(post, after):
-    return next((due(post) + o for o in OFFSETS if due(post) + o > after), None)
+    publish("Three-hour readings")
 
 
 def main():
-    began = time.time()
     posts, status = load("data/posts.json", []), load("data/status.json", {})
-    discover(posts, status)
-    store(posts, status, "Check for new posts")
-    refreshed, read_at = time.time(), {}
-    while time.time() - began < MAX_RUN:
+    end = time.time() + HORIZON
+    while True:
+        discover(posts, status)
+        store(posts, status)
         now = time.time()
-        queue = waiting(posts, now, now + LOOKAHEAD)
+        queue = sorted((p for p in posts if p["kind"] in AUTOMATIC and not settled(p)
+                        and now < due(p) + WINDOW and due(p) < end), key=due)
         if not queue:
-            break
-        slots = {}
-        for post in queue:
-            last = read_at.get(post["id"])
-            # Joined in the middle of a window: read at once, then follow the slots.
-            slots[post["id"]] = now if last is None and now > due(post) else next_slot(post, last or now)
-        times = [s for s in slots.values() if s]
-        if not times:
-            break
-        wake = min(times)
-        if wake - now > 60 and now - refreshed > REFRESH:
-            discover(posts, status)
-            refreshed = time.time()
+            return
+        wait = due(queue[0]) + OFFSETS[0] - now
+        if wait > 3900:
+            time.sleep(3600)            # look for new posts once more on the way
             continue
-        if wake > now:
-            time.sleep(min(wake - now, 60 if wake - now > 90 else wake - now))
-            if time.time() < wake - .5:
-                continue
-        now = time.time()
-        batch = [p for p in queue if slots[p["id"]] and slots[p["id"]] <= now + 20]
-        read(batch, status)
-        for post in batch:
-            read_at[post["id"]] = max(time.time(), slots[post["id"]])
-        if any(settled(p) for p in batch) or not waiting(posts, time.time(), time.time() + 60):
-            store(posts, status, "Record 3-hour readings")
-    store(posts, status, "Record 3-hour readings")
+        read_group([p for p in queue if due(p) - due(queue[0]) <= WINDOW], status)
 
 
 if __name__ == "__main__":
-    sys.path.insert(0, str(ROOT / "collector"))
     main()

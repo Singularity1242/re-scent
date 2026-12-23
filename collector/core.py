@@ -59,6 +59,20 @@ def publish(message):
     raise RuntimeError("push failed")
 
 
+def attempt(status, name, action, describe=str):
+    """Run one source and note the outcome. One platform never stops another."""
+    row = status.setdefault("sources", {}).setdefault(name, {})
+    row["checked"] = kst(time.time())
+    try:
+        value = action()
+        row.update(ok=True, detail=describe(value)[:200], last_ok=row["checked"])
+    except Exception as error:
+        value = None
+        row.update(ok=False, detail=f"{type(error).__name__}: {error}"[:200])
+    print(row["checked"], name, "ok" if row["ok"] else "FAILED", row["detail"], flush=True)
+    return value
+
+
 def due(post):
     return epoch(post["at"]) + THREE_HOURS
 
@@ -114,7 +128,6 @@ def explain_gaps(posts, now):
 def merge(posts, found, now):
     """Add new posts by ID. A known post keeps its readings."""
     known = {p["id"]: p for p in posts}
-    added = []
     for item in found:
         old = known.get(item["id"])
         if old is None:
@@ -123,7 +136,6 @@ def merge(posts, found, now):
             row = {**item, "found": kst(now), "readings": []}
             posts.append(row)
             known[row["id"]] = row
-            added.append(row)
         elif not old["readings"] and now < epoch(item["at"]) + THREE_HOURS - WINDOW:
             # A premiere or stream can get its real start time after it is first seen.
             for key in ("at", "basis", "kind"):
@@ -131,4 +143,3 @@ def merge(posts, found, now):
         if old is not None and item.get("ended"):
             old["ended"] = item["ended"]
     posts.sort(key=lambda p: (epoch(p["at"]), p["id"]))
-    return added
