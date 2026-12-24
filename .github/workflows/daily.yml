@@ -4,12 +4,8 @@ on:
     inputs:
       test: {description: 只测试能不能读到，不记录, type: boolean, default: false}
   schedule:
-    # 韩国时间 23:13 启动，等到 23:50 再读。后两次是备用，已经记过就跳过。
-    - cron: '13 14 * * *'
-    - cron: '42 14 * * *'
-    - cron: '20 15 * * *'
-    # 韩国时间中午再查一次搜索指数
-    - cron: '20 3 * * *'
+    # 主要由 cron-job.org 在韩国时间 23:48、0:20、12:20 启动。这里只留一次备用，已经记过就跳过。
+    - cron: '35 15 * * *'
 permissions:
   contents: write
 concurrency:

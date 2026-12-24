@@ -1,16 +1,27 @@
 """Three-hour readings. Find posts, wait for the mark, copy two numbers, stop.
 
-A run starts every two hours, so every post is found before its mark. A run waits for each mark that falls before the next run.
+The outside timer starts a run at minute 56 of each hour in RUN_HOURS (KST), just before the full hour, when most marks fall.
+A run reads the marks that come before the next run and ends. With none, it is over in under a minute.
 """
+from datetime import datetime, timedelta
 import sys
 import time
 
 import feed
 import sources
-from core import FIRST_DAY, ROOT, WINDOW, add_reading, attempt, due, explain_gaps, kst, load, merge, publish, save, settled
+from core import FIRST_DAY, KST, ROOT, WINDOW, add_reading, attempt, due, explain_gaps, kst, load, merge, publish, save, settled
 
-HORIZON = 190 * 60
+RUN_HOURS = (0, 1, 2, 3, 5, 7, 9, 11, 13, 15, 17, 18, 19, 20, 21, 22, 23)   # must match the timer at cron-job.org
+RUN_MINUTE = 56
 OFFSETS = (-60, 0, 60, 120)     # a safety read, the mark itself, then two retries only if needed
+
+
+def next_run(now):
+    """When the timer fires again. A start up to two minutes early still counts as this run."""
+    slot = datetime.fromtimestamp(now + 120, KST).replace(minute=RUN_MINUTE, second=0, microsecond=0)
+    while slot.timestamp() <= now + 120 or slot.hour not in RUN_HOURS:
+        slot += timedelta(hours=1)
+    return slot.timestamp()
 
 
 def discover(posts, status):
@@ -74,7 +85,7 @@ def check():
 
 def main():
     posts, status = load("data/posts.json", []), load("data/status.json", {})
-    end = time.time() + HORIZON
+    end = next_run(time.time()) + 60        # the next run needs a moment to get ready
     while True:
         discover(posts, status)
         store(posts, status)

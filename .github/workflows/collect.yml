@@ -3,9 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       test: {description: 只测试能不能读到，不记录, type: boolean, default: false}
-  schedule:
-    # 每两小时一次（韩国时间单数点的 19 分）
-    - cron: '19 */2 * * *'
+  # 由 cron-job.org 启动：韩国时间每个指定整点的前 4 分钟，时间表见 collect.py 的 RUN_HOURS
 permissions:
   contents: write
 concurrency:
@@ -13,7 +11,7 @@ concurrency:
 jobs:
   collect:
     runs-on: ubuntu-latest
-    timeout-minutes: 215
+    timeout-minutes: 135
     steps:
       - uses: actions/checkout@v5
         with: {ref: main}   # a run that waited in the queue must start from the newest data

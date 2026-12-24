@@ -75,24 +75,41 @@ class Run(unittest.TestCase):
              mock.patch.object(sources, "youtube_counts", yt), mock.patch.object(sources, "tiktok_counts", tt):
             collect.main()
         return clock, reads
+    def timed(self, start, stop, posts, fail=lambda t: False):
+        """Runs as the outside timer starts them, one after another."""
+        clock = Clock(start)
+        while clock.now < stop:
+            began = clock.now
+            clock, reads = self.simulate(began + 15, posts, fail)
+            clock.now = max(clock.now, collect.next_run(began))
+            if len(reads) and all(map(core.settled, posts)): break
+        return clock
     def test_hits_the_mark(self):
         p = post(); d = core.due(p)
-        clock, reads = self.simulate(d - 3000, [p])
+        clock, reads = self.simulate(d - 230, [p])
         self.assertLessEqual(abs(epoch(core.best(p, "views")["t"]) - d), 2)
         self.assertTrue(core.settled(p)); self.assertLess(clock.now, d + 70); self.assertEqual(len(reads), 2)
     def test_nothing_due_exits_at_once(self):
-        p = post(); start = core.due(p) - 12000
+        p = post(); start = core.due(p) - 7500
         self.assertEqual(self.simulate(start, [p])[0].now, start)
+    def test_schedule(self):
+        for start, hour in (("00:56:11", "01:56"), ("03:56:11", "05:56"), ("00:55:30", "01:56"), ("23:56:20", "00:56")):
+            self.assertEqual(kst(collect.next_run(epoch(f"2026-12-25T{start}+09:00")))[11:16], hour)
+    def test_every_minute_of_the_day_is_read(self):
+        for minute in range(0, 1440, 7):
+            p = post(at=kst(epoch("2026-12-25T00:00:07+09:00") + minute * 60)); d = core.due(p)
+            self.timed(collect.next_run(d - 9000), d + 60, [p])
+            self.assertLessEqual(abs(epoch(core.best(p, "views")["t"]) - d), 20, p["at"])
     def test_long_wait(self):
-        p = post(); d = core.due(p)
-        self.simulate(d - 11000, [p]); self.assertLessEqual(abs(epoch(core.best(p, "views")["t"]) - d), 2)
+        p = post(at="2026-12-25T18:50:07+09:00"); d = core.due(p)
+        self.simulate(d - 3200, [p]); self.assertLessEqual(abs(epoch(core.best(p, "views")["t"]) - d), 2)
     def test_retries_after_failure(self):
         p = post(); d = core.due(p)
-        self.simulate(d - 600, [p], lambda t: t < d + 100)
+        self.simulate(d - 230, [p], lambda t: t < d + 100)
         self.assertAlmostEqual(epoch(core.best(p, "views")["t"]) - d, 121, delta=2)
     def test_total_failure_is_blank(self):
         p = post(); d = core.due(p)
-        clock, _ = self.simulate(d - 600, [p], lambda t: True)
+        clock, _ = self.simulate(d - 230, [p], lambda t: True)
         self.assertEqual(p["readings"], []); core.explain_gaps([p], d + 400); self.assertEqual(p["missed"], "source_failed")
     def test_joins_late(self):
         p = post(); d = core.due(p)
@@ -100,7 +117,7 @@ class Run(unittest.TestCase):
     def test_three_posts_and_two_platforms(self):
         a, b = post(), post(id="yt:bbbbbbbbbbb", at="2026-12-25T18:30:10+09:00")
         c = post(id="tt:7722344029202943239", kind="tiktok", at="2026-12-25T18:00:00+09:00", url="x")
-        self.simulate(core.due(a) - 1200, [a, b, c])
+        self.simulate(core.due(a) - 230, [a, b, c])
         for p in (a, b, c):
             self.assertLessEqual(abs(epoch(core.best(p, "views")["t"]) - core.due(p)), 30, p["id"])
 
