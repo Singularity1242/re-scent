@@ -4,19 +4,8 @@ import {useLocale} from './locale'
 import {FIRST_MONTH,TRACKING_START} from '@/lib/pulse/history'
 import {useEffect,useRef} from 'react'
 
-function Respect(){
- const {lang,t}=useLocale()
- if(lang==='zh')return <p className="respect"><span>请勿曲解或滥用本站数据，</span><span>也请勿借此攻击、贬低或骚扰他人。</span></p>
- return <p className="respect">{t(
- '',
- 'Please don’t misrepresent or misuse the data, or use it to attack, belittle or harass anyone.',
- '데이터를 왜곡하거나 악용하지 말고, 이를 빌미로 누구도 공격하거나 비하하거나 괴롭히지 말아 주세요.',
- 'データの歪曲や悪用はお控えください。誰かを攻撃したり、傷つけたり、嫌がらせをしたりするために使わないでください。'
- )}</p>
-}
 export default function SiteAbout(){
- const {t,date}=useLocale()
- const year=TRACKING_START.slice(0,4)
+ const {t}=useLocale()
  const el=useRef<HTMLDetailsElement>(null)
  useEffect(()=>{
   const reveal=()=>{
@@ -32,25 +21,29 @@ export default function SiteAbout(){
   <summary>{t('关于本站','About this site','사이트 소개','このサイトについて')}<ChevronDown size={17} aria-hidden="true"/></summary>
   <div>
   <p>{t(
-   '我们参考 RESCENE 官方频道的公开数据，持续记录她们的点滴变化。希望每一位喜欢和关注 RESCENE 的人，都能在这里了解她们的近况，也能在日后回顾她们走过的路。',
-   'We use public data from RESCENE’s official channels to follow the group’s journey, little by little. We hope everyone who cares about RESCENE can come here to see how they’re doing and, in years to come, look back on how far they’ve come.',
-   '리센느 공식 채널에 공개된 데이터를 바탕으로 멤버들의 작은 변화까지 꾸준히 기록하고 있습니다. 리센느를 좋아하고 지켜봐 주시는 모든 분들이 이곳에서 멤버들의 근황을 살펴보고, 훗날 함께 걸어온 길을 돌아볼 수 있기를 바랍니다.',
-   'RESCENEの公式チャンネルで公開されているデータをもとに、彼女たちの日々の小さな変化を記録しています。RESCENEを好きになり、見守ってくださる皆さんが、ここで彼女たちの近況を知り、いつかその歩みを振り返ることができれば嬉しいです。'
+   '因为喜欢 RESCENE，所以想把她们一路上的点滴变化都记下来。希望你能在这里看到她们的近况，日后回头看，也能想起她们是怎样一步步走过来的。',
+   'We love RESCENE, so we wanted to keep track of the little changes along their way. We hope you can see how they’re doing here and, one day, look back and remember how they got there, step by step.',
+   '리센느를 좋아하는 마음으로, 멤버들이 걸어가는 길의 작은 변화까지 남겨 두고 싶었습니다. 이곳에서 멤버들의 근황을 살펴보고, 훗날 돌아보며 한 걸음 한 걸음 걸어온 길을 떠올릴 수 있기를 바랍니다.',
+   'RESCENEが好きだから、歩んでいく道のりの小さな変化まで残しておきたいと思いました。ここで彼女たちの近況を知り、いつか振り返ったときに、一歩ずつ歩んできた日々を思い出してもらえたら嬉しいです。'
   )}</p>
-  <p>{t('本站自 ','We’ve been keeping records since ','','')}
-   <time dateTime={TRACKING_START}>{t(year+' 年 ','',year+'년 ',year+'年')}{date(TRACKING_START)}{t('',', '+year,'','')}</time>
-   {t('起持续记录，按月归档。我们会尝试将数据追溯至 ',
-    ' and organizing them by month. We’re also trying to trace the data back to ',
-    '부터 꾸준히 기록을 남기고 월별로 정리하고 있습니다. 데이터는 ',
-    'から記録を続け、月ごとにまとめています。データは')}
+  <p>{t('记录从 ','Our records begin on ','기록은 ','記録は')}
+   <time dateTime={TRACKING_START}>{t('2027 年 1 月 1 日','January 1, 2027','2027년 1월 1일','2027年1月1日')}</time>
+   {t('开始，按月整理。更早的日子，我们也在尽力往回找，最早到 ',
+    ' and are organized by month. We’re also doing our best to recover earlier days, as far back as ',
+    '에 시작해 월별로 정리합니다. 그 이전의 날들도 ',
+    'に始まり、月ごとにまとめています。それより前の日々も、')}
    <time dateTime={FIRST_MONTH+'-01'}>{t('2026 年 12 月 1 日','December 1, 2026','2026년 12월 1일','2026年12月1日')}</time>
-   {t('，部分早期记录或有所遗漏。',
-    ', though some early records may be missing.',
-    '까지 거슬러 올라가 모으고 있지만, 초기 기록은 일부 빠질 수 있습니다.',
-    'までさかのぼって集めていますが、初期の記録には一部抜けがあるかもしれません。')}
+   {t('，难免会有遗漏，还请见谅。',
+    '. Some gaps are inevitable, and we hope you’ll understand.',
+    '까지 최대한 되찾아 보고 있지만, 빠진 부분이 있더라도 너그럽게 봐 주세요.',
+    'までできる限りさかのぼって集めています。抜けている部分があるかもしれませんが、ご容赦ください。')}
   </p>
-  <Respect/>
-  <p>{t('愿 RESCENE 的每一位成员都能长久、自在地走下去。','Wishing every member of RESCENE a long and fulfilling career.','리센느 모든 멤버가 오래도록 즐겁게 활동하길 응원합니다.','RESCENEの一人ひとりが、これからも長く自分らしく活動できることを願っています。')}</p>
+  <p>{t(
+   '数字只是她们的一小部分。请不要曲解或滥用这里的数据，也不要借此攻击、贬低或骚扰任何人。愿 RESCENE 的每一位成员，都能长久、自在地走下去。',
+   'Numbers are only a small part of who they are. Please don’t misrepresent or misuse the data, or use it to attack, belittle or harass anyone. We wish every member of RESCENE a long and fulfilling career.',
+   '숫자는 멤버들의 아주 작은 일부일 뿐입니다. 데이터를 왜곡하거나 악용하지 말고, 이를 빌미로 누구도 공격하거나 비하하거나 괴롭히지 말아 주세요. 리센느 모든 멤버가 오래도록 즐겁게 활동하길 응원합니다.',
+   '数字は彼女たちのほんの一部にすぎません。データの歪曲や悪用はお控えください。誰かを攻撃したり、傷つけたり、嫌がらせをしたりするために使わないでください。RESCENEの一人ひとりが、これからも長く自分らしく活動できることを願っています。'
+  )}</p>
   <p className="archiveInfo">{t(
    '本站由粉丝独立运营，不以营利为目的。数据均来自公开信息。',
    'Fans run this independent site on a noncommercial basis. All data comes from publicly available sources.',

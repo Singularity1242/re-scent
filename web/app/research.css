@@ -11,7 +11,7 @@
 .study p:last-child{margin-bottom:0}
 .study .studyHint,.artistGrid small{font-size:.875rem;color:var(--sub);line-height:1.55}
 .siteAbout summary{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:51px;font-weight:580;font-size:.94rem}
-.siteAbout p:first-child{margin-top:0;text-wrap:balance}
+.siteAbout p:first-child{margin-top:0}
 .groupReport .heading{flex-wrap:wrap}
 .groupReport .metric{width:100%}
 .groupReport .valuebar strong{font-size:clamp(1.5rem,10.4cqw,3.25rem);letter-spacing:-.038em}
@@ -40,21 +40,7 @@ footer .siteAbout{grid-column:1/-1;min-width:0}
 .siteAbout summary{min-height:42px;color:var(--sub);font-size:.88rem}
 .siteAbout[open] summary{color:var(--ink)}
 .siteAbout>div{padding:8px 0 16px}
-.siteAbout p.respect{
- margin:16px calc(-1 * var(--pad));
- padding:14px var(--pad);
- color:var(--ink);
- background:var(--card);
- box-shadow:var(--shadow);
- border-radius:16px;
- font-size:.94rem;
- line-height:1.65;
- font-weight:500;
- text-wrap:pretty;
-}
-.siteAbout .respect span{display:inline-block;max-width:100%}
 .shell[data-lang="zh"] .siteAbout p{line-break:strict}
-.shell[data-lang="zh"] .siteAbout .respect+p,.siteAbout p.archiveInfo{text-wrap:balance}
 .shell[data-lang="zh"] .about p{text-wrap:balance;line-break:strict}
 .shell[data-lang="ko"] .siteAbout p{word-break:keep-all}
 .siteAbout p.archiveInfo{margin:18px 0 0;padding-top:14px;border-top:1px solid var(--edge);font-size:.875rem;color:var(--sub);line-height:1.6}
