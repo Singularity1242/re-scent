@@ -64,9 +64,9 @@
 /* The caption simply changes over. */
 .honorCaption>:is(strong,.honorWhen){opacity:calc(1 - var(--gone))}
 .honorCaption .honorFactSlot{display:contents}
-/* A line said once, set like an epigraph in the empty corner of the stage. It shrinks away where it stands. */
+/* A line said once, set like an epigraph in the empty corner of the stage. It shrinks and disperses like mist where it stands. */
 .honorFact{position:absolute;left:clamp(18px,3.4cqw,30px);bottom:calc(100% + var(--stage) * .14);max-width:25cqw;text-align:left;color:#f6dfae;pointer-events:none;
- opacity:calc(1 - var(--quick));transform:scale(calc(1 - var(--quick) * .6));transform-origin:40% 60%}
+ opacity:calc(1 - var(--quick));transform:scale(calc(1 - var(--quick) * .5));transform-origin:40% 60%;filter:blur(calc(var(--quick) * 7px))}
 .honorFact::before{content:'';display:block;width:30px;height:2px;margin-bottom:12px;background:currentColor}
 .honorFact q{display:block;quotes:none;margin:0 0 6px -.38em;font-size:clamp(1.2rem,3.1cqw,1.6rem);font-weight:750;letter-spacing:-.02em;line-height:1.2;white-space:nowrap}
 .honorFact small{display:block;font-size:.8rem;line-height:1.55;opacity:.68;text-wrap:balance}
