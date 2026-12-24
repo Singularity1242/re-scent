@@ -25,9 +25,9 @@
    "last_ok": "2026-12-24T23:50:02+09:00"
   },
   "google_search": {
-   "ok": true,
-   "checked": "2026-12-24T12:20:26+09:00",
-   "detail": "through 2026-12-23",
+   "ok": false,
+   "checked": "2026-12-25T00:48:36+09:00",
+   "detail": "Unavailable: google: 2026-12-24 is not out yet, newest finished day 2026-12-23",
    "last_ok": "2026-12-24T12:20:26+09:00"
   }
  }
