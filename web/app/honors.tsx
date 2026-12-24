@@ -3,7 +3,7 @@ import {useMemo,useRef} from 'react'
 import {Trophy,Music2,Landmark} from 'lucide-react'
 import type {HonorTitles,HonorEntry} from '@/lib/pulse/honor-titles'
 import {honorTimeline,honorYears} from '@/lib/pulse/honor-stats'
-import {galleryPitch,galleryPose} from '@/lib/pulse/honor-gallery'
+import {galleryPitch,galleryPose,honorFit} from '@/lib/pulse/honor-gallery'
 import {useLocale} from './locale'
 import {useHonorSwipe} from './honor-swipe'
 import {useTouchAxis} from './touch-axis'
@@ -78,6 +78,9 @@ function YearGallery({timeline,year,onChange,label}:TimelineProps&{label:string}
  }
  const rail=useHonorSwipe(monthIndex,months.length,chooseMonth,5,4)
  const deck=useHonorSwipe(index,entries.length,jump,1/galleryPitch)
+ // Which way the row last moved, so the trophy leans the way it was travelling.
+ const last=useRef({index,lean:-1})
+ if(last.current.index!==index)last.current={index,lean:index>last.current.index?-1:1}
  if(!current)return null
  const date=current.date.replaceAll('-','.')
  const dateMonth=current.month.replace('-','.')
@@ -90,12 +93,15 @@ function YearGallery({timeline,year,onChange,label}:TimelineProps&{label:string}
      const distance=i-deck.position
      if(Math.abs(distance)>1.6)return null
      const pose=galleryPose(distance,entry.model)
+     const [fit,drop]=honorFit[entry.model]??[.95,0]
      return <button type="button" tabIndex={-1} key={entry.key} aria-label={context(entry)+' · '+prize(entry)}
       className="honorItem" data-model={entry.model} aria-pressed={i===index} onClick={()=>jump(i)}
-      style={{...{'--art-offset':pose.shift+'%'},left:pose.x+'%',top:pose.y+'%',transform:distance===0?'none':'scale('+pose.scale+')',
+      style={{...{'--art-offset':pose.shift+'%','--art-drop':drop+'%','--fit':fit,'--lean':last.current.lean},left:pose.x+'%',top:pose.y+'%',transform:distance===0?'none':'scale('+pose.scale+')',
        opacity:pose.opacity,zIndex:pose.layer,pointerEvents:i!==index&&pose.opacity>.4?'auto':'none',
        filter:distance===0?'none':'brightness('+pose.brightness+') blur(min('+(pose.blur*1.02)+'cqw,'+(pose.blur*4.6)+'px))'}}>
-      <HonorModel model={entry.model} frame={pose.frame}/>
+      <span className="honorBody" data-landed={i===index&&Math.abs(distance)<.22||undefined}>
+       <HonorModel model={entry.model} frame={pose.frame}/>
+      </span>
      </button>
     })}
     <div className="honorGlints" aria-hidden="true">

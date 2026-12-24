@@ -10,6 +10,12 @@ const centerOffset:Record<string,number>={
  kgma:1,champ:5.5,mma:3.5,mama:1.5,aaa:-2,kexpo:1,ama:5
 }
 const sideInset:Record<string,number>={core:1.75,tma:2,kgma:1.5,aaa:2,kexpo:1.5}
+// Size (of the stage height) and vertical shift (% of the square), measured from
+// each visible outline as it leans forward. All trophies share one base line and
+// carry a similar weight; wide or solid ones are a little shorter.
+export const honorFit:Record<string,[number,number]>={
+ diploma:[0.782,8.8],scroll:[0.779,10],show:[0.789,10.8],core:[0.994,0.5],inki:[0.975,-1.8],ska:[0.799,8.9],tma:[0.971,-1.7],kgma:[0.99,-2.7],champ:[0.93,0],mma:[0.948,-0.4],mama:[0.962,-1.5],aaa:[0.964,-1.4],kexpo:[0.935,0.2],ama:[0.98,1]
+}
 function smooth(t:number){
  const u=Math.min(1,Math.max(0,t))
  return u*u*(3-2*u)

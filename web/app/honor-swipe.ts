@@ -29,7 +29,7 @@ export function useHonorSwipe(index:number,length:number,change:(n:number)=>void
    display(target)
    return
   }
-  const duration=105+190*Math.min(1,Math.sqrt(Math.abs(span)))
+  const duration=150+330*Math.min(1,Math.sqrt(Math.abs(span)))
   const at=performance.now()
   function tick(now:number){
    const t=Math.min(1,Math.max(0,(now-at)/duration))
