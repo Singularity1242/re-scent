@@ -20,6 +20,12 @@ function smooth(t:number){
  const u=Math.min(1,Math.max(0,t))
  return u*u*(3-2*u)
 }
+// The caption belongs to the nearest trophy and leaves and arrives with it.
+export function captionPose(position:number,length:number){
+ const near=Math.max(0,Math.min(length-1,Math.round(position)))
+ const off=position-near
+ return {near,opacity:1-smooth(Math.abs(off)*2.15),drift:-off*17}
+}
 export function stillView(frame:number){
  if(frame<centerFrame*.5)return 'left'
  if(frame>centerFrame*1.5)return 'right'

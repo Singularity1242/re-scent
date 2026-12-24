@@ -21,7 +21,8 @@ export function useHonorSwipe(index:number,length:number,change:(n:number)=>void
  const live=useRef(index)
  const [position,setPosition]=useState(index)
  const [sway,setSway]=useState(0)
- const motion=useRef({goal:index,speed:0,angle:0,turn:0,at:0})
+ const [veil,setVeil]=useState(1)
+ const motion=useRef({goal:index,speed:0,angle:0,turn:0,at:0,veil:1,jump:null as number|null,side:1})
  const bounded=(i:number)=>Math.max(0,Math.min(length-1,i))
  function display(n:number){
   live.current=n
@@ -36,6 +37,11 @@ export function useHonorSwipe(index:number,length:number,change:(n:number)=>void
   const steps=8,dt=Math.min(.034,Math.max(0,(now-m.at)/1000))/steps
   m.at=now
   let x=live.current
+  // A distant month: fade out on the way, then come in from right next to it.
+  if(m.jump!==null){
+   m.veil=Math.max(0,m.veil-dt*steps/.17)
+   if(m.veil===0){x=m.jump-m.side*.6;m.goal=m.jump;m.jump=null;m.speed=0}
+  }else m.veil=Math.min(1,m.veil+dt*steps/.3)
   for(let i=0;i<steps;i++){
    const a=pull*(m.goal-x)-brake*m.speed
    m.speed+=a*dt;x+=m.speed*dt
@@ -43,25 +49,24 @@ export function useHonorSwipe(index:number,length:number,change:(n:number)=>void
    m.angle+=m.turn*dt
   }
   const there=Math.abs(m.goal-x)<.0015&&Math.abs(m.speed)<.01
-  const still=there&&Math.abs(m.angle)<.06&&Math.abs(m.turn)<.5
+  const still=there&&m.jump===null&&m.veil===1&&Math.abs(m.angle)<.06&&Math.abs(m.turn)<.5
   if(there){x=m.goal;m.speed=0}
   if(still)m.angle=m.turn=0
-  display(x);setSway(m.angle)
+  display(x);setSway(m.angle);setVeil(m.veil)
   frame.current=still?0:requestAnimationFrame(roll)
  }
  function aim(goal:number){
   const m=motion.current
-  m.goal=goal
+  m.goal=goal;m.jump=null
   if(matchMedia('(prefers-reduced-motion: reduce)').matches){
-   stop();m.speed=m.angle=m.turn=0
-   display(goal);setSway(0)
+   stop();m.speed=m.angle=m.turn=0;m.veil=1
+   display(goal);setSway(0);setVeil(1)
    return
   }
   const span=goal-live.current
   if(Math.abs(span)>limit+.15){
-   // A distant month: come in from right next to it.
-   live.current=goal-Math.sign(span)*.6
-   m.speed=0
+   m.jump=goal;m.side=Math.sign(span)
+   m.goal=live.current+m.side*.4
   }
   if(frame.current)return
   m.at=performance.now()
@@ -165,5 +170,5 @@ export function useHonorSwipe(index:number,length:number,change:(n:number)=>void
    change(bounded(n))
   }
  }
- return {position,sway,events}
+ return {position,sway,veil,events}
 }

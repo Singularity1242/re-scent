@@ -57,6 +57,8 @@
 .honorLedger button[aria-pressed=true] :is(time,svg,b){color:var(--strong)}
 .honorLedger button[aria-pressed=true] b{font-weight:660}
 .honorFooter::before{display:none}
+/* The slot folds on narrow screens, so the panel below moves instead of jumping. */
+.honorCaption .honorFactSlot{display:contents}
 /* A line said once, set like an epigraph in the empty corner of the stage. */
 .honorFact{position:absolute;left:clamp(18px,3.4cqw,30px);bottom:calc(100% + var(--stage) * .14);width:24cqw;margin:0;text-align:left;color:#f6dfae}
 .honorFact::before{content:'';display:block;width:30px;height:2px;margin-bottom:12px;background:currentColor}
@@ -69,6 +71,8 @@
  .honorSummary{width:100%;justify-content:space-between;column-gap:8px}
  .honorTotal{font-size:.875rem}
  .honorPanel .honorYears{width:100%}
+ .honorCaption .honorFactSlot{display:block;height:0;margin-top:-4px;overflow:clip;transition:height .4s ease}
+ .honorCaption .honorFactSlot[data-open]{height:4.1rem}
  .honorFact{position:static;width:auto;margin-top:12px;text-align:center;color:var(--strong)}
  .honorFact::before{display:inline-block;width:22px;vertical-align:.36em;margin:0 9px 0 0}
  .honorFact blockquote{display:inline;font-size:1.12rem}
@@ -81,7 +85,7 @@
  .honorCaption div{font-size:.8125rem}
 }
 @media(prefers-reduced-motion:no-preference){
- .honorCaption,.honorLedger ol{animation:honorFade .26s ease both}
+ .honorLedger ol{animation:honorFade .26s ease both}
  @keyframes honorFade{from{opacity:.28;transform:translateY(3px)}}
 }
 @media(prefers-reduced-motion:reduce){.honorPanel button,.honorLedger button{transition:none}}

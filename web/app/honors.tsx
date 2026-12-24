@@ -3,7 +3,7 @@ import {useMemo,useRef} from 'react'
 import {Trophy,Music2,Landmark} from 'lucide-react'
 import type {HonorTitles,HonorEntry} from '@/lib/pulse/honor-titles'
 import {honorTimeline,honorYears} from '@/lib/pulse/honor-stats'
-import {galleryPitch,galleryPose,honorFit} from '@/lib/pulse/honor-gallery'
+import {captionPose,galleryPitch,galleryPose,honorFit} from '@/lib/pulse/honor-gallery'
 import {useLocale} from './locale'
 import {useHonorSwipe} from './honor-swipe'
 import {useTouchAxis} from './touch-axis'
@@ -80,6 +80,8 @@ function YearGallery({timeline,year,onChange,label}:TimelineProps&{label:string}
  const deck=useHonorSwipe(index,entries.length,jump,1/galleryPitch,1,true)
  if(!current)return null
  const date=current.date.replaceAll('-','.')
+ const words=captionPose(deck.position,entries.length)
+ const shown=entries[words.near]
  const dateMonth=current.month.replace('-','.')
  return <>
   <div className="honorShowcase" {...deck.events} role="slider" tabIndex={0}
@@ -94,7 +96,7 @@ function YearGallery({timeline,year,onChange,label}:TimelineProps&{label:string}
      return <button type="button" tabIndex={-1} key={entry.key} aria-label={context(entry)+' · '+prize(entry)}
       className="honorItem" data-model={entry.model} aria-pressed={i===index} onClick={()=>jump(i)}
       style={{...{'--art-offset':pose.shift+'%','--art-drop':drop+'%','--fit':fit},left:pose.x+'%',top:pose.y+'%',transform:distance===0?'none':'scale('+pose.scale+')',
-       opacity:pose.opacity,zIndex:pose.layer,pointerEvents:i!==index&&pose.opacity>.4?'auto':'none',
+       opacity:pose.opacity*deck.veil,zIndex:pose.layer,pointerEvents:i!==index&&pose.opacity>.4?'auto':'none',
        filter:distance===0?'none':'brightness('+pose.brightness+') blur(min('+(pose.blur*1.02)+'cqw,'+(pose.blur*4.6)+'px))'}}>
       <span className="honorBody">
        <HonorModel model={entry.model} frame={pose.frame}/>
@@ -105,13 +107,15 @@ function YearGallery({timeline,year,onChange,label}:TimelineProps&{label:string}
      {glints.map(([x,y,size])=><i key={x} style={{...{'--s':size+'px'},left:x+'%',top:y+'%'}}/>)}
     </div>
    </div>
-   <div className="honorCaption" key={current.key}>
-    <strong translate={current.category==='song'?'no':undefined}>{prize(current)}</strong>
-    <div><time dateTime={current.date}>{date}</time><span>{context(current)}</span></div>
-    {current.fact&&<figure className="honorFact">
-     <blockquote lang="ko" translate="no">“{current.fact.quote}”</blockquote>
-     <figcaption>{t(current.fact.note[0],current.fact.note[1],current.fact.note[2],current.fact.note[3])}</figcaption>
-    </figure>}
+   <div className="honorCaption" style={{opacity:words.opacity*deck.veil,transform:words.drift?'translateX('+words.drift.toFixed(2)+'cqw)':'none'}}>
+    <strong translate={shown.category==='song'?'no':undefined}>{prize(shown)}</strong>
+    <div><time dateTime={shown.date}>{shown.date.replaceAll('-','.')}</time><span>{context(shown)}</span></div>
+    <div className="honorFactSlot" data-open={shown.fact?true:undefined}>
+     {shown.fact&&<figure className="honorFact">
+      <blockquote lang="ko" translate="no">“{shown.fact.quote}”</blockquote>
+      <figcaption>{t(shown.fact.note[0],shown.fact.note[1],shown.fact.note[2],shown.fact.note[3])}</figcaption>
+     </figure>}
+    </div>
    </div>
   </div>
   <div className="honorMonths" {...rail.events} role="slider" tabIndex={0}
