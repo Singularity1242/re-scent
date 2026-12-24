@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T22:19:40+09:00",
+ "updated": "2026-12-24T23:00:18+09:00",
  "tracks": {
   "video": [
    {
@@ -708,9 +708,9 @@
     "id": "yt:dmSJthxsIX0",
     "at": "2026-12-24T20:00:14+09:00",
     "label": "Break it down 🧑‍🎄",
-    "value": null,
+    "value": 32956,
     "source": "https://www.youtube.com/watch?v=dmSJthxsIX0",
-    "reviewed": "2026-12-24T20:19:22+09:00",
+    "reviewed": "2026-12-24T23:00:14+09:00",
     "item": {
      "kind": "shorts",
      "url": "https://www.youtube.com/watch?v=dmSJthxsIX0",
@@ -720,7 +720,9 @@
      "method": "listing",
      "source": "https://www.youtube.com/watch?v=dmSJthxsIX0",
      "reviewed": "2026-12-24T20:19:22+09:00"
-    }
+    },
+    "observed": "2026-12-24T23:00:14+09:00",
+    "approximate": false
    }
   ],
   "live": [
@@ -1403,9 +1405,9 @@
     "id": "tt:7722805129312996616",
     "at": "2026-12-24T20:00:00+09:00",
     "label": "Break it down 🧑‍🎄 #MAY #ZENA  #RESCENE #리센느 #challenge",
-    "value": null,
+    "value": 30500,
     "source": "https://www.tiktok.com/@rescene_official/video/7722805129312996616",
-    "reviewed": "2026-12-24T20:19:25+09:00",
+    "reviewed": "2026-12-24T23:00:00+09:00",
     "item": {
      "kind": "tiktok",
      "url": "https://www.tiktok.com/@rescene_official/video/7722805129312996616",
@@ -1415,7 +1417,9 @@
      "method": "listing",
      "source": "https://www.tiktok.com/@rescene_official/video/7722805129312996616",
      "reviewed": "2026-12-24T20:19:25+09:00"
-    }
+    },
+    "observed": "2026-12-24T23:00:00+09:00",
+    "approximate": false
    }
   ],
   "instagram": [
@@ -2303,9 +2307,9 @@
     "id": "ig:DhVC7mHBptV",
     "at": "2026-12-24T20:00:07+09:00",
     "label": "RESCENE Instagram Reel · 12/24 20:00 KST",
-    "value": null,
+    "value": 42953,
     "source": "https://www.instagram.com/reel/DhVC7mHBptV/",
-    "reviewed": "2026-12-24T20:19:28+09:00",
+    "reviewed": "2026-12-24T23:00:07+09:00",
     "item": {
      "kind": "instagram",
      "url": "https://www.instagram.com/reel/DhVC7mHBptV/",
@@ -2315,7 +2319,9 @@
      "method": "listing",
      "source": "https://www.instagram.com/reel/DhVC7mHBptV/",
      "reviewed": "2026-12-24T20:19:28+09:00"
-    }
+    },
+    "observed": "2026-12-24T23:00:07+09:00",
+    "approximate": false
    },
    {
     "id": "ig:DhVR4U7ktYy",
@@ -4741,9 +4747,9 @@
    "id": "tt:7722805129312996616",
    "at": "2026-12-24T20:00:00+09:00",
    "label": "Break it down 🧑‍🎄 #MAY #ZENA  #RESCENE #리센느 #challenge",
-   "value": null,
+   "value": 8305,
    "source": "https://www.tiktok.com/@rescene_official/video/7722805129312996616",
-   "reviewed": "2026-12-24T20:19:25+09:00",
+   "reviewed": "2026-12-24T23:00:00+09:00",
    "item": {
     "kind": "tiktok",
     "url": "https://www.tiktok.com/@rescene_official/video/7722805129312996616",
@@ -4753,7 +4759,9 @@
     "method": "listing",
     "source": "https://www.tiktok.com/@rescene_official/video/7722805129312996616",
     "reviewed": "2026-12-24T20:19:25+09:00"
-   }
+   },
+   "observed": "2026-12-24T23:00:00+09:00",
+   "approximate": false
   }
  ],
  "ytLikes": {
@@ -5464,9 +5472,9 @@
     "id": "yt:dmSJthxsIX0",
     "at": "2026-12-24T20:00:14+09:00",
     "label": "Break it down 🧑‍🎄",
-    "value": null,
+    "value": 6231,
     "source": "https://www.youtube.com/watch?v=dmSJthxsIX0",
-    "reviewed": "2026-12-24T20:19:22+09:00",
+    "reviewed": "2026-12-24T23:00:14+09:00",
     "item": {
      "kind": "shorts",
      "url": "https://www.youtube.com/watch?v=dmSJthxsIX0",
@@ -5476,7 +5484,9 @@
      "method": "listing",
      "source": "https://www.youtube.com/watch?v=dmSJthxsIX0",
      "reviewed": "2026-12-24T20:19:22+09:00"
-    }
+    },
+    "observed": "2026-12-24T23:00:14+09:00",
+    "approximate": false
    }
   ],
   "live": [
