@@ -2,27 +2,27 @@
  "sources": {
   "youtube_followers": {
    "ok": true,
-   "checked": "2026-12-24T05:59:12+09:00",
-   "detail": "test 1510000",
-   "last_ok": "2026-12-24T05:59:12+09:00"
+   "checked": "2026-12-24T23:50:00+09:00",
+   "detail": "(1510000, None)",
+   "last_ok": "2026-12-24T23:50:00+09:00"
   },
   "spotify_followers": {
    "ok": true,
-   "checked": "2026-12-24T05:59:12+09:00",
-   "detail": "test 2537359",
-   "last_ok": "2026-12-24T05:59:12+09:00"
+   "checked": "2026-12-24T23:50:00+09:00",
+   "detail": "(2528544, None)",
+   "last_ok": "2026-12-24T23:50:00+09:00"
   },
   "instagram_followers": {
    "ok": true,
-   "checked": "2026-12-24T05:59:13+09:00",
-   "detail": "test 1341003",
-   "last_ok": "2026-12-24T05:59:13+09:00"
+   "checked": "2026-12-24T23:50:00+09:00",
+   "detail": "(1341354, None)",
+   "last_ok": "2026-12-24T23:50:00+09:00"
   },
   "tiktok_followers": {
    "ok": true,
-   "checked": "2026-12-24T05:59:14+09:00",
-   "detail": "test 913899",
-   "last_ok": "2026-12-24T05:59:14+09:00"
+   "checked": "2026-12-24T23:50:02+09:00",
+   "detail": "(914644, 'statsV2')",
+   "last_ok": "2026-12-24T23:50:02+09:00"
   },
   "google_search": {
    "ok": true,
