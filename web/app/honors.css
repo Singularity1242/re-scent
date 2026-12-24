@@ -63,12 +63,12 @@
 .honorFooter::before{display:none}
 /* The caption simply changes over. The quoted line melts into light where it stands. */
 .honorCaption>:is(strong,.honorWhen){opacity:calc(1 - var(--gone))}
-.honorFact :is(blockquote>span:first-child,figcaption),.honorFact::before{opacity:calc(1 - var(--gone) * 1.1);filter:blur(calc(var(--gone) * 3.5px))}
+.honorFact :is(blockquote>span:first-child,figcaption),.honorFact::before{opacity:calc(1 - var(--quick));filter:blur(calc(var(--quick) * 3.5px))}
 .honorCaption[data-whole] .honorFact :is(blockquote>span,figcaption),.honorCaption[data-whole] .honorFact::before{filter:none}
-.honorFact .dust{position:absolute;inset:0;pointer-events:none;opacity:calc(4 * var(--gone) * (1 - var(--gone)))}
+.honorFact .dust{position:absolute;inset:0;pointer-events:none;opacity:calc(4 * var(--quick) * (1 - var(--quick)))}
 .honorCaption[data-whole] .dust{visibility:hidden}
 /* Nudged aside by the trophy sliding towards it. */
-.honorFact{transform:translateX(calc(var(--gone) * -18px)) scale(calc(1 - var(--gone) * .13));transform-origin:0 60%}
+.honorFact{--quick:min(1,var(--gone) * 1.8);transform:translateX(calc(var(--quick) * -20px)) scale(calc(1 - var(--quick) * .26));transform-origin:0 60%}
 .honorCaption[data-whole] .honorFact{transform:none}
 .dust i{position:absolute;width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(closest-side,#fff,#ffd98a 45%,transparent);
  box-shadow:0 0 8px 1px #ffcf6a80;transform:translate(calc(var(--x) * var(--gone)),calc(var(--y) * var(--gone)))}
