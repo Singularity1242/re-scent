@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T19:30:29+09:00",
+ "updated": "2026-12-24T20:19:28+09:00",
  "tracks": {
   "video": [
    {
@@ -703,6 +703,24 @@
     },
     "observed": "2026-12-23T21:00:25+09:00",
     "approximate": true
+   },
+   {
+    "id": "yt:dmSJthxsIX0",
+    "at": "2026-12-24T20:00:14+09:00",
+    "label": "Break it down 🧑‍🎄",
+    "value": null,
+    "source": "https://www.youtube.com/watch?v=dmSJthxsIX0",
+    "reviewed": "2026-12-24T20:19:22+09:00",
+    "item": {
+     "kind": "shorts",
+     "url": "https://www.youtube.com/watch?v=dmSJthxsIX0",
+     "title": "Break it down 🧑‍🎄",
+     "at": "2026-12-24T20:00:14+09:00",
+     "timeBasis": "published",
+     "method": "listing",
+     "source": "https://www.youtube.com/watch?v=dmSJthxsIX0",
+     "reviewed": "2026-12-24T20:19:22+09:00"
+    }
    }
   ],
   "live": [
@@ -1380,6 +1398,24 @@
      "reviewed": "2026-12-23T18:10:05+09:00"
     },
     "missed": "archive"
+   },
+   {
+    "id": "tt:7722805129312996616",
+    "at": "2026-12-24T20:00:00+09:00",
+    "label": "Break it down 🧑‍🎄 #MAY #ZENA  #RESCENE #리센느 #challenge",
+    "value": null,
+    "source": "https://www.tiktok.com/@rescene_official/video/7722805129312996616",
+    "reviewed": "2026-12-24T20:19:25+09:00",
+    "item": {
+     "kind": "tiktok",
+     "url": "https://www.tiktok.com/@rescene_official/video/7722805129312996616",
+     "title": "Break it down 🧑‍🎄 #MAY #ZENA  #RESCENE #리센느 #challenge",
+     "at": "2026-12-24T20:00:00+09:00",
+     "timeBasis": "published",
+     "method": "listing",
+     "source": "https://www.tiktok.com/@rescene_official/video/7722805129312996616",
+     "reviewed": "2026-12-24T20:19:25+09:00"
+    }
    }
   ],
   "instagram": [
@@ -2262,6 +2298,24 @@
     },
     "observed": "2026-12-24T19:30:25+09:00",
     "approximate": false
+   },
+   {
+    "id": "ig:DhVC7mHBptV",
+    "at": "2026-12-24T20:00:07+09:00",
+    "label": "RESCENE Instagram Reel · 12/24 20:00 KST",
+    "value": null,
+    "source": "https://www.instagram.com/reel/DhVC7mHBptV/",
+    "reviewed": "2026-12-24T20:19:28+09:00",
+    "item": {
+     "kind": "instagram",
+     "url": "https://www.instagram.com/reel/DhVC7mHBptV/",
+     "title": "RESCENE Instagram Reel · 12/24 20:00 KST",
+     "at": "2026-12-24T20:00:07+09:00",
+     "timeBasis": "published",
+     "method": "listing",
+     "source": "https://www.instagram.com/reel/DhVC7mHBptV/",
+     "reviewed": "2026-12-24T20:19:28+09:00"
+    }
    }
   ],
   "google": [
@@ -4037,6 +4091,24 @@
     "source": "https://www.instagram.com/p/DhUsDHvJWYE/",
     "reviewed": "2026-12-24T17:50:42+09:00"
    }
+  },
+  {
+   "id": "ig:DhVC7mHBptV",
+   "at": "2026-12-24T20:00:07+09:00",
+   "label": "RESCENE Instagram Reel · 12/24 20:00 KST",
+   "value": null,
+   "source": "https://www.instagram.com/reel/DhVC7mHBptV/",
+   "reviewed": "2026-12-24T20:19:28+09:00",
+   "item": {
+    "kind": "instagram",
+    "url": "https://www.instagram.com/reel/DhVC7mHBptV/",
+    "title": "RESCENE Instagram Reel · 12/24 20:00 KST",
+    "at": "2026-12-24T20:00:07+09:00",
+    "timeBasis": "published",
+    "method": "listing",
+    "source": "https://www.instagram.com/reel/DhVC7mHBptV/",
+    "reviewed": "2026-12-24T20:19:28+09:00"
+   }
   }
  ],
  "ttLikes": [
@@ -4628,6 +4700,24 @@
     "reviewed": "2026-12-23T18:10:05+09:00"
    },
    "missed": "archive"
+  },
+  {
+   "id": "tt:7722805129312996616",
+   "at": "2026-12-24T20:00:00+09:00",
+   "label": "Break it down 🧑‍🎄 #MAY #ZENA  #RESCENE #리센느 #challenge",
+   "value": null,
+   "source": "https://www.tiktok.com/@rescene_official/video/7722805129312996616",
+   "reviewed": "2026-12-24T20:19:25+09:00",
+   "item": {
+    "kind": "tiktok",
+    "url": "https://www.tiktok.com/@rescene_official/video/7722805129312996616",
+    "title": "Break it down 🧑‍🎄 #MAY #ZENA  #RESCENE #리센느 #challenge",
+    "at": "2026-12-24T20:00:00+09:00",
+    "timeBasis": "published",
+    "method": "listing",
+    "source": "https://www.tiktok.com/@rescene_official/video/7722805129312996616",
+    "reviewed": "2026-12-24T20:19:25+09:00"
+   }
   }
  ],
  "ytLikes": {
@@ -5333,6 +5423,24 @@
     },
     "observed": "2026-12-23T21:00:25+09:00",
     "approximate": true
+   },
+   {
+    "id": "yt:dmSJthxsIX0",
+    "at": "2026-12-24T20:00:14+09:00",
+    "label": "Break it down 🧑‍🎄",
+    "value": null,
+    "source": "https://www.youtube.com/watch?v=dmSJthxsIX0",
+    "reviewed": "2026-12-24T20:19:22+09:00",
+    "item": {
+     "kind": "shorts",
+     "url": "https://www.youtube.com/watch?v=dmSJthxsIX0",
+     "title": "Break it down 🧑‍🎄",
+     "at": "2026-12-24T20:00:14+09:00",
+     "timeBasis": "published",
+     "method": "listing",
+     "source": "https://www.youtube.com/watch?v=dmSJthxsIX0",
+     "reviewed": "2026-12-24T20:19:22+09:00"
+    }
    }
   ],
   "live": [
