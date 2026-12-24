@@ -20,7 +20,7 @@ function smooth(t:number){
  const u=Math.min(1,Math.max(0,t))
  return u*u*(3-2*u)
 }
-// The caption belongs to the nearest trophy. It dissolves as that one leaves.
+// The caption belongs to the nearest trophy. It fades as that one leaves.
 export function captionPose(position:number,length:number){
  const near=Math.max(0,Math.min(length-1,Math.round(position)))
  const off=position-near
@@ -41,9 +41,10 @@ export function galleryPose(distance:number,model=''){
   x:50+distance*100*galleryPitch,y:50,
   // Translate the artwork inside the scaled target, keeping hit areas fixed.
   scale,shift:shift/scale,layer:100-Math.round(45*Math.min(gap,2)),
-  opacity:1-smooth((gap-1)/.5),
+  opacity:1-smooth((gap-1)/.42),
+
   brightness:1-.23*depth,
   blur,
-  frame:centerFrame+Math.round(centerFrame*Math.min(1,gap))*Math.sign(distance)
+  frame:centerFrame+centerFrame*Math.min(1,gap)*Math.sign(distance)
  }
 }

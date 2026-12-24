@@ -10,6 +10,9 @@ type Pointer={id:number,x:number,y:number,lastX:number,time:number,velocity:numb
 // gathers, so it glides off from wherever it was instead of being yanked.
 const follow=90,faint=16,firm=60,gather=.5
 const swing=7.6,calm=2*.23*swing,push=52,lag=.05
+// Close to a place it is drawn in. The trophy travels slightly raised and is set
+// down on arrival, with one small bounce and a ring of light: that is the click.
+const capture=120,reach=.16,seat=520,thud=2*.36*Math.sqrt(seat)
 // Between two places the row resists, gives way past the middle, and clicks in.
 function notch(n:number){
  const base=Math.floor(n),f=n-base
@@ -25,7 +28,9 @@ export function useHonorSwipe(index:number,length:number,change:(n:number)=>void
  const [position,setPosition]=useState(index)
  const [sway,setSway]=useState(0)
  const [veil,setVeil]=useState(1)
- const motion=useRef({goal:index,speed:0,angle:0,turn:0,at:0,veil:1,jump:null as number|null,side:1,held:false,free:1,felt:0})
+ const [lift,setLift]=useState(0)
+ const [landings,setLandings]=useState(0)
+ const motion=useRef({goal:index,speed:0,angle:0,turn:0,at:0,veil:1,jump:null as number|null,side:1,held:false,free:1,felt:0,up:false,lift:0,rise:0})
  const bounded=(i:number)=>Math.max(0,Math.min(length-1,i))
  function display(n:number){
   live.current=n
@@ -47,18 +52,30 @@ export function useHonorSwipe(index:number,length:number,change:(n:number)=>void
   }else m.veil=Math.min(1,m.veil+dt*steps/.3)
   for(let i=0;i<steps;i++){
    m.free=Math.min(1,m.free+dt/gather)
-   const pull=m.held?follow:faint+(firm-faint)*m.free*m.free*(3-2*m.free)
-   const a=pull*(m.goal-x)-1.92*Math.sqrt(pull)*m.speed
+   const near=Math.max(0,1-Math.abs(m.goal-x)/reach)
+   const pull=m.held?follow:faint+(firm-faint)*m.free*m.free*(3-2*m.free)+capture*near*near*m.free
+   const a=pull*(m.goal-x)-1.84*Math.sqrt(pull)*m.speed
    m.felt+=(a-m.felt)*Math.min(1,dt/lag)
    m.speed+=a*dt;x+=m.speed*dt
    m.turn+=(push*m.felt-swing*swing*m.angle-calm*m.turn)*dt
    m.angle+=m.turn*dt
+   m.rise+=(seat*((m.up?1:0)-m.lift)-(m.up?2:1)*thud*m.rise)*dt
+   m.lift+=m.rise*dt
+  }
+  // Raised once it leaves a place; set down when it is all but there.
+  const apart=Math.abs(m.goal-x)
+  if(!m.up&&(m.held?Math.abs(x-Math.round(x))>.07:apart>.1))m.up=true
+  else if(m.up&&!m.held&&m.jump===null&&apart<.045){
+   m.up=false
+   m.rise-=13
+   setLandings(n=>n+1)
+   navigator.vibrate?.(9)
   }
   const there=Math.abs(m.goal-x)<.0015&&Math.abs(m.speed)<.01
-  const still=there&&m.jump===null&&m.veil===1&&Math.abs(m.angle)<.06&&Math.abs(m.turn)<.5
+  const still=there&&m.jump===null&&m.veil===1&&!m.up&&Math.abs(m.lift)<.004&&Math.abs(m.rise)<.05&&Math.abs(m.angle)<.06&&Math.abs(m.turn)<.5
   if(there){x=m.goal;m.speed=0}
-  if(still)m.angle=m.turn=m.felt=0
-  display(x);setSway(m.angle);setVeil(m.veil)
+  if(still)m.angle=m.turn=m.felt=m.lift=m.rise=0
+  display(x);setLift(m.lift);setSway(m.angle);setVeil(m.veil)
   frame.current=still?0:requestAnimationFrame(roll)
  }
  function aim(goal:number,held=false){
@@ -67,7 +84,7 @@ export function useHonorSwipe(index:number,length:number,change:(n:number)=>void
   m.held=held
   m.goal=goal;m.jump=null
   if(matchMedia('(prefers-reduced-motion: reduce)').matches){
-   stop();m.speed=m.angle=m.turn=0;m.veil=1
+   stop();m.speed=m.angle=m.turn=m.lift=m.rise=0;m.up=false;m.veil=1;setLift(0)
    display(goal);setSway(0);setVeil(1)
    return
   }
@@ -178,5 +195,5 @@ export function useHonorSwipe(index:number,length:number,change:(n:number)=>void
    change(bounded(n))
   }
  }
- return {position,sway,veil,events}
+ return {position,sway,veil,lift,landings,events}
 }

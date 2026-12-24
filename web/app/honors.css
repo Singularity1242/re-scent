@@ -30,10 +30,14 @@
 .honorItem::before{content:'';position:absolute;inset:86% 27% 3%;background:radial-gradient(ellipse,#0008,transparent 68%);pointer-events:none;z-index:-1}
 /* Keep the clear margins of the enlarged image off the two side targets. */
 .honorItem[aria-pressed=true]::after{content:'';position:absolute;inset:15% max(0px,calc(var(--side) / 2 - 25cqw));pointer-events:auto;cursor:grab}
-.honorBody{display:grid;width:100%;height:100%;transform-origin:50% 86%;will-change:transform;transform:perspective(calc(var(--side) * 1.8)) rotateY(calc(var(--sway,0) * 1deg)) rotate(calc(var(--sway,0) * .07deg))}
+.honorBody{display:grid;width:100%;height:100%;transform-origin:50% 86%;will-change:transform;transform:translateY(calc(var(--lift,0) * -3.4%)) perspective(calc(var(--side) * 1.8)) rotateY(calc(var(--sway,0) * 1deg)) rotate(calc(var(--sway,0) * .07deg)) scale(calc(1 - var(--lift,0) * .02),calc(1 + var(--lift,0) * .034))}
+/* A ring of light spreads from the foot when a trophy is set down. */
+.honorRing{position:absolute;left:50%;top:91%;width:min(64cqw,430px);aspect-ratio:5;translate:-50% -50%;border-radius:50%;z-index:1;pointer-events:none;opacity:0;
+ background:radial-gradient(closest-side,#ffe7aecc,#ffc95a55 38%,transparent 62%,#ffe9b4a6 78%,transparent 92%)}
 .honorItem img,.honorItem canvas{display:block;grid-area:1/1;width:100%;height:100%;pointer-events:none;-webkit-user-drag:none;min-width:0;min-height:0;filter:brightness(1.07) contrast(1.1) saturate(1.22) drop-shadow(0 0 1px #ffe9bc) drop-shadow(0 0 calc(var(--side) * .035) #ffc75a5e) drop-shadow(6px 18px 14px #000a)}
 .honorItem :is(img,canvas){transform:translateY(var(--art-drop,0%)) perspective(calc(var(--side) * 1.25)) translateX(var(--art-offset,0%)) rotateX(-16deg);transform-origin:50% 88%}
-.honorItem canvas:not([data-frame]),.honorItem canvas[data-frame]~img,.honorItem img:not([data-visible]){visibility:hidden}
+.honorItem canvas{position:relative;z-index:1}
+.honorItem canvas:not([data-frame]),.honorItem canvas[data-frame]:not([data-over])~img,.honorItem img:not([data-visible]){visibility:hidden}
 .honorCaption{position:relative;z-index:1;margin-top:calc(var(--stage) * -.07);display:grid;text-align:center;justify-items:center;gap:5px;padding:6px var(--pad) 19px}
 .honorCaption strong{line-height:1.35;font-size:clamp(1.1rem,4.9cqw,1.42rem);font-weight:650;overflow-wrap:anywhere;text-wrap:balance}
 .honorCaption div{display:flex;align-items:center;justify-content:center;gap:5px 10px;flex-wrap:wrap;color:var(--sub);font-size:.88rem}
@@ -57,14 +61,11 @@
 .honorLedger button[aria-pressed=true] :is(time,svg,b){color:var(--strong)}
 .honorLedger button[aria-pressed=true] b{font-weight:660}
 .honorFooter::before{display:none}
-/* Leaving, the words drift apart into light; arriving, they gather out of it. */
-.honorCaption .word{display:inline-block;white-space:nowrap}
-.honorCaption .letter{--p:clamp(0,calc((var(--gone) * 1.45 - var(--late)) / 1),1);display:inline-block;opacity:calc(1 - var(--p));
- transform:translate(calc(var(--x) * var(--p)),calc(var(--y) * var(--p))) rotate(calc(var(--r) * var(--p))) scale(calc(1 + .35 * var(--p)));
- filter:blur(calc(var(--p) * 3px));text-shadow:0 0 calc(var(--p) * 14px) #ffd98a}
-.honorCaption :is(.honorWhen,figcaption),.honorFact::before{opacity:calc(1 - var(--gone) * 1.25);filter:blur(calc(var(--gone) * 7px))}
-.honorCaption[data-whole] :is(.letter,.honorWhen,figcaption),.honorCaption[data-whole] .honorFact::before{filter:none;text-shadow:none;transform:none}
-.honorCaption .dust{position:absolute;inset:-6px 18% 10px;pointer-events:none;opacity:calc(4 * var(--gone) * (1 - var(--gone)))}
+/* The caption simply changes over. The quoted line melts into light where it stands. */
+.honorCaption>:is(strong,.honorWhen){opacity:calc(1 - var(--gone))}
+.honorFact :is(blockquote,figcaption),.honorFact::before{opacity:calc(1 - var(--gone) * 1.1);filter:blur(calc(var(--gone) * 9px)) brightness(calc(1 + var(--gone) * .8))}
+.honorCaption[data-whole] .honorFact :is(blockquote,figcaption),.honorCaption[data-whole] .honorFact::before{filter:none}
+.honorFact .dust{position:absolute;inset:0 -8% 0 -4%;pointer-events:none;opacity:calc(4 * var(--gone) * (1 - var(--gone)))}
 .honorCaption[data-whole] .dust{visibility:hidden}
 .dust i{position:absolute;width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(closest-side,#fff,#ffd98a 45%,transparent);
  box-shadow:0 0 8px 1px #ffcf6a80;transform:translate(calc(var(--x) * var(--gone)),calc(var(--y) * var(--gone)))}
@@ -84,7 +85,7 @@
  .honorPanel .honorYears{width:100%}
  .honorCaption .honorFactSlot{display:block;height:0;margin-top:-4px;overflow:clip;overflow-clip-margin:60px;transition:height .4s ease}
  .honorCaption .honorFactSlot[data-open]{height:4.1rem}
- .honorFact{position:static;width:auto;margin-top:12px;text-align:center;color:var(--strong)}
+ .honorFact{position:relative;left:auto;bottom:auto;width:auto;margin-top:12px;text-align:center;color:var(--strong)}
  .honorFact::before{display:inline-block;width:22px;vertical-align:.36em;margin:0 9px 0 0}
  .honorFact blockquote{display:inline;font-size:1.12rem}
  .honorFact figcaption{margin-top:4px;color:var(--sub)}
@@ -96,6 +97,8 @@
  .honorCaption div{font-size:.8125rem}
 }
 @media(prefers-reduced-motion:no-preference){
+ .honorRing{animation:honorRing .62s cubic-bezier(.15,.7,.3,1)}
+ @keyframes honorRing{0%{opacity:0;transform:scale(.35)}14%{opacity:1}100%{opacity:0;transform:scale(1.12)}}
  .honorLedger ol{animation:honorFade .26s ease both}
  @keyframes honorFade{from{opacity:.28;transform:translateY(3px)}}
 }

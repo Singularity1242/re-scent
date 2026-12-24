@@ -7,7 +7,7 @@ import {captionPose,galleryPitch,galleryPose,honorFit} from '@/lib/pulse/honor-g
 import {useLocale} from './locale'
 import {useHonorSwipe} from './honor-swipe'
 import {useTouchAxis} from './touch-axis'
-import {Dust,Letters} from './dissolve'
+import {Dust} from './dissolve'
 import HonorModel from './honor-model'
 import './honors.css'
 
@@ -89,10 +89,11 @@ function YearGallery({timeline,year,onChange,label}:TimelineProps&{label:string}
   <div className="honorShowcase" {...deck.events} role="slider" tabIndex={0}
    aria-label={label} aria-valuemin={1} aria-valuemax={entries.length} aria-valuenow={index+1}
    aria-valuetext={date+' · '+context(current)+' · '+prize(current)}>
-   <div className="honorStage" style={{...{'--sway':deck.sway.toFixed(2)}}}>
+   <div className="honorStage" style={{...{'--sway':deck.sway.toFixed(2),'--lift':deck.lift.toFixed(3)}}}>
+    {deck.landings>0&&<span className="honorRing" key={deck.landings} aria-hidden="true"/>}
     {entries.map((entry,i)=>{
      const distance=i-deck.position
-     if(Math.abs(distance)>1.6)return null
+     if(Math.abs(distance)>1.45)return null
      const pose=galleryPose(distance,entry.model)
      const [fit,drop]=honorFit[entry.model]??[.95,0]
      return <button type="button" tabIndex={-1} key={entry.key} aria-label={context(entry)+' · '+prize(entry)}
@@ -110,12 +111,12 @@ function YearGallery({timeline,year,onChange,label}:TimelineProps&{label:string}
     </div>
    </div>
    <div className="honorCaption" style={{...{'--gone':gone.toFixed(3)}}} data-whole={gone<.004||undefined}>
-    <Dust/>
-    <strong translate={shown.category==='song'?'no':undefined}><Letters text={prize(shown)}/></strong>
+    <strong translate={shown.category==='song'?'no':undefined}>{prize(shown)}</strong>
     <div className="honorWhen"><time dateTime={shown.date}>{shown.date.replaceAll('-','.')}</time><span>{context(shown)}</span></div>
     <div className="honorFactSlot" data-open={shown.fact?true:undefined}>
      {shown.fact&&<figure className="honorFact">
-      <blockquote lang="ko" translate="no"><Letters text={'“'+shown.fact.quote+'”'}/></blockquote>
+      <Dust/>
+      <blockquote lang="ko" translate="no">“{shown.fact.quote}”</blockquote>
       <figcaption>{t(shown.fact.note[0],shown.fact.note[1],shown.fact.note[2],shown.fact.note[3])}</figcaption>
      </figure>}
     </div>
