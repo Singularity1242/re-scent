@@ -43,8 +43,11 @@ export default function SiteAbout(){
     ' and organizing them by month. We’re also trying to trace the data back to ',
     '부터 꾸준히 기록을 남기고 월별로 정리하고 있습니다. 데이터는 ',
     'から記録を続け、月ごとにまとめています。データは')}
-   <time dateTime={FIRST_MONTH}>{t('2026 年 12 月','December 2026','2026년 12월','2026年12月')}</time>
-   {t('。','.','까지 거슬러 올라가 모으고 있습니다.','までさかのぼって集めています。')}
+   <time dateTime={FIRST_MONTH+'-01'}>{t('2026 年 12 月 1 日','December 1, 2026','2026년 12월 1일','2026年12月1日')}</time>
+   {t('，部分早期记录或有所遗漏。',
+    ', though some early records may be missing.',
+    '까지 거슬러 올라가 모으고 있지만, 초기 기록은 일부 빠질 수 있습니다.',
+    'までさかのぼって集めていますが、初期の記録には一部抜けがあるかもしれません。')}
   </p>
   <Respect/>
   <p>{t('愿 RESCENE 的每一位成员都能长久、自在地走下去。','Wishing every member of RESCENE a long and fulfilling career.','리센느 모든 멤버가 오래도록 즐겁게 활동하길 응원합니다.','RESCENEの一人ひとりが、これからも長く自分らしく活動できることを願っています。')}</p>
