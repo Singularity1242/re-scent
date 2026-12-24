@@ -38,8 +38,8 @@
 .honorCaption strong{line-height:1.35;font-size:clamp(1.1rem,4.9cqw,1.42rem);font-weight:650;overflow-wrap:anywhere;text-wrap:balance}
 .honorCaption div{display:flex;align-items:center;justify-content:center;gap:5px 10px;flex-wrap:wrap;color:var(--sub);font-size:.88rem}
 .honorCaption time{color:var(--strong);font-variant-numeric:tabular-nums}
-.honorCaption span{display:flex;align-items:center;gap:10px}
-.honorCaption span::before{content:'';height:12px;width:1px;background:var(--edge)}
+.honorWhen span{display:flex;align-items:center;gap:10px}
+.honorWhen span::before{content:'';height:12px;width:1px;background:var(--edge)}
 .honorMonths{position:relative;height:var(--caption-height);overflow:hidden;border-top:1px solid var(--edge)}
 .honorMonths button{position:absolute;top:4px;bottom:5px;width:20%;display:grid;justify-items:center;align-content:center;gap:3px;color:var(--sub);transition:color .19s}
 .honorMonths b{font-weight:540;font-size:.94rem}
@@ -57,6 +57,17 @@
 .honorLedger button[aria-pressed=true] :is(time,svg,b){color:var(--strong)}
 .honorLedger button[aria-pressed=true] b{font-weight:660}
 .honorFooter::before{display:none}
+/* Leaving, the words drift apart into light; arriving, they gather out of it. */
+.honorCaption .word{display:inline-block;white-space:nowrap}
+.honorCaption .letter{--p:clamp(0,calc((var(--gone) * 1.45 - var(--late)) / 1),1);display:inline-block;opacity:calc(1 - var(--p));
+ transform:translate(calc(var(--x) * var(--p)),calc(var(--y) * var(--p))) rotate(calc(var(--r) * var(--p))) scale(calc(1 + .35 * var(--p)));
+ filter:blur(calc(var(--p) * 3px));text-shadow:0 0 calc(var(--p) * 14px) #ffd98a}
+.honorCaption :is(.honorWhen,figcaption),.honorFact::before{opacity:calc(1 - var(--gone) * 1.25);filter:blur(calc(var(--gone) * 7px))}
+.honorCaption[data-whole] :is(.letter,.honorWhen,figcaption),.honorCaption[data-whole] .honorFact::before{filter:none;text-shadow:none;transform:none}
+.honorCaption .dust{position:absolute;inset:-6px 18% 10px;pointer-events:none;opacity:calc(4 * var(--gone) * (1 - var(--gone)))}
+.honorCaption[data-whole] .dust{visibility:hidden}
+.dust i{position:absolute;width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(closest-side,#fff,#ffd98a 45%,transparent);
+ box-shadow:0 0 8px 1px #ffcf6a80;transform:translate(calc(var(--x) * var(--gone)),calc(var(--y) * var(--gone)))}
 /* The slot folds on narrow screens, so the panel below moves instead of jumping. */
 .honorCaption .honorFactSlot{display:contents}
 /* A line said once, set like an epigraph in the empty corner of the stage. */
@@ -71,7 +82,7 @@
  .honorSummary{width:100%;justify-content:space-between;column-gap:8px}
  .honorTotal{font-size:.875rem}
  .honorPanel .honorYears{width:100%}
- .honorCaption .honorFactSlot{display:block;height:0;margin-top:-4px;overflow:clip;transition:height .4s ease}
+ .honorCaption .honorFactSlot{display:block;height:0;margin-top:-4px;overflow:clip;overflow-clip-margin:60px;transition:height .4s ease}
  .honorCaption .honorFactSlot[data-open]{height:4.1rem}
  .honorFact{position:static;width:auto;margin-top:12px;text-align:center;color:var(--strong)}
  .honorFact::before{display:inline-block;width:22px;vertical-align:.36em;margin:0 9px 0 0}

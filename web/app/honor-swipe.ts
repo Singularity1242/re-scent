@@ -6,7 +6,10 @@ import {honorStep} from '@/lib/pulse/honor-stats'
 type Pointer={id:number,x:number,y:number,lastX:number,time:number,velocity:number,pitch:number,locked:boolean,start:number}
 // A weighted row moves like a heavy turntable. It always travels to its place,
 // however fast the finger was, slows into the notch, and the trophies sway out.
-const pull=90,brake=2*.92*Math.sqrt(pull),swing=7.6,calm=2*.23*swing,push=35
+// Under the finger it follows closely. Once let go the pull starts faint and
+// gathers, so it glides off from wherever it was instead of being yanked.
+const follow=90,faint=16,firm=60,gather=.5
+const swing=7.6,calm=2*.23*swing,push=52,lag=.05
 // Between two places the row resists, gives way past the middle, and clicks in.
 function notch(n:number){
  const base=Math.floor(n),f=n-base
@@ -22,7 +25,7 @@ export function useHonorSwipe(index:number,length:number,change:(n:number)=>void
  const [position,setPosition]=useState(index)
  const [sway,setSway]=useState(0)
  const [veil,setVeil]=useState(1)
- const motion=useRef({goal:index,speed:0,angle:0,turn:0,at:0,veil:1,jump:null as number|null,side:1})
+ const motion=useRef({goal:index,speed:0,angle:0,turn:0,at:0,veil:1,jump:null as number|null,side:1,held:false,free:1,felt:0})
  const bounded=(i:number)=>Math.max(0,Math.min(length-1,i))
  function display(n:number){
   live.current=n
@@ -43,20 +46,25 @@ export function useHonorSwipe(index:number,length:number,change:(n:number)=>void
    if(m.veil===0){x=m.jump-m.side*.6;m.goal=m.jump;m.jump=null;m.speed=0}
   }else m.veil=Math.min(1,m.veil+dt*steps/.3)
   for(let i=0;i<steps;i++){
-   const a=pull*(m.goal-x)-brake*m.speed
+   m.free=Math.min(1,m.free+dt/gather)
+   const pull=m.held?follow:faint+(firm-faint)*m.free*m.free*(3-2*m.free)
+   const a=pull*(m.goal-x)-1.92*Math.sqrt(pull)*m.speed
+   m.felt+=(a-m.felt)*Math.min(1,dt/lag)
    m.speed+=a*dt;x+=m.speed*dt
-   m.turn+=(push*a-swing*swing*m.angle-calm*m.turn)*dt
+   m.turn+=(push*m.felt-swing*swing*m.angle-calm*m.turn)*dt
    m.angle+=m.turn*dt
   }
   const there=Math.abs(m.goal-x)<.0015&&Math.abs(m.speed)<.01
   const still=there&&m.jump===null&&m.veil===1&&Math.abs(m.angle)<.06&&Math.abs(m.turn)<.5
   if(there){x=m.goal;m.speed=0}
-  if(still)m.angle=m.turn=0
+  if(still)m.angle=m.turn=m.felt=0
   display(x);setSway(m.angle);setVeil(m.veil)
   frame.current=still?0:requestAnimationFrame(roll)
  }
- function aim(goal:number){
+ function aim(goal:number,held=false){
   const m=motion.current
+  if(!held&&(m.held||m.goal!==goal))m.free=0
+  m.held=held
   m.goal=goal;m.jump=null
   if(matchMedia('(prefers-reduced-motion: reduce)').matches){
    stop();m.speed=m.angle=m.turn=0;m.veil=1
@@ -133,7 +141,7 @@ export function useHonorSwipe(index:number,length:number,change:(n:number)=>void
    const unbounded=d.start+dx/d.pitch
    const next=Math.max(index-limit,Math.min(index+limit,unbounded))
    const place=damp(next,length,d.pitch)
-   if(weighted)aim(notch(place))
+   if(weighted)aim(notch(place),true)
    else display(place)
   },
   onPointerUp(e:PointerEvent<HTMLDivElement>){
