@@ -2,7 +2,7 @@ name: 每日粉丝数和搜索指数
 on:
   workflow_dispatch:
     inputs:
-      test: {description: 只测试能不能读到，不记录, type: boolean, default: true}
+      test: {description: 只测试能不能读到，不记录, type: boolean, default: false}
   schedule:
     # 韩国时间 23:13 启动，等到 23:50 再读。后两次是备用，已经记过就跳过。
     - cron: '13 14 * * *'
