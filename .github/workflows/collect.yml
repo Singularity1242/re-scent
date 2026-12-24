@@ -4,10 +4,8 @@ on:
     inputs:
       test: {description: 只测试能不能读到，不记录, type: boolean, default: false}
   schedule:
-    # 韩国时间 00:40 03:20 05:53 08:40 11:20 13:53 16:40 19:20 21:53，每天 9 次
-    - cron: '40 15,23,7 * * *'
-    - cron: '20 18,2,10 * * *'
-    - cron: '53 20,4,12 * * *'
+    # 每两小时一次（韩国时间单数点的 17 分）
+    - cron: '17 */2 * * *'
 permissions:
   contents: write
 concurrency:

@@ -1,7 +1,6 @@
 """Three-hour readings. Find posts, wait for the mark, copy two numbers, stop.
 
-Nine runs a day, at most 2 h 50 min apart, so every post is found before its
-mark. A run waits for each mark that falls before the next run.
+A run starts every two hours, so every post is found before its mark. A run waits for each mark that falls before the next run.
 """
 import sys
 import time
