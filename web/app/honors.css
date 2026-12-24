@@ -10,9 +10,9 @@
 .honorYears button{flex:1 0 auto;min-height:34px;padding:6px 13px;font-size:.875rem;font-variant-numeric:tabular-nums}
 .honorYears button:focus-visible{outline-offset:-3px}
 .honorPanel .honorYears button[aria-pressed=true]{color:var(--strong)}
-.honorShowcase{position:relative;color:var(--ink)}
+.honorShowcase{--stage:clamp(200px,84cqw,430px);position:relative;color:var(--ink)}
 .honorPanel [role=slider]:focus-visible{outline-offset:-3px;border-radius:10px}
-.honorStage{--stage:clamp(200px,84cqw,430px);height:var(--stage);position:relative;isolation:isolate;clip-path:inset(-160px 0)}
+.honorStage{height:var(--stage);position:relative;isolation:isolate;clip-path:inset(-160px 0)}
 /* The trophy stands on a lit stage and is larger than it, so it reaches out of the frame. */
 .honorStage::before{content:'';position:absolute;inset:20% 0 15%;border-radius:clamp(12px,4cqw,18px);pointer-events:none;
  background:
@@ -34,7 +34,7 @@
 .honorItem img,.honorItem canvas{display:block;grid-area:1/1;width:100%;height:100%;pointer-events:none;-webkit-user-drag:none;min-width:0;min-height:0;filter:brightness(1.07) contrast(1.1) saturate(1.22) drop-shadow(0 0 1px #ffe9bc) drop-shadow(0 0 calc(var(--side) * .035) #ffc75a5e) drop-shadow(6px 18px 14px #000a)}
 .honorItem :is(img,canvas){transform:translateY(var(--art-drop,0%)) perspective(calc(var(--side) * 1.25)) translateX(var(--art-offset,0%)) rotateX(-16deg);transform-origin:50% 88%}
 .honorItem canvas:not([data-frame]),.honorItem canvas[data-frame]~img,.honorItem img:not([data-visible]){visibility:hidden}
-.honorCaption{position:relative;z-index:1;margin-top:calc(clamp(200px,84cqw,430px) * -.07);display:grid;text-align:center;justify-items:center;gap:5px;padding:6px var(--pad) 19px}
+.honorCaption{position:relative;z-index:1;margin-top:calc(var(--stage) * -.07);display:grid;text-align:center;justify-items:center;gap:5px;padding:6px var(--pad) 19px}
 .honorCaption strong{line-height:1.35;font-size:clamp(1.1rem,4.9cqw,1.42rem);font-weight:650;overflow-wrap:anywhere;text-wrap:balance}
 .honorCaption div{display:flex;align-items:center;justify-content:center;gap:5px 10px;flex-wrap:wrap;color:var(--sub);font-size:.88rem}
 .honorCaption time{color:var(--strong);font-variant-numeric:tabular-nums}
@@ -57,6 +57,11 @@
 .honorLedger button[aria-pressed=true] :is(time,svg,b){color:var(--strong)}
 .honorLedger button[aria-pressed=true] b{font-weight:660}
 .honorFooter::before{display:none}
+/* A line said once, set like an epigraph in the empty corner of the stage. */
+.honorFact{position:absolute;left:clamp(18px,3.4cqw,30px);bottom:calc(100% + var(--stage) * .14);width:24cqw;margin:0;text-align:left;color:#f6dfae}
+.honorFact::before{content:'';display:block;width:30px;height:2px;margin-bottom:12px;background:currentColor}
+.honorFact blockquote{margin:0 0 6px -.38em;font-size:clamp(1.2rem,3.1cqw,1.6rem);font-weight:750;letter-spacing:-.02em;line-height:1.2;white-space:nowrap}
+.honorFact figcaption{font-size:.8rem;line-height:1.55;color:#f6dfaea8;text-wrap:balance}
 @media(hover:hover){
  .honorLedger button:hover b,.honorMonths button:hover{color:var(--strong)}
 }
@@ -64,6 +69,10 @@
  .honorSummary{width:100%;justify-content:space-between;column-gap:8px}
  .honorTotal{font-size:.875rem}
  .honorPanel .honorYears{width:100%}
+ .honorFact{position:static;width:auto;margin-top:12px;text-align:center;color:var(--strong)}
+ .honorFact::before{display:inline-block;width:22px;vertical-align:.36em;margin:0 9px 0 0}
+ .honorFact blockquote{display:inline;font-size:1.12rem}
+ .honorFact figcaption{margin-top:4px;color:var(--sub)}
  .honorShowcase{margin-top:clamp(20px,8.5cqw,44px)}
  .honorPanel .honorYears button{min-height:36px;padding-inline:6px}
 }

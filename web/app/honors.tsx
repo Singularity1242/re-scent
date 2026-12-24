@@ -15,7 +15,7 @@ type Props=HonorProps&{year:string,selected?:string|null,onChange:(year:string,i
 type TimelineProps=Pick<Props,'year'|'onChange'>&{timeline:ReturnType<typeof honorTimeline>}
 
 // Still points of light around the trophy: x %, y %, size.
-const glints=[[27,33,34],[33,71,20],[69,29,22],[74,55,40],[17,76,14],[86,74,16]]
+const glints=[[27,33,34],[33,71,20],[69,29,22],[74,55,40],[13,30,14],[86,74,16]]
 
 function useHonorLabels(){
  const {t}=useLocale()
@@ -108,6 +108,10 @@ function YearGallery({timeline,year,onChange,label}:TimelineProps&{label:string}
    <div className="honorCaption" key={current.key}>
     <strong translate={current.category==='song'?'no':undefined}>{prize(current)}</strong>
     <div><time dateTime={current.date}>{date}</time><span>{context(current)}</span></div>
+    {current.fact&&<figure className="honorFact">
+     <blockquote lang="ko" translate="no">“{current.fact.quote}”</blockquote>
+     <figcaption>{t(current.fact.note[0],current.fact.note[1],current.fact.note[2],current.fact.note[3])}</figcaption>
+    </figure>}
    </div>
   </div>
   <div className="honorMonths" {...rail.events} role="slider" tabIndex={0}

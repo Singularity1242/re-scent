@@ -7,6 +7,7 @@ export type HonorEntry={
  name:string[]
  title:string[]
  model:string
+ fact?:{quote:string,note:string[]}
 }
 export type HonorTitles={year:string,entries:HonorEntry[]}[]
 
@@ -33,6 +34,8 @@ const appointments=[
  {sortDate:'2026-06-24',name:['水原市','Suwon City','수원시','水原市'],
   url:'https://www.suwon.go.kr/web/board/BD_board.view.do?bbsCd=1043&seq=20260624100424916'},
  {sortDate:'2026-05-22',name:['巨济市','Geoje City','거제시','巨済市'],
+  // https://sports.khan.co.kr/article/202607030837003
+  fact:{quote:'거제 야호!',note:['巨济，呀吼！从队长元伊的家乡喊出圈的一句','“Geoje, yahoo!” The shout from leader Wonyi’s hometown that went viral','리더 원이의 고향에서 터진 그 한마디','コジェ、ヤッホー！リーダーの故郷から広まったひと言']},
   url:'https://www.geoje.go.kr/board/view.geoje?boardId=BBS_0000028&contentsSid=13478&dataSid=306413707&menuCd=DOM_000008902003004000&paging=ok'},
  {sortDate:'2025-02-11',name:['韩国青少年联盟','Korea Youth Association','한국청소년연맹','韓国青少年連盟'],
   url:'https://koya.or.kr/community/notice/10060'}
@@ -46,7 +49,7 @@ const records:HonorEntry[]=[
   date:a.sortDate,category:'song',title:[a.name],...shows[a.show]
  })),
  ...appointments.map((a):HonorEntry=>({
-  date:a.sortDate,category:'appointment',name:a.name,title:a.title??ambassador,model:a.model??'diploma'
+  date:a.sortDate,category:'appointment',name:a.name,title:a.title??ambassador,model:a.model??'diploma',...(a.fact?{fact:a.fact}:{})
  }))
 ]
 // Stable sorting retains source order for multiple awards on the same day.
