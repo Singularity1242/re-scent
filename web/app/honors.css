@@ -67,6 +67,9 @@
 .honorCaption[data-whole] .honorFact :is(blockquote>span,figcaption),.honorCaption[data-whole] .honorFact::before{filter:none}
 .honorFact .dust{position:absolute;inset:0;pointer-events:none;opacity:calc(4 * var(--gone) * (1 - var(--gone)))}
 .honorCaption[data-whole] .dust{visibility:hidden}
+/* Nudged aside by the trophy sliding towards it. */
+.honorFact{transform:translateX(calc(var(--gone) * -18px)) scale(calc(1 - var(--gone) * .13));transform-origin:0 60%}
+.honorCaption[data-whole] .honorFact{transform:none}
 .dust i{position:absolute;width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(closest-side,#fff,#ffd98a 45%,transparent);
  box-shadow:0 0 8px 1px #ffcf6a80;transform:translate(calc(var(--x) * var(--gone)),calc(var(--y) * var(--gone)))}
 /* The slot folds on narrow screens, so the panel below moves instead of jumping. */
