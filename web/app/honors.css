@@ -63,9 +63,9 @@
 .honorFooter::before{display:none}
 /* The caption simply changes over. The quoted line melts into light where it stands. */
 .honorCaption>:is(strong,.honorWhen){opacity:calc(1 - var(--gone))}
-.honorFact :is(blockquote,figcaption),.honorFact::before{opacity:calc(1 - var(--gone) * 1.1);filter:blur(calc(var(--gone) * 9px)) brightness(calc(1 + var(--gone) * .8))}
-.honorCaption[data-whole] .honorFact :is(blockquote,figcaption),.honorCaption[data-whole] .honorFact::before{filter:none}
-.honorFact .dust{position:absolute;inset:0 -8% 0 -4%;pointer-events:none;opacity:calc(4 * var(--gone) * (1 - var(--gone)))}
+.honorFact :is(blockquote>span:first-child,figcaption),.honorFact::before{opacity:calc(1 - var(--gone) * 1.1);filter:blur(calc(var(--gone) * 3.5px))}
+.honorCaption[data-whole] .honorFact :is(blockquote>span,figcaption),.honorCaption[data-whole] .honorFact::before{filter:none}
+.honorFact .dust{position:absolute;inset:0;pointer-events:none;opacity:calc(4 * var(--gone) * (1 - var(--gone)))}
 .honorCaption[data-whole] .dust{visibility:hidden}
 .dust i{position:absolute;width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(closest-side,#fff,#ffd98a 45%,transparent);
  box-shadow:0 0 8px 1px #ffcf6a80;transform:translate(calc(var(--x) * var(--gone)),calc(var(--y) * var(--gone)))}
@@ -74,7 +74,7 @@
 /* A line said once, set like an epigraph in the empty corner of the stage. */
 .honorFact{position:absolute;left:clamp(18px,3.4cqw,30px);bottom:calc(100% + var(--stage) * .14);width:24cqw;margin:0;text-align:left;color:#f6dfae}
 .honorFact::before{content:'';display:block;width:30px;height:2px;margin-bottom:12px;background:currentColor}
-.honorFact blockquote{margin:0 0 6px -.38em;font-size:clamp(1.2rem,3.1cqw,1.6rem);font-weight:750;letter-spacing:-.02em;line-height:1.2;white-space:nowrap}
+.honorFact blockquote{position:relative;width:max-content;margin:0 0 6px -.38em;font-size:clamp(1.2rem,3.1cqw,1.6rem);font-weight:750;letter-spacing:-.02em;line-height:1.2;white-space:nowrap}
 .honorFact figcaption{font-size:.8rem;line-height:1.55;color:#f6dfaea8;text-wrap:balance}
 @media(hover:hover){
  .honorLedger button:hover b,.honorMonths button:hover{color:var(--strong)}
@@ -87,7 +87,7 @@
  .honorCaption .honorFactSlot[data-open]{height:4.1rem}
  .honorFact{position:relative;left:auto;bottom:auto;width:auto;margin-top:12px;text-align:center;color:var(--strong)}
  .honorFact::before{display:inline-block;width:22px;vertical-align:.36em;margin:0 9px 0 0}
- .honorFact blockquote{display:inline;font-size:1.12rem}
+ .honorFact blockquote{display:inline-block;margin-bottom:0;font-size:1.12rem}
  .honorFact figcaption{margin-top:4px;color:var(--sub)}
  .honorShowcase{margin-top:clamp(20px,8.5cqw,44px)}
  .honorPanel .honorYears button{min-height:36px;padding-inline:6px}

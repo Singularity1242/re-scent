@@ -115,8 +115,7 @@ function YearGallery({timeline,year,onChange,label}:TimelineProps&{label:string}
     <div className="honorWhen"><time dateTime={shown.date}>{shown.date.replaceAll('-','.')}</time><span>{context(shown)}</span></div>
     <div className="honorFactSlot" data-open={shown.fact?true:undefined}>
      {shown.fact&&<figure className="honorFact">
-      <Dust/>
-      <blockquote lang="ko" translate="no">“{shown.fact.quote}”</blockquote>
+      <blockquote lang="ko" translate="no"><span>“{shown.fact.quote}”</span><Dust/></blockquote>
       <figcaption>{t(shown.fact.note[0],shown.fact.note[1],shown.fact.note[2],shown.fact.note[3])}</figcaption>
      </figure>}
     </div>
