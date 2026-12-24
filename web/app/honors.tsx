@@ -8,6 +8,7 @@ import {useLocale} from './locale'
 import {useHonorSwipe} from './honor-swipe'
 import {useTouchAxis} from './touch-axis'
 import HonorModel from './honor-model'
+import HonorDust from './honor-dust'
 import './honors.css'
 
 export type HonorProps={years:HonorTitles}
@@ -96,7 +97,7 @@ function YearGallery({timeline,year,onChange,label}:TimelineProps&{label:string}
    aria-label={label} aria-valuemin={1} aria-valuemax={entries.length} aria-valuenow={index+1}
    aria-valuetext={date+' · '+context(current)+' · '+prize(current)}>
    <div className="honorStage" style={{...{'--sway':deck.sway.toFixed(2),'--lift':deck.lift.toFixed(3)}}}>
-    {deck.landings>0&&<span className="honorRing" key={deck.landings} aria-hidden="true"/>}
+    <HonorDust landings={deck.landings}/>
     {entries.map((entry,i)=>{
      const distance=i-deck.position
      if(Math.abs(distance)>1.45)return null

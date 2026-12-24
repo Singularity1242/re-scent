@@ -8,10 +8,11 @@ type Pointer={id:number,x:number,y:number,lastX:number,time:number,velocity:numb
 // however fast the finger was, slows into the notch, and the trophies sway out.
 // Under the finger it follows closely. Once let go the pull starts faint and
 // gathers, so it glides off from wherever it was instead of being yanked.
+const pace=1.15          // the whole movement runs a little faster than real time
 const follow=90,faint=16,firm=60,gather=.5
 const swing=7.6,calm=2*.23*swing,push=52,lag=.05
 // Close to a place it is drawn in. The trophy travels slightly raised and is set
-// down on arrival, with one small bounce and a ring of light: that is the click.
+// down on arrival, with one small bounce and a puff of gold dust: that is the click.
 const capture=120,reach=.16,seat=520,thud=2*.36*Math.sqrt(seat)
 // Between two places the row resists, gives way past the middle, and clicks in.
 function notch(n:number){
@@ -42,7 +43,7 @@ export function useHonorSwipe(index:number,length:number,change:(n:number)=>void
  }
  function roll(now:number){
   const m=motion.current
-  const steps=8,dt=Math.min(.034,Math.max(0,(now-m.at)/1000))/steps
+  const steps=8,dt=Math.min(.034,Math.max(0,(now-m.at)/1000))*pace/steps
   m.at=now
   let x=live.current
   // A distant month: fade out on the way, then come in from right next to it.

@@ -1,10 +1,14 @@
 .pulse-combo{position:relative;container-type:inline-size;margin:15px 0 6px;color:var(--color);--like:#128477;--like-soft:#e0f5ef;font-variant-numeric:tabular-nums}
 :root[data-theme="dark"] .pulse-combo{--like:#63d8c0;--like-soft:#203934}
+/* TikTok: views lead in cyan, likes stay a quiet slate. */
+.shell[data-tone=tiktok] .pulse-combo{--like:#64718f;--like-soft:#eaedf4;--like-bar:#aab4cb}
+:root[data-theme="dark"] .shell[data-tone=tiktok] .pulse-combo{--like:#a3aec8;--like-soft:#2a2f3d;--like-bar:#68748f}
+.pc-likes{fill:var(--like-bar,var(--like))}
 .pc-legend,.pc-legend span,.pc-empty{display:flex;align-items:center}
 .pc-legend{font-size:.875rem;color:var(--sub);gap:16px;margin:0 0 12px;font-weight:500}
 .pc-legend span{gap:6px}
 .pc-legend i{width:10px;height:12px;background:var(--color);border-radius:3px}
-.pc-legend span:nth-child(2) i{background:var(--like)}
+.pc-legend span:nth-child(2) i{background:var(--like-bar,var(--like))}
 .pc-legend .pc-rate{margin-left:auto;color:var(--like)}
 .pc-empty{position:absolute;inset:0 0 auto;justify-content:center;flex-direction:column;gap:7px;border-radius:16px;color:var(--sub);height:78px;background:var(--soft);font-size:.9rem;pointer-events:none}
 .pc-empty svg{color:var(--strong)}

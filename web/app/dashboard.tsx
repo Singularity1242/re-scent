@@ -365,7 +365,7 @@ function Board({initial,now,audience,honors,startFirst=false,initialKind='video'
  }
  const listingText=(listingOnly?(selectedBatch?t('组内读数不全','Incomplete group data','그룹 수치 미완성','グループの記録不足'):
   kind==='live'?t('仅有开播记录','Start time only','방송 시작 기록만 있음','配信記録のみ'):t('仅有发布记录','Publication only','게시 기록만 있음','投稿記録のみ')):'')
- return <div className="shell" data-likes-only={!section&&likesOnly||undefined} data-lang={lang} style={tones(a.selected==='spotify'?'naver':a.selected==='youtube'?'video':a.selected??view)}>
+ return <div className="shell" data-tone={a.selected??view} data-likes-only={!section&&likesOnly||undefined} data-lang={lang} style={tones(a.selected==='spotify'?'naver':a.selected==='youtube'?'video':a.selected??view)}>
  <header className="top"><div className="bound toolbar">
  <div className="identity">
   <img src="rescene-frost.png" alt="" width="45" height="45"/>
