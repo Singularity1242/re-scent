@@ -3,11 +3,11 @@ import {useMemo,useRef} from 'react'
 import {Trophy,Music2,Landmark} from 'lucide-react'
 import type {HonorTitles,HonorEntry} from '@/lib/pulse/honor-titles'
 import {honorTimeline,honorYears} from '@/lib/pulse/honor-stats'
-import {captionPose,quotePose,type Quote,galleryPitch,galleryPose,honorFit} from '@/lib/pulse/honor-gallery'
+import {captionPose,quoteFade,galleryPitch,galleryPose,honorFit} from '@/lib/pulse/honor-gallery'
 import {useLocale} from './locale'
 import {useHonorSwipe} from './honor-swipe'
 import {useTouchAxis} from './touch-axis'
-import {Dust} from './dissolve'
+import {Quote} from './dissolve'
 import HonorModel from './honor-model'
 import './honors.css'
 
@@ -79,14 +79,16 @@ function YearGallery({timeline,year,onChange,label}:TimelineProps&{label:string}
  }
  const rail=useHonorSwipe(monthIndex,months.length,chooseMonth,5,4)
  const deck=useHonorSwipe(index,entries.length,jump,1/galleryPitch,1,true)
- const quote=useRef<Quote>({near:index,off:0,gone:0})
+ const quote=useRef(1)
  if(!current)return null
  const date=current.date.replaceAll('-','.')
  const words=captionPose(deck.position,entries.length)
  const shown=entries[words.near]
  const gone=Math.max(words.gone,1-deck.veil)
- quote.current=quotePose(quote.current,words.near,words.off)
- const quick=Math.max(quote.current.gone,1-deck.veil)
+ const quoted=entries.findIndex(e=>e.fact)
+ quote.current=quoted<0?1:quoteFade(quote.current,Math.abs(quoted-deck.position))
+ const quick=Math.max(quote.current,1-deck.veil)
+ const line=(e:HonorEntry)=>e.fact&&<Quote quote={e.fact.quote} note={t(e.fact.note[0],e.fact.note[1],e.fact.note[2],e.fact.note[3])} quick={quick}/>
  const dateMonth=current.month.replace('-','.')
  return <>
   <div className="honorShowcase" {...deck.events} role="slider" tabIndex={0}
@@ -104,6 +106,7 @@ function YearGallery({timeline,year,onChange,label}:TimelineProps&{label:string}
       style={{...{'--art-offset':pose.shift+'%','--art-drop':drop+'%','--fit':fit},left:pose.x+'%',top:pose.y+'%',transform:distance===0?'none':'scale('+pose.scale+')',
        opacity:pose.opacity*deck.veil,zIndex:pose.layer,pointerEvents:i!==index&&pose.opacity>.4?'auto':'none',
        filter:distance===0&&deck.veil===1?'none':'brightness('+(pose.brightness+(1-deck.veil)*.7).toFixed(3)+') blur(min('+(pose.blur*1.02+(1-deck.veil)*4).toFixed(3)+'cqw,'+(pose.blur*4.6+(1-deck.veil)*18).toFixed(2)+'px))'}}>
+      {line(entry)}
       <span className="honorBody">
        <HonorModel model={entry.model} frame={pose.frame}/>
       </span>
@@ -113,14 +116,11 @@ function YearGallery({timeline,year,onChange,label}:TimelineProps&{label:string}
      {glints.map(([x,y,size])=><i key={x} style={{...{'--s':size+'px'},left:x+'%',top:y+'%'}}/>)}
     </div>
    </div>
-   <div className="honorCaption" style={{...{'--gone':gone.toFixed(3),'--quick':quick.toFixed(3),'--sway':deck.sway.toFixed(2)}}} data-whole={gone<.004&&quick<.004||undefined}>
+   <div className="honorCaption" style={{...{'--gone':gone.toFixed(3)}}}>
     <strong translate={shown.category==='song'?'no':undefined}>{prize(shown)}</strong>
     <div className="honorWhen"><time dateTime={shown.date}>{shown.date.replaceAll('-','.')}</time><span>{context(shown)}</span></div>
     <div className="honorFactSlot" data-open={shown.fact?true:undefined}>
-     {shown.fact&&<figure className="honorFact">
-      <blockquote lang="ko" translate="no"><span>“{shown.fact.quote}”</span><Dust/></blockquote>
-      <figcaption>{t(shown.fact.note[0],shown.fact.note[1],shown.fact.note[2],shown.fact.note[3])}</figcaption>
-     </figure>}
+     {line(shown)}
     </div>
    </div>
   </div>

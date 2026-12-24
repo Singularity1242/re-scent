@@ -24,15 +24,13 @@ function smooth(t:number){
 export function captionPose(position:number,length:number){
  const near=Math.max(0,Math.min(length-1,Math.round(position)))
  const off=position-near
- return {near,off:Math.abs(off),gone:Math.min(1,Math.abs(off)*2.1)}
+ return {near,gone:Math.min(1,Math.abs(off)*2.1)}
 }
-// The quoted line leaves just ahead of its trophy, but waits for the trophy to
-// be nearly full size before it comes forward. `was` is its last state.
-export type Quote={near:number,off:number,gone:number}
-export function quotePose(was:Quote,near:number,off:number):Quote{
- const from=was.near===near?was.gone:1
- const leave=Math.min(1,off*2.6),arrive=smooth(off/.2)
- return {near,off,gone:Math.min(Math.max(from,leave),Math.max(leave,arrive))}
+// The quoted line belongs to its trophy. It breaks into light as the trophy backs
+// away, and comes forward only once the trophy is nearly full size again.
+export function quoteFade(was:number,gap:number){
+ const leave=Math.min(1,gap*2.1),arrive=smooth(gap/.2)
+ return Math.min(Math.max(was,leave),Math.max(leave,arrive))
 }
 export function stillView(frame:number){
  if(frame<centerFrame*.5)return 'left'
