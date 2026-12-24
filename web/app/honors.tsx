@@ -3,7 +3,7 @@ import {useMemo,useRef} from 'react'
 import {Trophy,Music2,Landmark} from 'lucide-react'
 import type {HonorTitles,HonorEntry} from '@/lib/pulse/honor-titles'
 import {honorTimeline,honorYears} from '@/lib/pulse/honor-stats'
-import {captionPose,galleryPitch,galleryPose,honorFit} from '@/lib/pulse/honor-gallery'
+import {captionPose,quotePose,type Quote,galleryPitch,galleryPose,honorFit} from '@/lib/pulse/honor-gallery'
 import {useLocale} from './locale'
 import {useHonorSwipe} from './honor-swipe'
 import {useTouchAxis} from './touch-axis'
@@ -79,11 +79,14 @@ function YearGallery({timeline,year,onChange,label}:TimelineProps&{label:string}
  }
  const rail=useHonorSwipe(monthIndex,months.length,chooseMonth,5,4)
  const deck=useHonorSwipe(index,entries.length,jump,1/galleryPitch,1,true)
+ const quote=useRef<Quote>({near:index,off:0,gone:0})
  if(!current)return null
  const date=current.date.replaceAll('-','.')
  const words=captionPose(deck.position,entries.length)
  const shown=entries[words.near]
  const gone=Math.max(words.gone,1-deck.veil)
+ quote.current=quotePose(quote.current,words.near,words.off)
+ const quick=Math.max(quote.current.gone,1-deck.veil)
  const dateMonth=current.month.replace('-','.')
  return <>
   <div className="honorShowcase" {...deck.events} role="slider" tabIndex={0}
@@ -110,7 +113,7 @@ function YearGallery({timeline,year,onChange,label}:TimelineProps&{label:string}
      {glints.map(([x,y,size])=><i key={x} style={{...{'--s':size+'px'},left:x+'%',top:y+'%'}}/>)}
     </div>
    </div>
-   <div className="honorCaption" style={{...{'--gone':gone.toFixed(3)}}} data-whole={gone<.004||undefined}>
+   <div className="honorCaption" style={{...{'--gone':gone.toFixed(3),'--quick':quick.toFixed(3),'--sway':deck.sway.toFixed(2)}}} data-whole={gone<.004&&quick<.004||undefined}>
     <strong translate={shown.category==='song'?'no':undefined}>{prize(shown)}</strong>
     <div className="honorWhen"><time dateTime={shown.date}>{shown.date.replaceAll('-','.')}</time><span>{context(shown)}</span></div>
     <div className="honorFactSlot" data-open={shown.fact?true:undefined}>
