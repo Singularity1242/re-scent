@@ -4,7 +4,7 @@ on:
     inputs:
       test: {description: 只测试能不能读到，不记录, type: boolean, default: false}
   schedule:
-    # 主要由 cron-job.org 在韩国时间 23:48、0:20、12:20 启动。这里只留一次备用，已经记过就跳过。
+    # 主要由 cron-job.org 在韩国时间 23:48、0:48、12:48 启动。这里只留一次备用，已经记过就跳过。
     - cron: '35 15 * * *'
 permissions:
   contents: write
