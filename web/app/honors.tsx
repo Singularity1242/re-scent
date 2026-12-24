@@ -14,6 +14,9 @@ export type HonorProps={years:HonorTitles}
 type Props=HonorProps&{year:string,selected?:string|null,onChange:(year:string,id:string)=>void}
 type TimelineProps=Pick<Props,'year'|'onChange'>&{timeline:ReturnType<typeof honorTimeline>}
 
+// Still points of light around the trophy: x %, y %, size.
+const glints=[[27,33,34],[33,71,20],[69,29,22],[74,55,40],[17,76,14],[86,74,16]]
+
 function useHonorLabels(){
  const {t}=useLocale()
  const localized=(names:string[])=>names.length===1?names[0]:t(names[0],names[1],names[2],names[3])
@@ -95,6 +98,9 @@ function YearGallery({timeline,year,onChange,label}:TimelineProps&{label:string}
       <HonorModel model={entry.model} frame={pose.frame}/>
      </button>
     })}
+    <div className="honorGlints" aria-hidden="true">
+     {glints.map(([x,y,size])=><i key={x} style={{...{'--s':size+'px'},left:x+'%',top:y+'%'}}/>)}
+    </div>
    </div>
    <div className="honorCaption" key={current.key}>
     <strong translate={current.category==='song'?'no':undefined}>{prize(current)}</strong>

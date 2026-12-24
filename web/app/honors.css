@@ -12,18 +12,32 @@
 .honorPanel .honorYears button[aria-pressed=true]{color:var(--strong)}
 .honorShowcase{position:relative;color:var(--ink)}
 .honorPanel [role=slider]:focus-visible{outline-offset:-3px;border-radius:10px}
-.honorStage{height:clamp(180px,81cqw,410px);position:relative;isolation:isolate;overflow:hidden}
-.honorStage::before{content:'';position:absolute;inset:24% 0 23%;border-radius:clamp(12px,4cqw,18px);background:linear-gradient(110deg,#090a0f,#12141c 48%,#0b0c12);box-shadow:inset 0 5px 14px #0008,inset 0 0 0 1px #0003;pointer-events:none}
-.honorItem{--side:min(79cqw,398px);position:absolute;display:grid;place-items:center;width:var(--side);height:var(--side);margin:calc(var(--side) / -2) 0 0 calc(var(--side) / -2);transition:none;cursor:pointer}
-.honorItem:is([data-model=show],[data-model=ska]){--side:min(61cqw,392px)}
-.honorItem:is([data-model=diploma],[data-model=scroll],[data-model=kexpo]){--side:min(67cqw,398px)}
-.honorItem::before{content:'';position:absolute;inset:88% 24% 0;background:radial-gradient(ellipse,#0007,transparent 68%);pointer-events:none;z-index:-1}
+.honorStage{height:clamp(200px,84cqw,430px);position:relative;isolation:isolate;clip-path:inset(-160px 0)}
+/* The trophy stands on a lit stage and is larger than it, so it reaches out of the frame. */
+.honorStage::before{content:'';position:absolute;inset:20% 0 15%;border-radius:clamp(12px,4cqw,18px);pointer-events:none;
+ background:
+  radial-gradient(ellipse 34% 26% at 50% 97%,#ffe3a0a6,#e9a83e40 55%,transparent),
+  radial-gradient(ellipse 46% 78% at 50% 46%,#f3c15f70,#a8641f2e 52%,transparent 78%),
+  linear-gradient(110deg,#0a0910,#1a1420 48%,#0c0a12);
+ box-shadow:inset 0 1px 0 #ffe2a630,inset 0 -26px 50px #0007,inset 0 0 0 1px #ffd98a1f}
+.honorStage::after{content:'';position:absolute;inset:20% 0 15%;border-radius:clamp(12px,4cqw,18px);pointer-events:none;
+ background:repeating-conic-gradient(from 3deg at 50% 62%,#ffdf9a2b 0 5deg,transparent 9deg 15deg,#ffdf9a17 18deg 20deg,transparent 25deg 30deg);
+ -webkit-mask:radial-gradient(ellipse 50% 105% at 50% 62%,#000 12%,#0008 48%,transparent 88%);mask:radial-gradient(ellipse 50% 105% at 50% 62%,#000 12%,#0008 48%,transparent 88%)}
+.honorGlints{position:absolute;inset:0;z-index:102;pointer-events:none}
+.honorGlints i{position:absolute;width:var(--s);height:var(--s);margin:calc(var(--s) / -2);mix-blend-mode:screen;
+ background:radial-gradient(closest-side,#fff,#ffe5ab99 16%,transparent 42%),radial-gradient(ellipse 50% 3.5% at center,#fff,transparent),radial-gradient(ellipse 3.5% 50% at center,#fff,transparent)}
+.honorItem{--side:min(94cqw,478px);position:absolute;display:grid;place-items:center;width:var(--side);height:var(--side);margin:calc(var(--side) / -2) 0 0 calc(var(--side) / -2);transition:none;cursor:pointer}
+.honorItem:is([data-model=show],[data-model=ska]){--side:min(76cqw,460px)}
+.honorItem:is([data-model=diploma],[data-model=scroll],[data-model=kexpo]){--side:min(80cqw,470px)}
+/* Solid blocks need less size for the same presence. */
+.honorItem:is([data-model=mma],[data-model=inki]){--side:min(80cqw,412px)}
+.honorItem::before{content:'';position:absolute;inset:86% 27% 3%;background:radial-gradient(ellipse,#0008,transparent 68%);pointer-events:none;z-index:-1}
 /* Keep the clear margins of the enlarged image off the two side targets. */
-.honorItem[aria-pressed=true]::after{content:'';position:absolute;inset:0 max(0px,calc(var(--side) / 2 - 27cqw));pointer-events:auto;cursor:grab}
-.honorItem img,.honorItem canvas{display:block;grid-area:1/1;width:100%;height:100%;pointer-events:none;-webkit-user-drag:none;min-width:0;min-height:0;filter:drop-shadow(0 2px 2px #0005) drop-shadow(4px 10px 7px #0006)}
-.honorItem :is(img,canvas){transform:translateX(var(--art-offset,0%))}
+.honorItem[aria-pressed=true]::after{content:'';position:absolute;inset:15% max(0px,calc(var(--side) / 2 - 25cqw));pointer-events:auto;cursor:grab}
+.honorItem img,.honorItem canvas{display:block;grid-area:1/1;width:100%;height:100%;pointer-events:none;-webkit-user-drag:none;min-width:0;min-height:0;filter:brightness(1.07) contrast(1.1) saturate(1.22) drop-shadow(0 0 1px #ffe9bc) drop-shadow(0 0 calc(var(--side) * .035) #ffc75a5e) drop-shadow(6px 18px 14px #000a)}
+.honorItem :is(img,canvas){transform:perspective(calc(var(--side) * 1.25)) translateX(var(--art-offset,0%)) rotateX(-16deg);transform-origin:50% 88%}
 .honorItem canvas:not([data-frame]),.honorItem canvas[data-frame]~img,.honorItem img:not([data-visible]){visibility:hidden}
-.honorCaption{display:grid;text-align:center;justify-items:center;gap:5px;padding:6px var(--pad) 19px}
+.honorCaption{position:relative;z-index:1;display:grid;text-align:center;justify-items:center;gap:5px;padding:6px var(--pad) 19px}
 .honorCaption strong{line-height:1.35;font-size:clamp(1.1rem,4.9cqw,1.42rem);font-weight:650;overflow-wrap:anywhere;text-wrap:balance}
 .honorCaption div{display:flex;align-items:center;justify-content:center;gap:5px 10px;flex-wrap:wrap;color:var(--sub);font-size:.88rem}
 .honorCaption time{color:var(--strong);font-variant-numeric:tabular-nums}
@@ -53,10 +67,10 @@
  .honorSummary{width:100%;justify-content:space-between;column-gap:8px}
  .honorTotal{font-size:.875rem}
  .honorPanel .honorYears{width:100%}
+ .honorShowcase{margin-top:clamp(20px,8.5cqw,44px)}
  .honorPanel .honorYears button{min-height:36px;padding-inline:6px}
 }
 @container(max-width:505px){
- .honorStage::before{inset-block:26%}
  .honorCaption{padding-bottom:15px;gap:4px}
  .honorCaption div{font-size:.8125rem}
 }
