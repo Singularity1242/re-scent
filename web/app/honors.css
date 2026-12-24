@@ -63,22 +63,13 @@
 .honorFooter::before{display:none}
 /* The caption simply changes over. */
 .honorCaption>:is(strong,.honorWhen){opacity:calc(1 - var(--gone))}
-.honorCaption .honorFactSlot{display:none}
-/* A line said once, set like an epigraph in the empty corner of the stage. It hangs on
-   the trophy's own frame: when that backs away the line draws up beside it and goes along. */
-.honorFact{pointer-events:none;color:#f6dfae;text-align:left}
-.honorItem .honorFact{position:absolute;z-index:-1;left:50%;top:calc(50% + var(--stage) * .29);width:max-content;max-width:25cqw;
- transform:translate(calc((clamp(18px,3.4cqw,30px) - 50cqw) * (1 - var(--quick) * .3)),-100%) perspective(520px) rotateY(calc(var(--quick) * -34deg)) rotateX(calc(var(--quick) * -8deg));transform-origin:100% 100%}
-.honorFact .words{display:block}
-.honorFact .words::before{content:'';display:block;width:30px;height:2px;margin-bottom:12px;background:currentColor}
+.honorCaption .honorFactSlot{display:contents}
+/* A line said once, set like an epigraph in the empty corner of the stage. It shrinks away where it stands. */
+.honorFact{position:absolute;left:clamp(18px,3.4cqw,30px);bottom:calc(100% + var(--stage) * .14);max-width:25cqw;text-align:left;color:#f6dfae;pointer-events:none;
+ opacity:calc(1 - var(--quick));transform:scale(calc(1 - var(--quick) * .6));transform-origin:40% 60%}
+.honorFact::before{content:'';display:block;width:30px;height:2px;margin-bottom:12px;background:currentColor}
 .honorFact q{display:block;quotes:none;margin:0 0 6px -.38em;font-size:clamp(1.2rem,3.1cqw,1.6rem);font-weight:750;letter-spacing:-.02em;line-height:1.2;white-space:nowrap}
 .honorFact small{display:block;font-size:.8rem;line-height:1.55;opacity:.68;text-wrap:balance}
-.honorFact:not([data-whole]) .words{--edge:calc(var(--quick) * 135% - 35%);-webkit-mask:linear-gradient(98deg,transparent var(--edge),#000 calc(var(--edge) + 35%));mask:linear-gradient(98deg,transparent var(--edge),#000 calc(var(--edge) + 35%));filter:brightness(calc(1 + var(--quick) * .9))}
-.flecks{position:absolute;inset:0 0 0 -4px}
-.honorFact[data-whole] .flecks{display:none}
-.flecks i{--p:clamp(0,calc((var(--quick) - var(--from)) * 2.63),1);position:absolute;width:var(--s);height:var(--s);opacity:calc(4.2 * var(--p) * (1 - var(--p)));
- transform:translate(calc(var(--x) * var(--p)),calc(var(--y) * var(--p))) rotate(calc(var(--r) * (.4 + var(--p))))}
-.flecks i::before{content:'';position:absolute;inset:0;border-radius:92% 8%;background:linear-gradient(135deg,#fff,#ffe3a0 45%,#ffb73f);box-shadow:0 0 9px 1px #ffcf6a99}
 @media(hover:hover){
  .honorLedger button:hover b,.honorMonths button:hover{color:var(--strong)}
 }
@@ -86,11 +77,10 @@
  .honorSummary{width:100%;justify-content:space-between;column-gap:8px}
  .honorTotal{font-size:.875rem}
  .honorPanel .honorYears{width:100%}
- .honorItem .honorFact{display:none}
  .honorCaption .honorFactSlot{display:block;height:0;margin-top:-4px;overflow:clip;overflow-clip-margin:60px;transition:height .4s ease}
  .honorCaption .honorFactSlot[data-open]{height:4.1rem}
- .honorFact{position:relative;display:block;width:max-content;margin:12px auto 0;text-align:center;color:var(--strong)}
- .honorFact .words::before{display:inline-block;width:22px;vertical-align:.36em;margin:0 9px 0 0}
+ .honorFact{position:relative;left:auto;bottom:auto;display:block;width:max-content;max-width:none;margin:12px auto 0;text-align:center;color:var(--strong)}
+ .honorFact::before{display:inline-block;width:22px;vertical-align:.36em;margin:0 9px 0 0}
  .honorFact q{display:inline;font-size:1.12rem}
  .honorFact small{margin-top:4px;color:var(--sub);opacity:1}
  .honorShowcase{margin-top:clamp(20px,8.5cqw,44px)}
@@ -101,8 +91,6 @@
  .honorCaption div{font-size:.8125rem}
 }
 @media(prefers-reduced-motion:no-preference){
- .flecks i::before{animation:honorFlutter var(--beat) ease-in-out infinite alternate}
- @keyframes honorFlutter{from{transform:scaleX(1)}to{transform:scaleX(.18)}}
  .honorRing{animation:honorRing .62s cubic-bezier(.15,.7,.3,1)}
  @keyframes honorRing{0%{opacity:0;transform:scale(.35)}14%{opacity:1}100%{opacity:0;transform:scale(1.12)}}
  .honorLedger ol{animation:honorFade .26s ease both}

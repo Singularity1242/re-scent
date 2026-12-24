@@ -7,7 +7,6 @@ import {captionPose,quoteFade,galleryPitch,galleryPose,honorFit} from '@/lib/pul
 import {useLocale} from './locale'
 import {useHonorSwipe} from './honor-swipe'
 import {useTouchAxis} from './touch-axis'
-import {Quote} from './dissolve'
 import HonorModel from './honor-model'
 import './honors.css'
 
@@ -88,7 +87,9 @@ function YearGallery({timeline,year,onChange,label}:TimelineProps&{label:string}
  const quoted=entries.findIndex(e=>e.fact)
  quote.current=quoted<0?1:quoteFade(quote.current,Math.abs(quoted-deck.position))
  const quick=Math.max(quote.current,1-deck.veil)
- const line=(e:HonorEntry)=>e.fact&&<Quote quote={e.fact.quote} note={t(e.fact.note[0],e.fact.note[1],e.fact.note[2],e.fact.note[3])} quick={quick}/>
+ const line=(e:HonorEntry)=>e.fact&&<span className="honorFact" style={{...{'--quick':quick.toFixed(3)}}}>
+  <q lang="ko" translate="no">“{e.fact.quote}”</q><small>{t(e.fact.note[0],e.fact.note[1],e.fact.note[2],e.fact.note[3])}</small>
+ </span>
  const dateMonth=current.month.replace('-','.')
  return <>
   <div className="honorShowcase" {...deck.events} role="slider" tabIndex={0}
@@ -106,7 +107,6 @@ function YearGallery({timeline,year,onChange,label}:TimelineProps&{label:string}
       style={{...{'--art-offset':pose.shift+'%','--art-drop':drop+'%','--fit':fit},left:pose.x+'%',top:pose.y+'%',transform:distance===0?'none':'scale('+pose.scale+')',
        opacity:pose.opacity*deck.veil,zIndex:pose.layer,pointerEvents:i!==index&&pose.opacity>.4?'auto':'none',
        filter:distance===0&&deck.veil===1?'none':'brightness('+(pose.brightness+(1-deck.veil)*.7).toFixed(3)+') blur(min('+(pose.blur*1.02+(1-deck.veil)*4).toFixed(3)+'cqw,'+(pose.blur*4.6+(1-deck.veil)*18).toFixed(2)+'px))'}}>
-      {line(entry)}
       <span className="honorBody">
        <HonorModel model={entry.model} frame={pose.frame}/>
       </span>

@@ -26,10 +26,9 @@ export function captionPose(position:number,length:number){
  const off=position-near
  return {near,gone:Math.min(1,Math.abs(off)*2.1)}
 }
-// The quoted line belongs to its trophy. It breaks into light as the trophy backs
-// away, and comes forward only once the trophy is nearly full size again.
+// The quoted line shrinks away early, well before the swipe is half done, and comes forward only once the trophy is nearly full size again.
 export function quoteFade(was:number,gap:number){
- const leave=Math.min(1,gap*2.1),arrive=smooth(gap/.2)
+ const leave=Math.min(1,gap/.3),arrive=smooth(gap/.2)
  return Math.min(Math.max(was,leave),Math.max(leave,arrive))
 }
 export function stillView(frame:number){
