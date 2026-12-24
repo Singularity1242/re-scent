@@ -2249,9 +2249,9 @@
     "id": "google:2026-12-01",
     "at": "2026-12-01",
     "label": "2026-12-01",
-    "value": 64,
-    "source": "https://trends.google.com/trends/explore?geo=KR&q=%EB%A6%AC%EC%84%BC%EB%8A%90%20%2B%20RESCENE&date=2026-12-01%202026-12-22",
-    "reviewed": "2026-12-23T11:18:59+09:00",
+    "value": 65,
+    "source": "https://trends.google.com/trends/explore?geo=KR&q=%EB%A6%AC%EC%84%BC%EB%8A%90%20%2B%20RESCENE&date=2026-12-01%202026-12-23",
+    "reviewed": "2026-12-24T12:20:27+09:00",
     "run": {
      "kind": "google",
      "region": "KR",
@@ -2260,18 +2260,18 @@
       "RESCENE"
      ],
      "first": "2026-12-01",
-     "last": "2026-12-22",
-     "source": "https://trends.google.com/trends/explore?geo=KR&q=%EB%A6%AC%EC%84%BC%EB%8A%90%20%2B%20RESCENE&date=2026-12-01%202026-12-22",
-     "reviewed": "2026-12-23T11:18:59+09:00"
+     "last": "2026-12-23",
+     "source": "https://trends.google.com/trends/explore?geo=KR&q=%EB%A6%AC%EC%84%BC%EB%8A%90%20%2B%20RESCENE&date=2026-12-01%202026-12-23",
+     "reviewed": "2026-12-24T12:20:27+09:00"
     }
    },
    {
     "id": "google:2026-12-02",
     "at": "2026-12-02",
     "label": "2026-12-02",
-    "value": 65,
-    "source": "https://trends.google.com/trends/explore?geo=KR&q=%EB%A6%AC%EC%84%BC%EB%8A%90%20%2B%20RESCENE&date=2026-12-01%202026-12-22",
-    "reviewed": "2026-12-23T11:18:59+09:00",
+    "value": 66,
+    "source": "https://trends.google.com/trends/explore?geo=KR&q=%EB%A6%AC%EC%84%BC%EB%8A%90%20%2B%20RESCENE&date=2026-12-01%202026-12-23",
+    "reviewed": "2026-12-24T12:20:27+09:00",
     "run": {
      "kind": "google",
      "region": "KR",
@@ -2280,18 +2280,18 @@
       "RESCENE"
      ],
      "first": "2026-12-01",
-     "last": "2026-12-22",
-     "source": "https://trends.google.com/trends/explore?geo=KR&q=%EB%A6%AC%EC%84%BC%EB%8A%90%20%2B%20RESCENE&date=2026-12-01%202026-12-22",
-     "reviewed": "2026-12-23T11:18:59+09:00"
+     "last": "2026-12-23",
+     "source": "https://trends.google.com/trends/explore?geo=KR&q=%EB%A6%AC%EC%84%BC%EB%8A%90%20%2B%20RESCENE&date=2026-12-01%202026-12-23",
+     "reviewed": "2026-12-24T12:20:27+09:00"
     }
    },
    {
     "id": "google:2026-12-03",
     "at": "2026-12-03",
     "label": "2026-12-03",
-    "value": 66,
-    "source": "https://trends.google.com/trends/explore?geo=KR&q=%EB%A6%AC%EC%84%BC%EB%8A%90%20%2B%20RESCENE&date=2026-12-01%202026-12-22",
-    "reviewed": "2026-12-23T11:18:59+09:00",
+    "value": 64,
+    "source": "https://trends.google.com/trends/explore?geo=KR&q=%EB%A6%AC%EC%84%BC%EB%8A%90%20%2B%20RESCENE&date=2026-12-01%202026-12-23",
+    "reviewed": "2026-12-24T12:20:27+09:00",
     "run": {
      "kind": "google",
      "region": "KR",
@@ -2300,18 +2300,18 @@
       "RESCENE"
      ],
      "first": "2026-12-01",
-     "last": "2026-12-22",
-     "source": "https://trends.google.com/trends/explore?geo=KR&q=%EB%A6%AC%EC%84%BC%EB%8A%90%20%2B%20RESCENE&date=2026-12-01%202026-12-22",
-     "reviewed": "2026-12-23T11:18:59+09:00"
+     "last": "2026-12-23",
+     "source": "https://trends.google.com/trends/explore?geo=KR&q=%EB%A6%AC%EC%84%BC%EB%8A%90%20%2B%20RESCENE&date=2026-12-01%202026-12-23",
+     "reviewed": "2026-12-24T12:20:27+09:00"
     }
    },
    {
     "id": "google:2026-12-04",
     "at": "2026-12-04",
     "label": "2026-12-04",
-    "value": 70,
-    "source": "https://trends.google.com/trends/explore?geo=KR&q=%EB%A6%AC%EC%84%BC%EB%8A%90%20%2B%20RESCENE&date=2026-12-01%202026-12-22",
-    "reviewed": "2026-12-23T11:18:59+09:00",
+    "value": 69,
+    "source": "https://trends.google.com/trends/explore?geo=KR&q=%EB%A6%AC%EC%84%BC%EB%8A%90%20%2B%20RESCENE&date=2026-12-01%202026-12-23",
+    "reviewed": "2026-12-24T12:20:27+09:00",
     "run": {
      "kind": "google",
      "region": "KR",
@@ -2320,9 +2320,9 @@
       "RESCENE"
      ],
      "first": "2026-12-01",
-     "last": "2026-12-22",
-     "source": "https://trends.google.com/trends/explore?geo=KR&q=%EB%A6%AC%EC%84%BC%EB%8A%90%20%2B%20RESCENE&date=2026-12-01%202026-12-22",
-     "reviewed": "2026-12-23T11:18:59+09:00"
+     "last": "2026-12-23",
+     "source": "https://trends.google.com/trends/explore?geo=KR&q=%EB%A6%AC%EC%84%BC%EB%8A%90%20%2B%20RESCENE&date=2026-12-01%202026-12-23",
+     "reviewed": "2026-12-24T12:20:27+09:00"
     }
    },
    {
@@ -2330,8 +2330,8 @@
     "at": "2026-12-05",
     "label": "2026-12-05",
     "value": 77,
-    "source": "https://trends.google.com/trends/explore?geo=KR&q=%EB%A6%AC%EC%84%BC%EB%8A%90%20%2B%20RESCENE&date=2026-12-01%202026-12-22",
-    "reviewed": "2026-12-23T11:18:59+09:00",
+    "source": "https://trends.google.com/trends/explore?geo=KR&q=%EB%A6%AC%EC%84%BC%EB%8A%90%20%2B%20RESCENE&date=2026-12-01%202026-12-23",
+    "reviewed": "2026-12-24T12:20:27+09:00",
     "run": {
      "kind": "google",
      "region": "KR",
@@ -2340,18 +2340,18 @@
       "RESCENE"
      ],
      "first": "2026-12-01",
-     "last": "2026-12-22",
-     "source": "https://trends.google.com/trends/explore?geo=KR&q=%EB%A6%AC%EC%84%BC%EB%8A%90%20%2B%20RESCENE&date=2026-12-01%202026-12-22",
-     "reviewed": "2026-12-23T11:18:59+09:00"
+     "last": "2026-12-23",
+     "source": "https://trends.google.com/trends/explore?geo=KR&q=%EB%A6%AC%EC%84%BC%EB%8A%90%20%2B%20RESCENE&date=2026-12-01%202026-12-23",
+     "reviewed": "2026-12-24T12:20:27+09:00"
     }
    },
    {
     "id": "google:2026-12-06",
     "at": "2026-12-06",
     "label": "2026-12-06",
-    "value": 90,
-    "source": "https://trends.google.com/trends/explore?geo=KR&q=%EB%A6%AC%EC%84%BC%EB%8A%90%20%2B%20RESCENE&date=2026-12-01%202026-12-22",
-    "reviewed": "2026-12-23T11:18:59+09:00",
+    "value": 91,
+    "source": "https://trends.google.com/trends/explore?geo=KR&q=%EB%A6%AC%EC%84%BC%EB%8A%90%20%2B%20RESCENE&date=2026-12-01%202026-12-23",
+    "reviewed": "2026-12-24T12:20:27+09:00",
     "run": {
      "kind": "google",
      "region": "KR",
@@ -2360,18 +2360,18 @@
       "RESCENE"
      ],
      "first": "2026-12-01",
-     "last": "2026-12-22",
-     "source": "https://trends.google.com/trends/explore?geo=KR&q=%EB%A6%AC%EC%84%BC%EB%8A%90%20%2B%20RESCENE&date=2026-12-01%202026-12-22",
-     "reviewed": "2026-12-23T11:18:59+09:00"
+     "last": "2026-12-23",
+     "source": "https://trends.google.com/trends/explore?geo=KR&q=%EB%A6%AC%EC%84%BC%EB%8A%90%20%2B%20RESCENE&date=2026-12-01%202026-12-23",
+     "reviewed": "2026-12-24T12:20:27+09:00"
     }
    },
    {
     "id": "google:2026-12-07",
     "at": "2026-12-07",
     "label": "2026-12-07",
-    "value": 69,
-    "source": "https://trends.google.com/trends/explore?geo=KR&q=%EB%A6%AC%EC%84%BC%EB%8A%90%20%2B%20RESCENE&date=2026-12-01%202026-12-22",
-    "reviewed": "2026-12-23T11:18:59+09:00",
+    "value": 70,
+    "source": "https://trends.google.com/trends/explore?geo=KR&q=%EB%A6%AC%EC%84%BC%EB%8A%90%20%2B%20RESCENE&date=2026-12-01%202026-12-23",
+    "reviewed": "2026-12-24T12:20:27+09:00",
     "run": {
      "kind": "google",
      "region": "KR",
@@ -2380,18 +2380,18 @@
       "RESCENE"
      ],
      "first": "2026-12-01",
-     "last": "2026-12-22",
-     "source": "https://trends.google.com/trends/explore?geo=KR&q=%EB%A6%AC%EC%84%BC%EB%8A%90%20%2B%20RESCENE&date=2026-12-01%202026-12-22",
-     "reviewed": "2026-12-23T11:18:59+09:00"
+     "last": "2026-12-23",
+     "source": "https://trends.google.com/trends/explore?geo=KR&q=%EB%A6%AC%EC%84%BC%EB%8A%90%20%2B%20RESCENE&date=2026-12-01%202026-12-23",
+     "reviewed": "2026-12-24T12:20:27+09:00"
     }
    },
    {
     "id": "google:2026-12-08",
     "at": "2026-12-08",
     "label": "2026-12-08",
-    "value": 60,
-    "source": "https://trends.google.com/trends/explore?geo=KR&q=%EB%A6%AC%EC%84%BC%EB%8A%90%20%2B%20RESCENE&date=2026-12-01%202026-12-22",
-    "reviewed": "2026-12-23T11:18:59+09:00",
+    "value": 63,
+    "source": "https://trends.google.com/trends/explore?geo=KR&q=%EB%A6%AC%EC%84%BC%EB%8A%90%20%2B%20RESCENE&date=2026-12-01%202026-12-23",
+    "reviewed": "2026-12-24T12:20:27+09:00",
     "run": {
      "kind": "google",
      "region": "KR",
@@ -2400,18 +2400,18 @@
       "RESCENE"
      ],
      "first": "2026-12-01",
-     "last": "2026-12-22",
-     "source": "https://trends.google.com/trends/explore?geo=KR&q=%EB%A6%AC%EC%84%BC%EB%8A%90%20%2B%20RESCENE&date=2026-12-01%202026-12-22",
-     "reviewed": "2026-12-23T11:18:59+09:00"
+     "last": "2026-12-23",
+     "source": "https://trends.google.com/trends/explore?geo=KR&q=%EB%A6%AC%EC%84%BC%EB%8A%90%20%2B%20RESCENE&date=2026-12-01%202026-12-23",
+     "reviewed": "2026-12-24T12:20:27+09:00"
     }
    },
    {
     "id": "google:2026-12-09",
     "at": "2026-12-09",
     "label": "2026-12-09",
-    "value": 58,
-    "source": "https://trends.google.com/trends/explore?geo=KR&q=%EB%A6%AC%EC%84%BC%EB%8A%90%20%2B%20RESCENE&date=2026-12-01%202026-12-22",
-    "reviewed": "2026-12-23T11:18:59+09:00",
+    "value": 59,
+    "source": "https://trends.google.com/trends/explore?geo=KR&q=%EB%A6%AC%EC%84%BC%EB%8A%90%20%2B%20RESCENE&date=2026-12-01%202026-12-23",
+    "reviewed": "2026-12-24T12:20:27+09:00",
     "run": {
      "kind": "google",
      "region": "KR",
@@ -2420,18 +2420,18 @@
       "RESCENE"
      ],
      "first": "2026-12-01",
-     "last": "2026-12-22",
-     "source": "https://trends.google.com/trends/explore?geo=KR&q=%EB%A6%AC%EC%84%BC%EB%8A%90%20%2B%20RESCENE&date=2026-12-01%202026-12-22",
-     "reviewed": "2026-12-23T11:18:59+09:00"
+     "last": "2026-12-23",
+     "source": "https://trends.google.com/trends/explore?geo=KR&q=%EB%A6%AC%EC%84%BC%EB%8A%90%20%2B%20RESCENE&date=2026-12-01%202026-12-23",
+     "reviewed": "2026-12-24T12:20:27+09:00"
     }
    },
    {
     "id": "google:2026-12-10",
     "at": "2026-12-10",
     "label": "2026-12-10",
-    "value": 76,
-    "source": "https://trends.google.com/trends/explore?geo=KR&q=%EB%A6%AC%EC%84%BC%EB%8A%90%20%2B%20RESCENE&date=2026-12-01%202026-12-22",
-    "reviewed": "2026-12-23T11:18:59+09:00",
+    "value": 73,
+    "source": "https://trends.google.com/trends/explore?geo=KR&q=%EB%A6%AC%EC%84%BC%EB%8A%90%20%2B%20RESCENE&date=2026-12-01%202026-12-23",
+    "reviewed": "2026-12-24T12:20:27+09:00",
     "run": {
      "kind": "google",
      "region": "KR",
@@ -2440,18 +2440,18 @@
       "RESCENE"
      ],
      "first": "2026-12-01",
-     "last": "2026-12-22",
-     "source": "https://trends.google.com/trends/explore?geo=KR&q=%EB%A6%AC%EC%84%BC%EB%8A%90%20%2B%20RESCENE&date=2026-12-01%202026-12-22",
-     "reviewed": "2026-12-23T11:18:59+09:00"
+     "last": "2026-12-23",
+     "source": "https://trends.google.com/trends/explore?geo=KR&q=%EB%A6%AC%EC%84%BC%EB%8A%90%20%2B%20RESCENE&date=2026-12-01%202026-12-23",
+     "reviewed": "2026-12-24T12:20:27+09:00"
     }
    },
    {
     "id": "google:2026-12-11",
     "at": "2026-12-11",
     "label": "2026-12-11",
-    "value": 84,
-    "source": "https://trends.google.com/trends/explore?geo=KR&q=%EB%A6%AC%EC%84%BC%EB%8A%90%20%2B%20RESCENE&date=2026-12-01%202026-12-22",
-    "reviewed": "2026-12-23T11:18:59+09:00",
+    "value": 69,
+    "source": "https://trends.google.com/trends/explore?geo=KR&q=%EB%A6%AC%EC%84%BC%EB%8A%90%20%2B%20RESCENE&date=2026-12-01%202026-12-23",
+    "reviewed": "2026-12-24T12:20:27+09:00",
     "run": {
      "kind": "google",
      "region": "KR",
@@ -2460,18 +2460,18 @@
       "RESCENE"
      ],
      "first": "2026-12-01",
-     "last": "2026-12-22",
-     "source": "https://trends.google.com/trends/explore?geo=KR&q=%EB%A6%AC%EC%84%BC%EB%8A%90%20%2B%20RESCENE&date=2026-12-01%202026-12-22",
-     "reviewed": "2026-12-23T11:18:59+09:00"
+     "last": "2026-12-23",
+     "source": "https://trends.google.com/trends/explore?geo=KR&q=%EB%A6%AC%EC%84%BC%EB%8A%90%20%2B%20RESCENE&date=2026-12-01%202026-12-23",
+     "reviewed": "2026-12-24T12:20:27+09:00"
     }
    },
    {
     "id": "google:2026-12-12",
     "at": "2026-12-12",
     "label": "2026-12-12",
-    "value": 67,
-    "source": "https://trends.google.com/trends/explore?geo=KR&q=%EB%A6%AC%EC%84%BC%EB%8A%90%20%2B%20RESCENE&date=2026-12-01%202026-12-22",
-    "reviewed": "2026-12-23T11:18:59+09:00",
+    "value": 63,
+    "source": "https://trends.google.com/trends/explore?geo=KR&q=%EB%A6%AC%EC%84%BC%EB%8A%90%20%2B%20RESCENE&date=2026-12-01%202026-12-23",
+    "reviewed": "2026-12-24T12:20:27+09:00",
     "run": {
      "kind": "google",
      "region": "KR",
@@ -2480,18 +2480,18 @@
       "RESCENE"
      ],
      "first": "2026-12-01",
-     "last": "2026-12-22",
-     "source": "https://trends.google.com/trends/explore?geo=KR&q=%EB%A6%AC%EC%84%BC%EB%8A%90%20%2B%20RESCENE&date=2026-12-01%202026-12-22",
-     "reviewed": "2026-12-23T11:18:59+09:00"
+     "last": "2026-12-23",
+     "source": "https://trends.google.com/trends/explore?geo=KR&q=%EB%A6%AC%EC%84%BC%EB%8A%90%20%2B%20RESCENE&date=2026-12-01%202026-12-23",
+     "reviewed": "2026-12-24T12:20:27+09:00"
     }
    },
    {
     "id": "google:2026-12-13",
     "at": "2026-12-13",
     "label": "2026-12-13",
-    "value": 73,
-    "source": "https://trends.google.com/trends/explore?geo=KR&q=%EB%A6%AC%EC%84%BC%EB%8A%90%20%2B%20RESCENE&date=2026-12-01%202026-12-22",
-    "reviewed": "2026-12-23T11:18:59+09:00",
+    "value": 70,
+    "source": "https://trends.google.com/trends/explore?geo=KR&q=%EB%A6%AC%EC%84%BC%EB%8A%90%20%2B%20RESCENE&date=2026-12-01%202026-12-23",
+    "reviewed": "2026-12-24T12:20:27+09:00",
     "run": {
      "kind": "google",
      "region": "KR",
@@ -2500,18 +2500,18 @@
       "RESCENE"
      ],
      "first": "2026-12-01",
-     "last": "2026-12-22",
-     "source": "https://trends.google.com/trends/explore?geo=KR&q=%EB%A6%AC%EC%84%BC%EB%8A%90%20%2B%20RESCENE&date=2026-12-01%202026-12-22",
-     "reviewed": "2026-12-23T11:18:59+09:00"
+     "last": "2026-12-23",
+     "source": "https://trends.google.com/trends/explore?geo=KR&q=%EB%A6%AC%EC%84%BC%EB%8A%90%20%2B%20RESCENE&date=2026-12-01%202026-12-23",
+     "reviewed": "2026-12-24T12:20:27+09:00"
     }
    },
    {
     "id": "google:2026-12-14",
     "at": "2026-12-14",
     "label": "2026-12-14",
-    "value": 70,
-    "source": "https://trends.google.com/trends/explore?geo=KR&q=%EB%A6%AC%EC%84%BC%EB%8A%90%20%2B%20RESCENE&date=2026-12-01%202026-12-22",
-    "reviewed": "2026-12-23T11:18:59+09:00",
+    "value": 66,
+    "source": "https://trends.google.com/trends/explore?geo=KR&q=%EB%A6%AC%EC%84%BC%EB%8A%90%20%2B%20RESCENE&date=2026-12-01%202026-12-23",
+    "reviewed": "2026-12-24T12:20:27+09:00",
     "run": {
      "kind": "google",
      "region": "KR",
@@ -2520,18 +2520,18 @@
       "RESCENE"
      ],
      "first": "2026-12-01",
-     "last": "2026-12-22",
-     "source": "https://trends.google.com/trends/explore?geo=KR&q=%EB%A6%AC%EC%84%BC%EB%8A%90%20%2B%20RESCENE&date=2026-12-01%202026-12-22",
-     "reviewed": "2026-12-23T11:18:59+09:00"
+     "last": "2026-12-23",
+     "source": "https://trends.google.com/trends/explore?geo=KR&q=%EB%A6%AC%EC%84%BC%EB%8A%90%20%2B%20RESCENE&date=2026-12-01%202026-12-23",
+     "reviewed": "2026-12-24T12:20:27+09:00"
     }
    },
    {
     "id": "google:2026-12-15",
     "at": "2026-12-15",
     "label": "2026-12-15",
-    "value": 56,
-    "source": "https://trends.google.com/trends/explore?geo=KR&q=%EB%A6%AC%EC%84%BC%EB%8A%90%20%2B%20RESCENE&date=2026-12-01%202026-12-22",
-    "reviewed": "2026-12-23T11:18:59+09:00",
+    "value": 55,
+    "source": "https://trends.google.com/trends/explore?geo=KR&q=%EB%A6%AC%EC%84%BC%EB%8A%90%20%2B%20RESCENE&date=2026-12-01%202026-12-23",
+    "reviewed": "2026-12-24T12:20:27+09:00",
     "run": {
      "kind": "google",
      "region": "KR",
@@ -2540,9 +2540,9 @@
       "RESCENE"
      ],
      "first": "2026-12-01",
-     "last": "2026-12-22",
-     "source": "https://trends.google.com/trends/explore?geo=KR&q=%EB%A6%AC%EC%84%BC%EB%8A%90%20%2B%20RESCENE&date=2026-12-01%202026-12-22",
-     "reviewed": "2026-12-23T11:18:59+09:00"
+     "last": "2026-12-23",
+     "source": "https://trends.google.com/trends/explore?geo=KR&q=%EB%A6%AC%EC%84%BC%EB%8A%90%20%2B%20RESCENE&date=2026-12-01%202026-12-23",
+     "reviewed": "2026-12-24T12:20:27+09:00"
     }
    },
    {
@@ -2550,8 +2550,8 @@
     "at": "2026-12-16",
     "label": "2026-12-16",
     "value": 58,
-    "source": "https://trends.google.com/trends/explore?geo=KR&q=%EB%A6%AC%EC%84%BC%EB%8A%90%20%2B%20RESCENE&date=2026-12-01%202026-12-22",
-    "reviewed": "2026-12-23T11:18:59+09:00",
+    "source": "https://trends.google.com/trends/explore?geo=KR&q=%EB%A6%AC%EC%84%BC%EB%8A%90%20%2B%20RESCENE&date=2026-12-01%202026-12-23",
+    "reviewed": "2026-12-24T12:20:27+09:00",
     "run": {
      "kind": "google",
      "region": "KR",
@@ -2560,18 +2560,18 @@
       "RESCENE"
      ],
      "first": "2026-12-01",
-     "last": "2026-12-22",
-     "source": "https://trends.google.com/trends/explore?geo=KR&q=%EB%A6%AC%EC%84%BC%EB%8A%90%20%2B%20RESCENE&date=2026-12-01%202026-12-22",
-     "reviewed": "2026-12-23T11:18:59+09:00"
+     "last": "2026-12-23",
+     "source": "https://trends.google.com/trends/explore?geo=KR&q=%EB%A6%AC%EC%84%BC%EB%8A%90%20%2B%20RESCENE&date=2026-12-01%202026-12-23",
+     "reviewed": "2026-12-24T12:20:27+09:00"
     }
    },
    {
     "id": "google:2026-12-17",
     "at": "2026-12-17",
     "label": "2026-12-17",
-    "value": 56,
-    "source": "https://trends.google.com/trends/explore?geo=KR&q=%EB%A6%AC%EC%84%BC%EB%8A%90%20%2B%20RESCENE&date=2026-12-01%202026-12-22",
-    "reviewed": "2026-12-23T11:18:59+09:00",
+    "value": 54,
+    "source": "https://trends.google.com/trends/explore?geo=KR&q=%EB%A6%AC%EC%84%BC%EB%8A%90%20%2B%20RESCENE&date=2026-12-01%202026-12-23",
+    "reviewed": "2026-12-24T12:20:27+09:00",
     "run": {
      "kind": "google",
      "region": "KR",
@@ -2580,18 +2580,18 @@
       "RESCENE"
      ],
      "first": "2026-12-01",
-     "last": "2026-12-22",
-     "source": "https://trends.google.com/trends/explore?geo=KR&q=%EB%A6%AC%EC%84%BC%EB%8A%90%20%2B%20RESCENE&date=2026-12-01%202026-12-22",
-     "reviewed": "2026-12-23T11:18:59+09:00"
+     "last": "2026-12-23",
+     "source": "https://trends.google.com/trends/explore?geo=KR&q=%EB%A6%AC%EC%84%BC%EB%8A%90%20%2B%20RESCENE&date=2026-12-01%202026-12-23",
+     "reviewed": "2026-12-24T12:20:27+09:00"
     }
    },
    {
     "id": "google:2026-12-18",
     "at": "2026-12-18",
     "label": "2026-12-18",
-    "value": 58,
-    "source": "https://trends.google.com/trends/explore?geo=KR&q=%EB%A6%AC%EC%84%BC%EB%8A%90%20%2B%20RESCENE&date=2026-12-01%202026-12-22",
-    "reviewed": "2026-12-23T11:18:59+09:00",
+    "value": 57,
+    "source": "https://trends.google.com/trends/explore?geo=KR&q=%EB%A6%AC%EC%84%BC%EB%8A%90%20%2B%20RESCENE&date=2026-12-01%202026-12-23",
+    "reviewed": "2026-12-24T12:20:27+09:00",
     "run": {
      "kind": "google",
      "region": "KR",
@@ -2600,18 +2600,18 @@
       "RESCENE"
      ],
      "first": "2026-12-01",
-     "last": "2026-12-22",
-     "source": "https://trends.google.com/trends/explore?geo=KR&q=%EB%A6%AC%EC%84%BC%EB%8A%90%20%2B%20RESCENE&date=2026-12-01%202026-12-22",
-     "reviewed": "2026-12-23T11:18:59+09:00"
+     "last": "2026-12-23",
+     "source": "https://trends.google.com/trends/explore?geo=KR&q=%EB%A6%AC%EC%84%BC%EB%8A%90%20%2B%20RESCENE&date=2026-12-01%202026-12-23",
+     "reviewed": "2026-12-24T12:20:27+09:00"
     }
    },
    {
     "id": "google:2026-12-19",
     "at": "2026-12-19",
     "label": "2026-12-19",
-    "value": 84,
-    "source": "https://trends.google.com/trends/explore?geo=KR&q=%EB%A6%AC%EC%84%BC%EB%8A%90%20%2B%20RESCENE&date=2026-12-01%202026-12-22",
-    "reviewed": "2026-12-23T11:18:59+09:00",
+    "value": 76,
+    "source": "https://trends.google.com/trends/explore?geo=KR&q=%EB%A6%AC%EC%84%BC%EB%8A%90%20%2B%20RESCENE&date=2026-12-01%202026-12-23",
+    "reviewed": "2026-12-24T12:20:27+09:00",
     "run": {
      "kind": "google",
      "region": "KR",
@@ -2620,9 +2620,9 @@
       "RESCENE"
      ],
      "first": "2026-12-01",
-     "last": "2026-12-22",
-     "source": "https://trends.google.com/trends/explore?geo=KR&q=%EB%A6%AC%EC%84%BC%EB%8A%90%20%2B%20RESCENE&date=2026-12-01%202026-12-22",
-     "reviewed": "2026-12-23T11:18:59+09:00"
+     "last": "2026-12-23",
+     "source": "https://trends.google.com/trends/explore?geo=KR&q=%EB%A6%AC%EC%84%BC%EB%8A%90%20%2B%20RESCENE&date=2026-12-01%202026-12-23",
+     "reviewed": "2026-12-24T12:20:27+09:00"
     }
    },
    {
@@ -2630,8 +2630,8 @@
     "at": "2026-12-20",
     "label": "2026-12-20",
     "value": 100,
-    "source": "https://trends.google.com/trends/explore?geo=KR&q=%EB%A6%AC%EC%84%BC%EB%8A%90%20%2B%20RESCENE&date=2026-12-01%202026-12-22",
-    "reviewed": "2026-12-23T11:18:59+09:00",
+    "source": "https://trends.google.com/trends/explore?geo=KR&q=%EB%A6%AC%EC%84%BC%EB%8A%90%20%2B%20RESCENE&date=2026-12-01%202026-12-23",
+    "reviewed": "2026-12-24T12:20:27+09:00",
     "run": {
      "kind": "google",
      "region": "KR",
@@ -2640,18 +2640,18 @@
       "RESCENE"
      ],
      "first": "2026-12-01",
-     "last": "2026-12-22",
-     "source": "https://trends.google.com/trends/explore?geo=KR&q=%EB%A6%AC%EC%84%BC%EB%8A%90%20%2B%20RESCENE&date=2026-12-01%202026-12-22",
-     "reviewed": "2026-12-23T11:18:59+09:00"
+     "last": "2026-12-23",
+     "source": "https://trends.google.com/trends/explore?geo=KR&q=%EB%A6%AC%EC%84%BC%EB%8A%90%20%2B%20RESCENE&date=2026-12-01%202026-12-23",
+     "reviewed": "2026-12-24T12:20:27+09:00"
     }
    },
    {
     "id": "google:2026-12-21",
     "at": "2026-12-21",
     "label": "2026-12-21",
-    "value": 98,
-    "source": "https://trends.google.com/trends/explore?geo=KR&q=%EB%A6%AC%EC%84%BC%EB%8A%90%20%2B%20RESCENE&date=2026-12-01%202026-12-22",
-    "reviewed": "2026-12-23T11:18:59+09:00",
+    "value": 99,
+    "source": "https://trends.google.com/trends/explore?geo=KR&q=%EB%A6%AC%EC%84%BC%EB%8A%90%20%2B%20RESCENE&date=2026-12-01%202026-12-23",
+    "reviewed": "2026-12-24T12:20:27+09:00",
     "run": {
      "kind": "google",
      "region": "KR",
@@ -2660,9 +2660,9 @@
       "RESCENE"
      ],
      "first": "2026-12-01",
-     "last": "2026-12-22",
-     "source": "https://trends.google.com/trends/explore?geo=KR&q=%EB%A6%AC%EC%84%BC%EB%8A%90%20%2B%20RESCENE&date=2026-12-01%202026-12-22",
-     "reviewed": "2026-12-23T11:18:59+09:00"
+     "last": "2026-12-23",
+     "source": "https://trends.google.com/trends/explore?geo=KR&q=%EB%A6%AC%EC%84%BC%EB%8A%90%20%2B%20RESCENE&date=2026-12-01%202026-12-23",
+     "reviewed": "2026-12-24T12:20:27+09:00"
     }
    },
    {
@@ -2670,8 +2670,8 @@
     "at": "2026-12-22",
     "label": "2026-12-22",
     "value": 62,
-    "source": "https://trends.google.com/trends/explore?geo=KR&q=%EB%A6%AC%EC%84%BC%EB%8A%90%20%2B%20RESCENE&date=2026-12-01%202026-12-22",
-    "reviewed": "2026-12-23T11:18:59+09:00",
+    "source": "https://trends.google.com/trends/explore?geo=KR&q=%EB%A6%AC%EC%84%BC%EB%8A%90%20%2B%20RESCENE&date=2026-12-01%202026-12-23",
+    "reviewed": "2026-12-24T12:20:27+09:00",
     "run": {
      "kind": "google",
      "region": "KR",
@@ -2680,9 +2680,29 @@
       "RESCENE"
      ],
      "first": "2026-12-01",
-     "last": "2026-12-22",
-     "source": "https://trends.google.com/trends/explore?geo=KR&q=%EB%A6%AC%EC%84%BC%EB%8A%90%20%2B%20RESCENE&date=2026-12-01%202026-12-22",
-     "reviewed": "2026-12-23T11:18:59+09:00"
+     "last": "2026-12-23",
+     "source": "https://trends.google.com/trends/explore?geo=KR&q=%EB%A6%AC%EC%84%BC%EB%8A%90%20%2B%20RESCENE&date=2026-12-01%202026-12-23",
+     "reviewed": "2026-12-24T12:20:27+09:00"
+    }
+   },
+   {
+    "id": "google:2026-12-23",
+    "at": "2026-12-23",
+    "label": "2026-12-23",
+    "value": 56,
+    "source": "https://trends.google.com/trends/explore?geo=KR&q=%EB%A6%AC%EC%84%BC%EB%8A%90%20%2B%20RESCENE&date=2026-12-01%202026-12-23",
+    "reviewed": "2026-12-24T12:20:27+09:00",
+    "run": {
+     "kind": "google",
+     "region": "KR",
+     "terms": [
+      "리센느",
+      "RESCENE"
+     ],
+     "first": "2026-12-01",
+     "last": "2026-12-23",
+     "source": "https://trends.google.com/trends/explore?geo=KR&q=%EB%A6%AC%EC%84%BC%EB%8A%90%20%2B%20RESCENE&date=2026-12-01%202026-12-23",
+     "reviewed": "2026-12-24T12:20:27+09:00"
     }
    }
   ],
