@@ -4,13 +4,24 @@ import {axisLock,damp} from '@/lib/pulse/scroll'
 import {honorStep} from '@/lib/pulse/honor-stats'
 
 type Pointer={id:number,x:number,y:number,lastX:number,time:number,velocity:number,pitch:number,locked:boolean,start:number}
-export function useHonorSwipe(index:number,length:number,change:(n:number)=>void,slots:number,limit=1){
+// A weighted row moves like a heavy turntable. It always travels to its place,
+// however fast the finger was, slows into the notch, and the trophies sway out.
+const pull=90,brake=2*.92*Math.sqrt(pull),swing=7.6,calm=2*.23*swing,push=35
+// Between two places the row resists, gives way past the middle, and clicks in.
+function notch(n:number){
+ const base=Math.floor(n),f=n-base
+ return base+.4*f+.6*f*f*f*(f*(6*f-15)+10)
+}
+
+export function useHonorSwipe(index:number,length:number,change:(n:number)=>void,slots:number,limit=1,weighted=false){
  const drag=useRef<Pointer|null>(null)
  const moved=useRef(false)
  const wheel=useRef({last:0,amount:0,done:false})
  const frame=useRef(0)
  const live=useRef(index)
  const [position,setPosition]=useState(index)
+ const [sway,setSway]=useState(0)
+ const motion=useRef({goal:index,speed:0,angle:0,turn:0,at:0})
  const bounded=(i:number)=>Math.max(0,Math.min(length-1,i))
  function display(n:number){
   live.current=n
@@ -20,16 +31,53 @@ export function useHonorSwipe(index:number,length:number,change:(n:number)=>void
   cancelAnimationFrame(frame.current)
   frame.current=0
  }
+ function roll(now:number){
+  const m=motion.current
+  const steps=8,dt=Math.min(.034,Math.max(0,(now-m.at)/1000))/steps
+  m.at=now
+  let x=live.current
+  for(let i=0;i<steps;i++){
+   const a=pull*(m.goal-x)-brake*m.speed
+   m.speed+=a*dt;x+=m.speed*dt
+   m.turn+=(push*a-swing*swing*m.angle-calm*m.turn)*dt
+   m.angle+=m.turn*dt
+  }
+  const there=Math.abs(m.goal-x)<.0015&&Math.abs(m.speed)<.01
+  const still=there&&Math.abs(m.angle)<.06&&Math.abs(m.turn)<.5
+  if(there){x=m.goal;m.speed=0}
+  if(still)m.angle=m.turn=0
+  display(x);setSway(m.angle)
+  frame.current=still?0:requestAnimationFrame(roll)
+ }
+ function aim(goal:number){
+  const m=motion.current
+  m.goal=goal
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){
+   stop();m.speed=m.angle=m.turn=0
+   display(goal);setSway(0)
+   return
+  }
+  const span=goal-live.current
+  if(Math.abs(span)>limit+.15){
+   // A distant month: come in from right next to it.
+   live.current=goal-Math.sign(span)*.6
+   m.speed=0
+  }
+  if(frame.current)return
+  m.at=performance.now()
+  frame.current=requestAnimationFrame(roll)
+ }
  // A release only covers the remaining fraction of the same path. A direct
  // jump between distant months must not spin through unrelated trophies.
  function settle(target:number){
+  if(weighted){aim(target);return}
   stop()
   const start=live.current,span=target-start
   if(Math.abs(span)<.001||Math.abs(span)>limit+.15||matchMedia('(prefers-reduced-motion: reduce)').matches){
    display(target)
    return
   }
-  const duration=150+330*Math.min(1,Math.sqrt(Math.abs(span)))
+  const duration=105+190*Math.min(1,Math.sqrt(Math.abs(span)))
   const at=performance.now()
   function tick(now:number){
    const t=Math.min(1,Math.max(0,(now-at)/duration))
@@ -56,7 +104,7 @@ export function useHonorSwipe(index:number,length:number,change:(n:number)=>void
    if(!e.isPrimary||e.button!==0)return
    moved.current=false
    if(!e.currentTarget.clientWidth)return
-   stop()
+   if(!weighted)stop()
    const pitch=e.currentTarget.clientWidth/slots
    drag.current={id:e.pointerId,x:e.clientX,y:e.clientY,lastX:e.clientX,time:e.timeStamp,velocity:0,pitch,locked:false,start:live.current}
    const target=(e.target as HTMLElement).closest('button')??e.currentTarget
@@ -79,7 +127,9 @@ export function useHonorSwipe(index:number,length:number,change:(n:number)=>void
    }
    const unbounded=d.start+dx/d.pitch
    const next=Math.max(index-limit,Math.min(index+limit,unbounded))
-   display(damp(next,length,d.pitch))
+   const place=damp(next,length,d.pitch)
+   if(weighted)aim(notch(place))
+   else display(place)
   },
   onPointerUp(e:PointerEvent<HTMLDivElement>){
    const d=drag.current
@@ -115,5 +165,5 @@ export function useHonorSwipe(index:number,length:number,change:(n:number)=>void
    change(bounded(n))
   }
  }
- return {position,events}
+ return {position,sway,events}
 }

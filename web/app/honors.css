@@ -30,7 +30,7 @@
 .honorItem::before{content:'';position:absolute;inset:86% 27% 3%;background:radial-gradient(ellipse,#0008,transparent 68%);pointer-events:none;z-index:-1}
 /* Keep the clear margins of the enlarged image off the two side targets. */
 .honorItem[aria-pressed=true]::after{content:'';position:absolute;inset:15% max(0px,calc(var(--side) / 2 - 25cqw));pointer-events:auto;cursor:grab}
-.honorBody{display:grid;width:100%;height:100%;transform-origin:50% 86%}
+.honorBody{display:grid;width:100%;height:100%;transform-origin:50% 86%;will-change:transform;transform:perspective(calc(var(--side) * 1.8)) rotateY(calc(var(--sway,0) * 1deg)) rotate(calc(var(--sway,0) * .07deg))}
 .honorItem img,.honorItem canvas{display:block;grid-area:1/1;width:100%;height:100%;pointer-events:none;-webkit-user-drag:none;min-width:0;min-height:0;filter:brightness(1.07) contrast(1.1) saturate(1.22) drop-shadow(0 0 1px #ffe9bc) drop-shadow(0 0 calc(var(--side) * .035) #ffc75a5e) drop-shadow(6px 18px 14px #000a)}
 .honorItem :is(img,canvas){transform:translateY(var(--art-drop,0%)) perspective(calc(var(--side) * 1.25)) translateX(var(--art-offset,0%)) rotateX(-16deg);transform-origin:50% 88%}
 .honorItem canvas:not([data-frame]),.honorItem canvas[data-frame]~img,.honorItem img:not([data-visible]){visibility:hidden}
@@ -72,16 +72,6 @@
  .honorCaption div{font-size:.8125rem}
 }
 @media(prefers-reduced-motion:no-preference){
- /* Arrival, like a turntable coming to rest: it turns a little too far,
-    drifts back, and sways out. Starts while the trophy is still gliding in. */
- .honorBody[data-landed]{animation:honorSway 1.5s linear}
- @keyframes honorSway{
-  0%{transform:perspective(calc(var(--side) * 1.8)) rotateY(0deg);animation-timing-function:cubic-bezier(.25,.6,.45,1)}
-  22%{transform:perspective(calc(var(--side) * 1.8)) rotateY(calc(var(--lean) * 17deg)) rotate(calc(var(--lean) * 1.3deg));animation-timing-function:ease-in-out}
-  46%{transform:perspective(calc(var(--side) * 1.8)) rotateY(calc(var(--lean) * -8.5deg)) rotate(calc(var(--lean) * -.6deg));animation-timing-function:ease-in-out}
-  70%{transform:perspective(calc(var(--side) * 1.8)) rotateY(calc(var(--lean) * 3.6deg)) rotate(calc(var(--lean) * .2deg));animation-timing-function:ease-in-out}
-  100%{transform:perspective(calc(var(--side) * 1.8)) rotateY(0deg)}
- }
  .honorCaption,.honorLedger ol{animation:honorFade .26s ease both}
  @keyframes honorFade{from{opacity:.28;transform:translateY(3px)}}
 }
