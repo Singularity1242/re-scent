@@ -68,7 +68,7 @@
 .honorFact .dust{position:absolute;inset:0;pointer-events:none;opacity:calc(4 * var(--quick) * (1 - var(--quick)))}
 .honorCaption[data-whole] .dust{visibility:hidden}
 /* Nudged a little aside, it sinks away into the depth of the stage. */
-.honorFact{--quick:min(1,var(--gone) * 1.8);transform:translate(calc(var(--quick) * -9px),calc(var(--quick) * -5px)) scale(calc(1 - var(--quick) * .48));transform-origin:34% 55%}
+.honorFact{--quick:min(1,var(--gone) * 1.25);transform:translate(calc(var(--quick) * -9px),calc(var(--quick) * -5px)) scale(calc(1 - var(--quick) * .48));transform-origin:34% 55%}
 .honorCaption[data-whole] .honorFact{transform:none}
 .dust i{position:absolute;width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(closest-side,#fff,#ffd98a 45%,transparent);
  box-shadow:0 0 8px 1px #ffcf6a80;transform:translate(calc(var(--x) * var(--gone)),calc(var(--y) * var(--gone)))}
