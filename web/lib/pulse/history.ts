@@ -15,7 +15,7 @@ export const currentMonth=(now:number)=>kst(now).slice(0,7)
 export const inMonth=(rows:Point[],month:string)=>rows.filter(p=>p.at.slice(0,7)===month)
 // The first month includes earlier posts added from archives. This date
 // describes ongoing coverage only and must not filter older records.
-export const TRACKING_START='2026-12-20'
+export const TRACKING_START='2027-01-01'
 export const FIRST_MONTH='2026-12'
 export function firstMonth(_data:Data,_now:number){return FIRST_MONTH}
 export function publicRange(data:Data):Data{

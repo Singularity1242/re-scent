@@ -17,6 +17,7 @@ function Respect(){
 export default function SiteAbout(){
  const {t,date}=useLocale()
  const year=TRACKING_START.slice(0,4)
+ const startYear=FIRST_MONTH.slice(0,4)
  const monthStart=FIRST_MONTH+'-01'
  const el=useRef<HTMLDetailsElement>(null)
  useEffect(()=>{
@@ -44,7 +45,7 @@ export default function SiteAbout(){
     ' and organizing them by month. To make the first month’s archive as complete as possible, we’re trying to trace the data back to ',
     '부터 꾸준히 기록을 남기고 월별로 정리하고 있습니다. 첫 달의 기록을 최대한 온전히 남기기 위해 ',
     'から記録を続け、月ごとにまとめています。最初のひと月の記録をできる限り残せるよう、')}
-   <time dateTime={monthStart}>{date(monthStart)}</time>
+   <time dateTime={monthStart}>{t(startYear+' 年 ','',startYear+'년 ',startYear+'年')}{date(monthStart)}{t('',', '+startYear,'','')}</time>
    {t('，部分早期记录或有所遗漏。',
     ', though some early records may be missing.',
     '까지 거슬러 올라가 자료를 모으고 있지만, 초기 기록은 일부 빠질 수 있습니다.',
