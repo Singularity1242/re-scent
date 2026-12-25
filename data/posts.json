@@ -1872,6 +1872,20 @@
   "basis": "published",
   "url": "https://www.youtube.com/watch?v=1lplrn-CZW4",
   "found": "2026-12-25T12:56:32+09:00",
-  "readings": []
+  "readings": [
+   {
+    "t": "2026-12-25T14:58:09+09:00",
+    "views": 85205,
+    "likes": 11063,
+    "src": "https://www.youtube.com/watch?v=1lplrn-CZW4"
+   },
+   {
+    "t": "2026-12-25T14:59:09+09:00",
+    "views": 85205,
+    "likes": 11086,
+    "src": "https://www.youtube.com/watch?v=1lplrn-CZW4"
+   }
+  ],
+  "tries": 2
  }
 ]

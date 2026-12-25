@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T13:56:30+09:00",
+ "updated": "2026-12-25T14:59:14+09:00",
  "tracks": {
   "video": [
    {
@@ -86,9 +86,9 @@
     "id": "yt:1lplrn-CZW4",
     "at": "2026-12-25T11:59:09+09:00",
     "label": "[Special Clip] RESCENE (리센느) 2026 크리스마스 인사ㅣChristmas Message 💌",
-    "value": null,
+    "value": 85205,
     "source": "https://www.youtube.com/watch?v=1lplrn-CZW4",
-    "reviewed": "2026-12-25T12:56:32+09:00",
+    "reviewed": "2026-12-25T14:59:09+09:00",
     "item": {
      "kind": "video",
      "url": "https://www.youtube.com/watch?v=1lplrn-CZW4",
@@ -98,7 +98,9 @@
      "method": "listing",
      "source": "https://www.youtube.com/watch?v=1lplrn-CZW4",
      "reviewed": "2026-12-25T12:56:32+09:00"
-    }
+    },
+    "observed": "2026-12-25T14:59:09+09:00",
+    "approximate": false
    }
   ],
   "shorts": [
@@ -4966,9 +4968,9 @@
     "id": "yt:1lplrn-CZW4",
     "at": "2026-12-25T11:59:09+09:00",
     "label": "[Special Clip] RESCENE (리센느) 2026 크리스마스 인사ㅣChristmas Message 💌",
-    "value": null,
+    "value": 11086,
     "source": "https://www.youtube.com/watch?v=1lplrn-CZW4",
-    "reviewed": "2026-12-25T12:56:32+09:00",
+    "reviewed": "2026-12-25T14:59:09+09:00",
     "item": {
      "kind": "video",
      "url": "https://www.youtube.com/watch?v=1lplrn-CZW4",
@@ -4978,7 +4980,9 @@
      "method": "listing",
      "source": "https://www.youtube.com/watch?v=1lplrn-CZW4",
      "reviewed": "2026-12-25T12:56:32+09:00"
-    }
+    },
+    "observed": "2026-12-25T14:59:09+09:00",
+    "approximate": false
    }
   ],
   "shorts": [
