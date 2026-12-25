@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T20:56:36+09:00",
+ "updated": "2026-12-25T21:00:11+09:00",
  "tracks": {
   "video": [
    {
@@ -768,9 +768,9 @@
     "id": "yt:kIgkmCKHPn0",
     "at": "2026-12-25T18:00:08+09:00",
     "label": "Perfect 리센느 등장 🖤",
-    "value": null,
+    "value": 87415,
     "source": "https://www.youtube.com/watch?v=kIgkmCKHPn0",
-    "reviewed": "2026-12-25T18:56:25+09:00",
+    "reviewed": "2026-12-25T21:00:08+09:00",
     "item": {
      "kind": "shorts",
      "url": "https://www.youtube.com/watch?v=kIgkmCKHPn0",
@@ -780,7 +780,9 @@
      "method": "listing",
      "source": "https://www.youtube.com/watch?v=kIgkmCKHPn0",
      "reviewed": "2026-12-25T18:56:25+09:00"
-    }
+    },
+    "observed": "2026-12-25T21:00:08+09:00",
+    "approximate": false
    }
   ],
   "live": [
@@ -1503,9 +1505,9 @@
     "id": "tt:7723059913466924306",
     "at": "2026-12-25T18:00:00+09:00",
     "label": "Perfect 리센느 등장 🖤 #RESCENE #리센느 #リセンヌ  #challenge",
-    "value": null,
+    "value": 30800,
     "source": "https://www.tiktok.com/@rescene_official/video/7723059913466924306",
-    "reviewed": "2026-12-25T18:56:28+09:00",
+    "reviewed": "2026-12-25T21:00:00+09:00",
     "item": {
      "kind": "tiktok",
      "url": "https://www.tiktok.com/@rescene_official/video/7723059913466924306",
@@ -1515,6 +1517,26 @@
      "method": "listing",
      "source": "https://www.tiktok.com/@rescene_official/video/7723059913466924306",
      "reviewed": "2026-12-25T18:56:28+09:00"
+    },
+    "observed": "2026-12-25T21:00:00+09:00",
+    "approximate": false
+   },
+   {
+    "id": "tt:7723156751108836626",
+    "at": "2026-12-25T21:00:00+09:00",
+    "label": "Merry Christmas REMINE🎄☃️ #RESCENE #리센느 #リセンヌ  #challenge",
+    "value": null,
+    "source": "https://www.tiktok.com/@rescene_official/video/7723156751108836626",
+    "reviewed": "2026-12-25T21:00:11+09:00",
+    "item": {
+     "kind": "tiktok",
+     "url": "https://www.tiktok.com/@rescene_official/video/7723156751108836626",
+     "title": "Merry Christmas REMINE🎄☃️ #RESCENE #리센느 #リセンヌ  #challenge",
+     "at": "2026-12-25T21:00:00+09:00",
+     "timeBasis": "published",
+     "method": "listing",
+     "source": "https://www.tiktok.com/@rescene_official/video/7723156751108836626",
+     "reviewed": "2026-12-25T21:00:11+09:00"
     }
    }
   ],
@@ -2503,9 +2525,9 @@
     "id": "ig:DhXZ_D1hMma",
     "at": "2026-12-25T18:00:06+09:00",
     "label": "RESCENE Instagram Reel · 12/25 18:00 KST",
-    "value": null,
+    "value": 34009,
     "source": "https://www.instagram.com/reel/DhXZ_D1hMma/",
-    "reviewed": "2026-12-25T18:00:10+09:00",
+    "reviewed": "2026-12-25T21:00:06+09:00",
     "item": {
      "kind": "instagram",
      "url": "https://www.instagram.com/reel/DhXZ_D1hMma/",
@@ -2515,7 +2537,9 @@
      "method": "listing",
      "source": "https://www.instagram.com/reel/DhXZ_D1hMma/",
      "reviewed": "2026-12-25T18:00:10+09:00"
-    }
+    },
+    "observed": "2026-12-25T21:00:06+09:00",
+    "approximate": false
    },
    {
     "id": "ig:DhXmSjcSnEO",
@@ -2533,6 +2557,24 @@
      "method": "listing",
      "source": "https://www.instagram.com/reel/DhXmSjcSnEO/",
      "reviewed": "2026-12-25T20:56:36+09:00"
+    }
+   },
+   {
+    "id": "ig:DhXunBlB8Jr",
+    "at": "2026-12-25T21:00:05+09:00",
+    "label": "RESCENE Instagram Reel · 12/25 21:00 KST",
+    "value": null,
+    "source": "https://www.instagram.com/reel/DhXunBlB8Jr/",
+    "reviewed": "2026-12-25T21:00:11+09:00",
+    "item": {
+     "kind": "instagram",
+     "url": "https://www.instagram.com/reel/DhXunBlB8Jr/",
+     "title": "RESCENE Instagram Reel · 12/25 21:00 KST",
+     "at": "2026-12-25T21:00:05+09:00",
+     "timeBasis": "published",
+     "method": "listing",
+     "source": "https://www.instagram.com/reel/DhXunBlB8Jr/",
+     "reviewed": "2026-12-25T21:00:11+09:00"
     }
    }
   ],
@@ -4455,6 +4497,24 @@
     "source": "https://www.instagram.com/reel/DhXmSjcSnEO/",
     "reviewed": "2026-12-25T20:56:36+09:00"
    }
+  },
+  {
+   "id": "ig:DhXunBlB8Jr",
+   "at": "2026-12-25T21:00:05+09:00",
+   "label": "RESCENE Instagram Reel · 12/25 21:00 KST",
+   "value": null,
+   "source": "https://www.instagram.com/reel/DhXunBlB8Jr/",
+   "reviewed": "2026-12-25T21:00:11+09:00",
+   "item": {
+    "kind": "instagram",
+    "url": "https://www.instagram.com/reel/DhXunBlB8Jr/",
+    "title": "RESCENE Instagram Reel · 12/25 21:00 KST",
+    "at": "2026-12-25T21:00:05+09:00",
+    "timeBasis": "published",
+    "method": "listing",
+    "source": "https://www.instagram.com/reel/DhXunBlB8Jr/",
+    "reviewed": "2026-12-25T21:00:11+09:00"
+   }
   }
  ],
  "ttLikes": [
@@ -5091,9 +5151,9 @@
    "id": "tt:7723059913466924306",
    "at": "2026-12-25T18:00:00+09:00",
    "label": "Perfect 리센느 등장 🖤 #RESCENE #리센느 #リセンヌ  #challenge",
-   "value": null,
+   "value": 7170,
    "source": "https://www.tiktok.com/@rescene_official/video/7723059913466924306",
-   "reviewed": "2026-12-25T18:56:28+09:00",
+   "reviewed": "2026-12-25T21:00:00+09:00",
    "item": {
     "kind": "tiktok",
     "url": "https://www.tiktok.com/@rescene_official/video/7723059913466924306",
@@ -5103,6 +5163,26 @@
     "method": "listing",
     "source": "https://www.tiktok.com/@rescene_official/video/7723059913466924306",
     "reviewed": "2026-12-25T18:56:28+09:00"
+   },
+   "observed": "2026-12-25T21:00:00+09:00",
+   "approximate": false
+  },
+  {
+   "id": "tt:7723156751108836626",
+   "at": "2026-12-25T21:00:00+09:00",
+   "label": "Merry Christmas REMINE🎄☃️ #RESCENE #리센느 #リセンヌ  #challenge",
+   "value": null,
+   "source": "https://www.tiktok.com/@rescene_official/video/7723156751108836626",
+   "reviewed": "2026-12-25T21:00:11+09:00",
+   "item": {
+    "kind": "tiktok",
+    "url": "https://www.tiktok.com/@rescene_official/video/7723156751108836626",
+    "title": "Merry Christmas REMINE🎄☃️ #RESCENE #리센느 #リセンヌ  #challenge",
+    "at": "2026-12-25T21:00:00+09:00",
+    "timeBasis": "published",
+    "method": "listing",
+    "source": "https://www.tiktok.com/@rescene_official/video/7723156751108836626",
+    "reviewed": "2026-12-25T21:00:11+09:00"
    }
   }
  ],
@@ -5874,9 +5954,9 @@
     "id": "yt:kIgkmCKHPn0",
     "at": "2026-12-25T18:00:08+09:00",
     "label": "Perfect 리센느 등장 🖤",
-    "value": null,
+    "value": 11251,
     "source": "https://www.youtube.com/watch?v=kIgkmCKHPn0",
-    "reviewed": "2026-12-25T18:56:25+09:00",
+    "reviewed": "2026-12-25T21:00:08+09:00",
     "item": {
      "kind": "shorts",
      "url": "https://www.youtube.com/watch?v=kIgkmCKHPn0",
@@ -5886,7 +5966,9 @@
      "method": "listing",
      "source": "https://www.youtube.com/watch?v=kIgkmCKHPn0",
      "reviewed": "2026-12-25T18:56:25+09:00"
-    }
+    },
+    "observed": "2026-12-25T21:00:08+09:00",
+    "approximate": false
    }
   ],
   "live": [
