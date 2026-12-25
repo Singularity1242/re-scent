@@ -91,7 +91,9 @@ export function AudienceGraph({k,data}:{k:Platform,data:Record<Platform,DayCount
  const [pinned,pin]=useState(''),[choice,pick]=useState(''),[expanded,expand]=useState(false)
  const month=pinned||months.at(-1)!,days=all.filter(r=>r.date.startsWith(month))
  const index=days.findIndex(r=>r.date===choice),selected=index<0?days.length-1:index
- const now=days[selected],delta=difference(all,all.indexOf(now))
+ // The month as a whole is measured from its first day, a chosen day from the one before.
+ const whole=index<0&&days.length>1
+ const now=days[selected],delta=whole?now.count-days[0].count:difference(all,all.indexOf(now))
  const unit=tierSize(k)
  const rows:Point[]=days.map(r=>({id:r.date,at:r.date,label:labels[k],source:links[k],reviewed:'',value:r.count}))
  const {events,bind}=usePlotPanel(),panel=useRef<HTMLElement>(null)
@@ -104,9 +106,9 @@ export function AudienceGraph({k,data}:{k:Platform,data:Record<Platform,DayCount
  <div className="heading"><h1>{labels[k]}</h1><MonthPicker available={months} first={months[0]} last={months.at(-1)!} month={month} onChange={show}/></div>
  <div className="countStats">
   <small>{now.date.replaceAll('-','/')}</small>
-  {delta!=null&&<small>{t('较上次记录','vs previous','직전 대비','前回比')}</small>}
+  {delta!=null&&<small>{whole?t('较月初','since '+md(days[0].date),'월초 대비','月初比'):t('较上次记录','vs previous','직전 대비','前回比')}</small>}
   <strong>{num(k,now.count)}</strong>
-  {delta!=null&&<b className={delta>0?'up':delta<0?'down':'flat'}>{change(k,delta)}</b>}
+  {delta!=null&&<b className={delta>0?'up':delta<0?'down':'flat'}>{whole&&showsTier(k)&&delta?t('约 ','~','약 ','約')+(delta>0?'+':'−')+num(k,Math.abs(delta)):change(k,delta)}</b>}
  </div>
  <Curve key={month} events={events} focused={index>=0&&days.length>1} paging={paging} overview={index<0} showOverview={()=>pick('')} rows={rows} selected={selected} select={i=>pick(days[i].date)} mode={themes[k]} audience={labels[k]} scale={audienceScale(days)}/>
  {showsTier(k)&&<p className="countPrecision">{t(
