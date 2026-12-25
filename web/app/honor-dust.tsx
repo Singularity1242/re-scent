@@ -45,7 +45,7 @@ export default function HonorDust({landings}:{landings:number}){
  useEffect(()=>{
   const layers=[back.current,front.current]
   const [a,b]=layers
-  if(!landings||!a||!b||matchMedia('(prefers-reduced-motion: reduce)').matches)return
+  if(!landings||!a||!b)return
   const s=a.parentElement!.clientHeight,dpr=Math.min(2,devicePixelRatio||1)
   for(const c of [a,b]){c.width=c.clientWidth*dpr;c.height=c.clientHeight*dpr}
   let list=burst(s),glow=1,at=performance.now(),frame=0

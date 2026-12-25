@@ -25,29 +25,18 @@ export default memo(function HonorModel({model,frame}:{model:string,frame:number
  const surface=useRef<HTMLCanvasElement>(null)
  const [sheet,setSheet]=useState<HTMLImageElement|null>(null)
  useEffect(()=>{
-  const media=matchMedia('(prefers-reduced-motion: reduce)')
-  let active:Texture|undefined
-  function unload(){
-   if(active)release(model,active)
-   active=undefined
-  }
-  function load(){
-   unload()
-   setSheet(null)
-   if(media.matches)return
-   const next=active=acquire(model)
-   next.ready.then(()=>{
-    if(active===next)setSheet(next.image)
-   }).catch(()=>{}) // Keep the angle-specific stills on a slow or failed decode.
-  }
-  load()
-  media.addEventListener('change',load)
-  return ()=>{unload();media.removeEventListener('change',load)}
+  const active=acquire(model)
+  let current=true
+  setSheet(null)
+  active.ready.then(()=>{
+   if(current)setSheet(active.image)
+  }).catch(()=>{}) // Keep the angle-specific stills on a slow or failed decode.
+  return ()=>{current=false;release(model,active)}
  },[model])
  useLayoutEffect(()=>{
   const canvas=surface.current
   if(!canvas)return
-  // Each resting pose is independent of canvas, motion settings and
+  // Each resting pose is independent of canvas and
   // sheet availability. The middle still retains the full resolution.
   if(!sheet||frame===centerFrame){delete canvas.dataset.frame;return}
   const ctx=canvas.getContext('2d')

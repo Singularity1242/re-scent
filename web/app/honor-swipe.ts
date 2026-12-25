@@ -4,6 +4,8 @@ import {axisLock,damp} from '@/lib/pulse/scroll'
 import {honorStep} from '@/lib/pulse/honor-stats'
 
 type Pointer={id:number,x:number,y:number,lastX:number,time:number,velocity:number,pitch:number,locked:boolean,start:number}
+// The visitor sets the trophies moving, and only by swiping, so they also move
+// where the system has its own effects switched off, as many Windows PCs do.
 // A weighted row moves like a heavy turntable. It always travels to its place,
 // however fast the finger was, slows into the notch, and the trophies sway out.
 // Under the finger it follows closely. Once let go the pull starts faint and
@@ -84,11 +86,6 @@ export function useHonorSwipe(index:number,length:number,change:(n:number)=>void
   if(!held&&(m.held||m.goal!==goal))m.free=0
   m.held=held
   m.goal=goal;m.jump=null
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches){
-   stop();m.speed=m.angle=m.turn=m.lift=m.rise=0;m.up=false;m.veil=1;setLift(0)
-   display(goal);setSway(0);setVeil(1)
-   return
-  }
   const span=goal-live.current
   if(Math.abs(span)>limit+.15){
    m.jump=goal;m.side=Math.sign(span)
@@ -104,7 +101,7 @@ export function useHonorSwipe(index:number,length:number,change:(n:number)=>void
   if(weighted){aim(target);return}
   stop()
   const start=live.current,span=target-start
-  if(Math.abs(span)<.001||Math.abs(span)>limit+.15||matchMedia('(prefers-reduced-motion: reduce)').matches){
+  if(Math.abs(span)<.001||Math.abs(span)>limit+.15){
    display(target)
    return
   }
