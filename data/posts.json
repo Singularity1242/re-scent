@@ -2105,7 +2105,19 @@
   "basis": "published",
   "url": "https://www.instagram.com/reel/DhXmSjcSnEO/",
   "found": "2026-12-25T20:56:36+09:00",
-  "readings": []
+  "readings": [
+   {
+    "t": "2026-12-25T23:04:28+09:00",
+    "likes": 17683,
+    "src": "https://www.instagram.com/reel/DhXmSjcSnEO/"
+   },
+   {
+    "t": "2026-12-25T23:05:29+09:00",
+    "likes": 17709,
+    "src": "https://www.instagram.com/reel/DhXmSjcSnEO/"
+   }
+  ],
+  "tries": 2
  },
  {
   "id": "tt:7723156751108836626",
@@ -2135,6 +2147,46 @@
   "basis": "published",
   "url": "https://www.youtube.com/watch?v=_Mn-LZbz9X8",
   "found": "2026-12-25T21:56:19+09:00",
+  "readings": []
+ },
+ {
+  "id": "ig:DhX8YOpEpec",
+  "kind": "instagram",
+  "title": "RESCENE Instagram Post · 12/25 23:00 KST",
+  "at": "2026-12-25T23:00:01+09:00",
+  "basis": "published",
+  "url": "https://www.instagram.com/p/DhX8YOpEpec/",
+  "found": "2026-12-25T23:05:34+09:00",
+  "readings": []
+ },
+ {
+  "id": "ig:DhX84m-koDC",
+  "kind": "instagram",
+  "title": "RESCENE Instagram Post · 12/25 23:00 KST",
+  "at": "2026-12-25T23:00:37+09:00",
+  "basis": "published",
+  "url": "https://www.instagram.com/p/DhX84m-koDC/",
+  "found": "2026-12-25T23:05:34+09:00",
+  "readings": []
+ },
+ {
+  "id": "ig:DhX9eQzEupC",
+  "kind": "instagram",
+  "title": "RESCENE Instagram Post · 12/25 23:01 KST",
+  "at": "2026-12-25T23:01:19+09:00",
+  "basis": "published",
+  "url": "https://www.instagram.com/p/DhX9eQzEupC/",
+  "found": "2026-12-25T23:05:34+09:00",
+  "readings": []
+ },
+ {
+  "id": "ig:DhX9fcmks_b",
+  "kind": "instagram",
+  "title": "RESCENE Instagram Post · 12/25 23:01 KST",
+  "at": "2026-12-25T23:01:59+09:00",
+  "basis": "published",
+  "url": "https://www.instagram.com/p/DhX9fcmks_b/",
+  "found": "2026-12-25T23:05:34+09:00",
   "readings": []
  }
 ]
