@@ -2231,7 +2231,24 @@
   "basis": "published",
   "url": "https://www.instagram.com/p/DhX8YOpEpec/",
   "found": "2026-12-25T23:05:34+09:00",
-  "readings": []
+  "readings": [
+   {
+    "t": "2026-12-26T01:59:02+09:00",
+    "likes": 24593,
+    "src": "https://www.instagram.com/p/DhX8YOpEpec/"
+   },
+   {
+    "t": "2026-12-26T01:59:37+09:00",
+    "likes": 24622,
+    "src": "https://www.instagram.com/p/DhX8YOpEpec/"
+   },
+   {
+    "t": "2026-12-26T02:00:01+09:00",
+    "likes": 24637,
+    "src": "https://www.instagram.com/p/DhX8YOpEpec/"
+   }
+  ],
+  "tries": 3
  },
  {
   "id": "ig:DhX84m-koDC",
@@ -2241,7 +2258,29 @@
   "basis": "published",
   "url": "https://www.instagram.com/p/DhX84m-koDC/",
   "found": "2026-12-25T23:05:34+09:00",
-  "readings": []
+  "readings": [
+   {
+    "t": "2026-12-26T01:59:37+09:00",
+    "likes": 40181,
+    "src": "https://www.instagram.com/p/DhX84m-koDC/"
+   },
+   {
+    "t": "2026-12-26T02:00:01+09:00",
+    "likes": 40210,
+    "src": "https://www.instagram.com/p/DhX84m-koDC/"
+   },
+   {
+    "t": "2026-12-26T02:00:19+09:00",
+    "likes": 40225,
+    "src": "https://www.instagram.com/p/DhX84m-koDC/"
+   },
+   {
+    "t": "2026-12-26T02:00:37+09:00",
+    "likes": 40247,
+    "src": "https://www.instagram.com/p/DhX84m-koDC/"
+   }
+  ],
+  "tries": 4
  },
  {
   "id": "ig:DhX9eQzEupC",
@@ -2251,7 +2290,34 @@
   "basis": "published",
   "url": "https://www.instagram.com/p/DhX9eQzEupC/",
   "found": "2026-12-25T23:05:34+09:00",
-  "readings": []
+  "readings": [
+   {
+    "t": "2026-12-26T02:00:19+09:00",
+    "likes": 19399,
+    "src": "https://www.instagram.com/p/DhX9eQzEupC/"
+   },
+   {
+    "t": "2026-12-26T02:00:37+09:00",
+    "likes": 19411,
+    "src": "https://www.instagram.com/p/DhX9eQzEupC/"
+   },
+   {
+    "t": "2026-12-26T02:00:59+09:00",
+    "likes": 19425,
+    "src": "https://www.instagram.com/p/DhX9eQzEupC/"
+   },
+   {
+    "t": "2026-12-26T02:01:01+09:00",
+    "likes": 19426,
+    "src": "https://www.instagram.com/p/DhX9eQzEupC/"
+   },
+   {
+    "t": "2026-12-26T02:01:19+09:00",
+    "likes": 19436,
+    "src": "https://www.instagram.com/p/DhX9eQzEupC/"
+   }
+  ],
+  "tries": 5
  },
  {
   "id": "ig:DhX9fcmks_b",
@@ -2261,6 +2327,33 @@
   "basis": "published",
   "url": "https://www.instagram.com/p/DhX9fcmks_b/",
   "found": "2026-12-25T23:05:34+09:00",
-  "readings": []
+  "readings": [
+   {
+    "t": "2026-12-26T02:00:59+09:00",
+    "likes": 34943,
+    "src": "https://www.instagram.com/p/DhX9fcmks_b/"
+   },
+   {
+    "t": "2026-12-26T02:01:01+09:00",
+    "likes": 34948,
+    "src": "https://www.instagram.com/p/DhX9fcmks_b/"
+   },
+   {
+    "t": "2026-12-26T02:01:19+09:00",
+    "likes": 34976,
+    "src": "https://www.instagram.com/p/DhX9fcmks_b/"
+   },
+   {
+    "t": "2026-12-26T02:01:37+09:00",
+    "likes": 35006,
+    "src": "https://www.instagram.com/p/DhX9fcmks_b/"
+   },
+   {
+    "t": "2026-12-26T02:01:59+09:00",
+    "likes": 35036,
+    "src": "https://www.instagram.com/p/DhX9fcmks_b/"
+   }
+  ],
+  "tries": 5
  }
 ]
