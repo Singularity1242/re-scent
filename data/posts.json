@@ -1896,7 +1896,33 @@
   "basis": "published",
   "url": "https://www.tiktok.com/@rescene_official/video/7723040004083027208",
   "found": "2026-12-25T15:56:31+09:00",
-  "readings": []
+  "readings": [
+   {
+    "t": "2026-12-25T17:59:00+09:00",
+    "views": 45100,
+    "likes": 9700,
+    "src": "https://www.tiktok.com/@rescene_official/video/7723040004083027208"
+   },
+   {
+    "t": "2026-12-25T17:59:05+09:00",
+    "views": 45100,
+    "likes": 9705,
+    "src": "https://www.tiktok.com/@rescene_official/video/7723040004083027208"
+   },
+   {
+    "t": "2026-12-25T17:59:07+09:00",
+    "views": 45100,
+    "likes": 9705,
+    "src": "https://www.tiktok.com/@rescene_official/video/7723040004083027208"
+   },
+   {
+    "t": "2026-12-25T18:00:03+09:00",
+    "views": 45200,
+    "likes": 9720,
+    "src": "https://www.tiktok.com/@rescene_official/video/7723040004083027208"
+   }
+  ],
+  "tries": 4
  },
  {
   "id": "ig:DhXFa3dhSZL",
@@ -1906,7 +1932,24 @@
   "basis": "published",
   "url": "https://www.instagram.com/reel/DhXFa3dhSZL/",
   "found": "2026-12-25T15:56:34+09:00",
-  "readings": []
+  "readings": [
+   {
+    "t": "2026-12-25T17:59:06+09:00",
+    "likes": 41834,
+    "src": "https://www.instagram.com/reel/DhXFa3dhSZL/"
+   },
+   {
+    "t": "2026-12-25T17:59:08+09:00",
+    "likes": 41838,
+    "src": "https://www.instagram.com/reel/DhXFa3dhSZL/"
+   },
+   {
+    "t": "2026-12-25T18:00:05+09:00",
+    "likes": 41941,
+    "src": "https://www.instagram.com/reel/DhXFa3dhSZL/"
+   }
+  ],
+  "tries": 3
  },
  {
   "id": "yt:ByvEqpObShk",
@@ -1916,6 +1959,48 @@
   "basis": "published",
   "url": "https://www.youtube.com/watch?v=ByvEqpObShk",
   "found": "2026-12-25T15:56:28+09:00",
+  "readings": [
+   {
+    "t": "2026-12-25T17:59:05+09:00",
+    "views": 256156,
+    "likes": 16147,
+    "src": "https://www.youtube.com/watch?v=ByvEqpObShk"
+   },
+   {
+    "t": "2026-12-25T17:59:06+09:00",
+    "views": 256156,
+    "likes": 16147,
+    "src": "https://www.youtube.com/watch?v=ByvEqpObShk"
+   },
+   {
+    "t": "2026-12-25T18:00:01+09:00",
+    "views": 256847,
+    "likes": 16186,
+    "src": "https://www.youtube.com/watch?v=ByvEqpObShk"
+   },
+   {
+    "t": "2026-12-25T18:00:05+09:00",
+    "views": 256847,
+    "likes": 16199,
+    "src": "https://www.youtube.com/watch?v=ByvEqpObShk"
+   },
+   {
+    "t": "2026-12-25T18:00:06+09:00",
+    "views": 256847,
+    "likes": 16199,
+    "src": "https://www.youtube.com/watch?v=ByvEqpObShk"
+   }
+  ],
+  "tries": 5
+ },
+ {
+  "id": "ig:DhXZ_D1hMma",
+  "kind": "instagram",
+  "title": "RESCENE Instagram Reel · 12/25 18:00 KST",
+  "at": "2026-12-25T18:00:06+09:00",
+  "basis": "published",
+  "url": "https://www.instagram.com/reel/DhXZ_D1hMma/",
+  "found": "2026-12-25T18:00:10+09:00",
   "readings": []
  }
 ]

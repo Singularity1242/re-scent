@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T17:56:25+09:00",
+ "updated": "2026-12-25T18:00:10+09:00",
  "tracks": {
   "video": [
    {
@@ -748,9 +748,9 @@
     "id": "yt:ByvEqpObShk",
     "at": "2026-12-25T15:00:06+09:00",
     "label": "산타 할아버지 안 오시면 흥입니다 😤",
-    "value": null,
+    "value": 256847,
     "source": "https://www.youtube.com/watch?v=ByvEqpObShk",
-    "reviewed": "2026-12-25T15:56:28+09:00",
+    "reviewed": "2026-12-25T18:00:06+09:00",
     "item": {
      "kind": "shorts",
      "url": "https://www.youtube.com/watch?v=ByvEqpObShk",
@@ -760,7 +760,9 @@
      "method": "listing",
      "source": "https://www.youtube.com/watch?v=ByvEqpObShk",
      "reviewed": "2026-12-25T15:56:28+09:00"
-    }
+    },
+    "observed": "2026-12-25T18:00:06+09:00",
+    "approximate": false
    }
   ],
   "live": [
@@ -1463,9 +1465,9 @@
     "id": "tt:7723040004083027208",
     "at": "2026-12-25T15:00:00+09:00",
     "label": "산타 할아버지 안 오시면 흥입니다 😤 #RESCENE #리센느 #リセンヌ  #challenge",
-    "value": null,
+    "value": 45200,
     "source": "https://www.tiktok.com/@rescene_official/video/7723040004083027208",
-    "reviewed": "2026-12-25T15:56:31+09:00",
+    "reviewed": "2026-12-25T18:00:03+09:00",
     "item": {
      "kind": "tiktok",
      "url": "https://www.tiktok.com/@rescene_official/video/7723040004083027208",
@@ -1475,7 +1477,9 @@
      "method": "listing",
      "source": "https://www.tiktok.com/@rescene_official/video/7723040004083027208",
      "reviewed": "2026-12-25T15:56:31+09:00"
-    }
+    },
+    "observed": "2026-12-25T18:00:03+09:00",
+    "approximate": false
    }
   ],
   "instagram": [
@@ -2443,9 +2447,9 @@
     "id": "ig:DhXFa3dhSZL",
     "at": "2026-12-25T15:00:05+09:00",
     "label": "RESCENE Instagram Reel · 12/25 15:00 KST",
-    "value": null,
+    "value": 41941,
     "source": "https://www.instagram.com/reel/DhXFa3dhSZL/",
-    "reviewed": "2026-12-25T15:56:34+09:00",
+    "reviewed": "2026-12-25T18:00:05+09:00",
     "item": {
      "kind": "instagram",
      "url": "https://www.instagram.com/reel/DhXFa3dhSZL/",
@@ -2455,6 +2459,26 @@
      "method": "listing",
      "source": "https://www.instagram.com/reel/DhXFa3dhSZL/",
      "reviewed": "2026-12-25T15:56:34+09:00"
+    },
+    "observed": "2026-12-25T18:00:05+09:00",
+    "approximate": false
+   },
+   {
+    "id": "ig:DhXZ_D1hMma",
+    "at": "2026-12-25T18:00:06+09:00",
+    "label": "RESCENE Instagram Reel · 12/25 18:00 KST",
+    "value": null,
+    "source": "https://www.instagram.com/reel/DhXZ_D1hMma/",
+    "reviewed": "2026-12-25T18:00:10+09:00",
+    "item": {
+     "kind": "instagram",
+     "url": "https://www.instagram.com/reel/DhXZ_D1hMma/",
+     "title": "RESCENE Instagram Reel · 12/25 18:00 KST",
+     "at": "2026-12-25T18:00:06+09:00",
+     "timeBasis": "published",
+     "method": "listing",
+     "source": "https://www.instagram.com/reel/DhXZ_D1hMma/",
+     "reviewed": "2026-12-25T18:00:10+09:00"
     }
    }
   ],
@@ -4341,6 +4365,24 @@
     "source": "https://www.instagram.com/reel/DhXFa3dhSZL/",
     "reviewed": "2026-12-25T15:56:34+09:00"
    }
+  },
+  {
+   "id": "ig:DhXZ_D1hMma",
+   "at": "2026-12-25T18:00:06+09:00",
+   "label": "RESCENE Instagram Reel · 12/25 18:00 KST",
+   "value": null,
+   "source": "https://www.instagram.com/reel/DhXZ_D1hMma/",
+   "reviewed": "2026-12-25T18:00:10+09:00",
+   "item": {
+    "kind": "instagram",
+    "url": "https://www.instagram.com/reel/DhXZ_D1hMma/",
+    "title": "RESCENE Instagram Reel · 12/25 18:00 KST",
+    "at": "2026-12-25T18:00:06+09:00",
+    "timeBasis": "published",
+    "method": "listing",
+    "source": "https://www.instagram.com/reel/DhXZ_D1hMma/",
+    "reviewed": "2026-12-25T18:00:10+09:00"
+   }
   }
  ],
  "ttLikes": [
@@ -4957,9 +4999,9 @@
    "id": "tt:7723040004083027208",
    "at": "2026-12-25T15:00:00+09:00",
    "label": "산타 할아버지 안 오시면 흥입니다 😤 #RESCENE #리센느 #リセンヌ  #challenge",
-   "value": null,
+   "value": 9720,
    "source": "https://www.tiktok.com/@rescene_official/video/7723040004083027208",
-   "reviewed": "2026-12-25T15:56:31+09:00",
+   "reviewed": "2026-12-25T18:00:03+09:00",
    "item": {
     "kind": "tiktok",
     "url": "https://www.tiktok.com/@rescene_official/video/7723040004083027208",
@@ -4969,7 +5011,9 @@
     "method": "listing",
     "source": "https://www.tiktok.com/@rescene_official/video/7723040004083027208",
     "reviewed": "2026-12-25T15:56:31+09:00"
-   }
+   },
+   "observed": "2026-12-25T18:00:03+09:00",
+   "approximate": false
   }
  ],
  "ytLikes": {
@@ -5720,9 +5764,9 @@
     "id": "yt:ByvEqpObShk",
     "at": "2026-12-25T15:00:06+09:00",
     "label": "산타 할아버지 안 오시면 흥입니다 😤",
-    "value": null,
+    "value": 16199,
     "source": "https://www.youtube.com/watch?v=ByvEqpObShk",
-    "reviewed": "2026-12-25T15:56:28+09:00",
+    "reviewed": "2026-12-25T18:00:06+09:00",
     "item": {
      "kind": "shorts",
      "url": "https://www.youtube.com/watch?v=ByvEqpObShk",
@@ -5732,7 +5776,9 @@
      "method": "listing",
      "source": "https://www.youtube.com/watch?v=ByvEqpObShk",
      "reviewed": "2026-12-25T15:56:28+09:00"
-    }
+    },
+    "observed": "2026-12-25T18:00:06+09:00",
+    "approximate": false
    }
   ],
   "live": [
