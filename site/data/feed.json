@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T23:56:26+09:00",
+ "updated": "2026-12-27T00:02:23+09:00",
  "tracks": {
   "video": [
    {
@@ -828,9 +828,9 @@
     "id": "yt:BJYMiM8J7eM",
     "at": "2026-12-26T21:02:20+09:00",
     "label": "#최정은 님에게 빠져들지 Do you? @izna_offcl",
-    "value": null,
+    "value": 57581,
     "source": "https://www.youtube.com/watch?v=BJYMiM8J7eM",
-    "reviewed": "2026-12-26T21:56:24+09:00",
+    "reviewed": "2026-12-27T00:02:20+09:00",
     "item": {
      "kind": "shorts",
      "url": "https://www.youtube.com/watch?v=BJYMiM8J7eM",
@@ -840,7 +840,9 @@
      "method": "listing",
      "source": "https://www.youtube.com/watch?v=BJYMiM8J7eM",
      "reviewed": "2026-12-26T21:56:24+09:00"
-    }
+    },
+    "observed": "2026-12-27T00:02:20+09:00",
+    "approximate": false
    }
   ],
   "live": [
@@ -1623,9 +1625,9 @@
     "id": "tt:7723567713792150791",
     "at": "2026-12-26T21:00:00+09:00",
     "label": "#최정은 님에게 빠져들지 Do you?  @izna (이즈나)  #MINAMI  #RESCENE #리센느  #백화요란",
-    "value": null,
+    "value": 35600,
     "source": "https://www.tiktok.com/@rescene_official/video/7723567713792150791",
-    "reviewed": "2026-12-26T21:56:27+09:00",
+    "reviewed": "2026-12-27T00:00:00+09:00",
     "item": {
      "kind": "tiktok",
      "url": "https://www.tiktok.com/@rescene_official/video/7723567713792150791",
@@ -1635,7 +1637,9 @@
      "method": "listing",
      "source": "https://www.tiktok.com/@rescene_official/video/7723567713792150791",
      "reviewed": "2026-12-26T21:56:27+09:00"
-    }
+    },
+    "observed": "2026-12-27T00:00:00+09:00",
+    "approximate": false
    }
   ],
   "instagram": [
@@ -2783,9 +2787,9 @@
     "id": "ig:DhaTbASBQQM",
     "at": "2026-12-26T21:00:06+09:00",
     "label": "RESCENE Instagram Reel · 12/26 21:00 KST",
-    "value": null,
+    "value": 30686,
     "source": "https://www.instagram.com/reel/DhaTbASBQQM/",
-    "reviewed": "2026-12-26T21:56:28+09:00",
+    "reviewed": "2026-12-27T00:00:06+09:00",
     "item": {
      "kind": "instagram",
      "url": "https://www.instagram.com/reel/DhaTbASBQQM/",
@@ -2795,7 +2799,9 @@
      "method": "listing",
      "source": "https://www.instagram.com/reel/DhaTbASBQQM/",
      "reviewed": "2026-12-26T21:56:28+09:00"
-    }
+    },
+    "observed": "2026-12-27T00:00:06+09:00",
+    "approximate": false
    }
   ],
   "google": [
@@ -5559,9 +5565,9 @@
    "id": "tt:7723567713792150791",
    "at": "2026-12-26T21:00:00+09:00",
    "label": "#최정은 님에게 빠져들지 Do you?  @izna (이즈나)  #MINAMI  #RESCENE #리센느  #백화요란",
-   "value": null,
+   "value": 7836,
    "source": "https://www.tiktok.com/@rescene_official/video/7723567713792150791",
-   "reviewed": "2026-12-26T21:56:27+09:00",
+   "reviewed": "2026-12-27T00:00:00+09:00",
    "item": {
     "kind": "tiktok",
     "url": "https://www.tiktok.com/@rescene_official/video/7723567713792150791",
@@ -5571,7 +5577,9 @@
     "method": "listing",
     "source": "https://www.tiktok.com/@rescene_official/video/7723567713792150791",
     "reviewed": "2026-12-26T21:56:27+09:00"
-   }
+   },
+   "observed": "2026-12-27T00:00:00+09:00",
+   "approximate": false
   }
  ],
  "ytLikes": {
@@ -6402,9 +6410,9 @@
     "id": "yt:BJYMiM8J7eM",
     "at": "2026-12-26T21:02:20+09:00",
     "label": "#최정은 님에게 빠져들지 Do you? @izna_offcl",
-    "value": null,
+    "value": 6575,
     "source": "https://www.youtube.com/watch?v=BJYMiM8J7eM",
-    "reviewed": "2026-12-26T21:56:24+09:00",
+    "reviewed": "2026-12-27T00:02:20+09:00",
     "item": {
      "kind": "shorts",
      "url": "https://www.youtube.com/watch?v=BJYMiM8J7eM",
@@ -6414,7 +6422,9 @@
      "method": "listing",
      "source": "https://www.youtube.com/watch?v=BJYMiM8J7eM",
      "reviewed": "2026-12-26T21:56:24+09:00"
-    }
+    },
+    "observed": "2026-12-27T00:02:20+09:00",
+    "approximate": false
    }
   ],
   "live": [

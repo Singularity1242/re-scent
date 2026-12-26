@@ -2468,7 +2468,27 @@
   "basis": "published",
   "url": "https://www.tiktok.com/@rescene_official/video/7723567713792150791",
   "found": "2026-12-26T21:56:27+09:00",
-  "readings": []
+  "readings": [
+   {
+    "t": "2026-12-26T23:59:00+09:00",
+    "views": 35500,
+    "likes": 7802,
+    "src": "https://www.tiktok.com/@rescene_official/video/7723567713792150791"
+   },
+   {
+    "t": "2026-12-26T23:59:06+09:00",
+    "views": 35500,
+    "likes": 7802,
+    "src": "https://www.tiktok.com/@rescene_official/video/7723567713792150791"
+   },
+   {
+    "t": "2026-12-27T00:00:00+09:00",
+    "views": 35600,
+    "likes": 7836,
+    "src": "https://www.tiktok.com/@rescene_official/video/7723567713792150791"
+   }
+  ],
+  "tries": 3
  },
  {
   "id": "ig:DhaTbASBQQM",
@@ -2478,7 +2498,24 @@
   "basis": "published",
   "url": "https://www.instagram.com/reel/DhaTbASBQQM/",
   "found": "2026-12-26T21:56:28+09:00",
-  "readings": []
+  "readings": [
+   {
+    "t": "2026-12-26T23:59:07+09:00",
+    "likes": 30609,
+    "src": "https://www.instagram.com/reel/DhaTbASBQQM/"
+   },
+   {
+    "t": "2026-12-27T00:00:01+09:00",
+    "likes": 30678,
+    "src": "https://www.instagram.com/reel/DhaTbASBQQM/"
+   },
+   {
+    "t": "2026-12-27T00:00:06+09:00",
+    "likes": 30686,
+    "src": "https://www.instagram.com/reel/DhaTbASBQQM/"
+   }
+  ],
+  "tries": 3
  },
  {
   "id": "yt:BJYMiM8J7eM",
@@ -2488,6 +2525,32 @@
   "basis": "published",
   "url": "https://www.youtube.com/watch?v=BJYMiM8J7eM",
   "found": "2026-12-26T21:56:24+09:00",
-  "readings": []
+  "readings": [
+   {
+    "t": "2026-12-27T00:01:20+09:00",
+    "views": 57427,
+    "likes": 6561,
+    "src": "https://www.youtube.com/watch?v=BJYMiM8J7eM"
+   },
+   {
+    "t": "2026-12-27T00:02:00+09:00",
+    "views": 57539,
+    "likes": 6571,
+    "src": "https://www.youtube.com/watch?v=BJYMiM8J7eM"
+   },
+   {
+    "t": "2026-12-27T00:02:06+09:00",
+    "views": 57581,
+    "likes": 6571,
+    "src": "https://www.youtube.com/watch?v=BJYMiM8J7eM"
+   },
+   {
+    "t": "2026-12-27T00:02:20+09:00",
+    "views": 57581,
+    "likes": 6575,
+    "src": "https://www.youtube.com/watch?v=BJYMiM8J7eM"
+   }
+  ],
+  "tries": 4
  }
 ]
