@@ -1,6 +1,6 @@
 'use client'
 import {useLocale} from './locale'
-import {asset} from '@/lib/base'
+import {covers} from '@/lib/source'
 import {isReel} from '@/lib/pulse/groups'
 import {validCount,type audienceScale} from '@/lib/pulse/chart-scale'
 import {monthAxis} from '@/lib/pulse/scroll'
@@ -194,10 +194,10 @@ export function dateText(p:Point,t:Translate=zh=>zh){
 
 export function Cover({p,k}:{p:Point,k:Kind}){
  const {t,month,title}=useLocale()
- const [failed,fail]=useState('')
+ const [failed,fail]=useState<string[]>([])
  if(!p.item)return <div className="daytile"><span>{month(p.at)}</span>{p.at.slice(8,10)}</div>
  const code=p.id.slice(3)
- const src=k==='tiktok'?asset('/tiktok/'+code+'.webp'):
-  k==='instagram'?asset('/instagram/'+code+'.jpg'):'https://i.ytimg.com/vi/'+youtubeID(p.item.url)+'/mqdefault.jpg'
- return <span className={'cover '+k+(isReel(p)?' reel':'')}><Mark k={k}/>{failed!==src&&<img key={src} loading={k==='tiktok'?'lazy':undefined} decoding="async" referrerPolicy="no-referrer" src={src} onError={()=>fail(src)} alt={title(p)+' · '+t('封面','Cover','표지','カバー')}/>}</span>
+ const src=(k==='tiktok'?covers('tiktok/'+code+'.webp'):
+  k==='instagram'?covers('instagram/'+code+'.jpg'):['https://i.ytimg.com/vi/'+youtubeID(p.item.url)+'/mqdefault.jpg']).find(x=>!failed.includes(x))
+ return <span className={'cover '+k+(isReel(p)?' reel':'')}><Mark k={k}/>{src&&<img key={src} loading={k==='tiktok'?'lazy':undefined} decoding="async" referrerPolicy="no-referrer" src={src} onError={()=>fail(old=>[...old,src])} alt={title(p)+' · '+t('封面','Cover','표지','カバー')}/>}</span>
 }
