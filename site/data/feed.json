@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T18:56:29+09:00",
+ "updated": "2026-12-26T19:00:39+09:00",
  "tracks": {
   "video": [
    {
@@ -808,9 +808,9 @@
     "id": "yt:nUlWL5vxqhY",
     "at": "2026-12-26T16:00:34+09:00",
     "label": "나를 부르는 echo🔊 ꒰ 𝐖𝐢𝐭𝐡 ꒱ #설윤 선배님@NMIXXOfficial",
-    "value": null,
+    "value": 62882,
     "source": "https://www.youtube.com/watch?v=nUlWL5vxqhY",
-    "reviewed": "2026-12-26T17:56:27+09:00",
+    "reviewed": "2026-12-26T19:00:34+09:00",
     "item": {
      "kind": "shorts",
      "url": "https://www.youtube.com/watch?v=nUlWL5vxqhY",
@@ -820,7 +820,9 @@
      "method": "listing",
      "source": "https://www.youtube.com/watch?v=nUlWL5vxqhY",
      "reviewed": "2026-12-26T17:56:27+09:00"
-    }
+    },
+    "observed": "2026-12-26T19:00:34+09:00",
+    "approximate": false
    }
   ],
   "live": [
@@ -1583,9 +1585,9 @@
     "id": "tt:7723430154403319047",
     "at": "2026-12-26T16:00:00+09:00",
     "label": "나를 부르는 echo🔊 ꒰ 𝐖𝐢𝐭𝐡 ꒱ #설윤 선배님 @NMIXX  #WONI #RESCENE #리센느  #With_chal...",
-    "value": null,
+    "value": 41000,
     "source": "https://www.tiktok.com/@rescene_official/video/7723430154403319047",
-    "reviewed": "2026-12-26T17:56:31+09:00",
+    "reviewed": "2026-12-26T19:00:00+09:00",
     "item": {
      "kind": "tiktok",
      "url": "https://www.tiktok.com/@rescene_official/video/7723430154403319047",
@@ -1595,7 +1597,9 @@
      "method": "listing",
      "source": "https://www.tiktok.com/@rescene_official/video/7723430154403319047",
      "reviewed": "2026-12-26T17:56:31+09:00"
-    }
+    },
+    "observed": "2026-12-26T19:00:00+09:00",
+    "approximate": false
    }
   ],
   "instagram": [
@@ -2723,9 +2727,9 @@
     "id": "ig:DhZxHl4hXlH",
     "at": "2026-12-26T16:00:06+09:00",
     "label": "RESCENE Instagram Reel · 12/26 16:00 KST",
-    "value": null,
+    "value": 72001,
     "source": "https://www.instagram.com/reel/DhZxHl4hXlH/",
-    "reviewed": "2026-12-26T17:56:32+09:00",
+    "reviewed": "2026-12-26T19:00:07+09:00",
     "item": {
      "kind": "instagram",
      "url": "https://www.instagram.com/reel/DhZxHl4hXlH/",
@@ -2735,7 +2739,9 @@
      "method": "listing",
      "source": "https://www.instagram.com/reel/DhZxHl4hXlH/",
      "reviewed": "2026-12-26T17:56:32+09:00"
-    }
+    },
+    "observed": "2026-12-26T19:00:07+09:00",
+    "approximate": false
    }
   ],
   "google": [
@@ -5461,9 +5467,9 @@
    "id": "tt:7723430154403319047",
    "at": "2026-12-26T16:00:00+09:00",
    "label": "나를 부르는 echo🔊 ꒰ 𝐖𝐢𝐭𝐡 ꒱ #설윤 선배님 @NMIXX  #WONI #RESCENE #리센느  #With_chal...",
-   "value": null,
+   "value": 8833,
    "source": "https://www.tiktok.com/@rescene_official/video/7723430154403319047",
-   "reviewed": "2026-12-26T17:56:31+09:00",
+   "reviewed": "2026-12-26T19:00:00+09:00",
    "item": {
     "kind": "tiktok",
     "url": "https://www.tiktok.com/@rescene_official/video/7723430154403319047",
@@ -5473,7 +5479,9 @@
     "method": "listing",
     "source": "https://www.tiktok.com/@rescene_official/video/7723430154403319047",
     "reviewed": "2026-12-26T17:56:31+09:00"
-   }
+   },
+   "observed": "2026-12-26T19:00:00+09:00",
+   "approximate": false
   }
  ],
  "ytLikes": {
@@ -6284,9 +6292,9 @@
     "id": "yt:nUlWL5vxqhY",
     "at": "2026-12-26T16:00:34+09:00",
     "label": "나를 부르는 echo🔊 ꒰ 𝐖𝐢𝐭𝐡 ꒱ #설윤 선배님@NMIXXOfficial",
-    "value": null,
+    "value": 9045,
     "source": "https://www.youtube.com/watch?v=nUlWL5vxqhY",
-    "reviewed": "2026-12-26T17:56:27+09:00",
+    "reviewed": "2026-12-26T19:00:34+09:00",
     "item": {
      "kind": "shorts",
      "url": "https://www.youtube.com/watch?v=nUlWL5vxqhY",
@@ -6296,7 +6304,9 @@
      "method": "listing",
      "source": "https://www.youtube.com/watch?v=nUlWL5vxqhY",
      "reviewed": "2026-12-26T17:56:27+09:00"
-    }
+    },
+    "observed": "2026-12-26T19:00:34+09:00",
+    "approximate": false
    }
   ],
   "live": [
