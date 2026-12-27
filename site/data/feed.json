@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T18:56:24+09:00",
+ "updated": "2026-12-27T19:00:29+09:00",
  "tracks": {
   "video": [
    {
@@ -848,9 +848,9 @@
     "id": "yt:M_1Qd2sozoE",
     "at": "2026-12-27T16:00:26+09:00",
     "label": "나를 부르는 echo🔊 ꒰ 𝐖𝐢𝐭𝐡 ꒱ #마이 님@izna_offcl",
-    "value": null,
+    "value": 42617,
     "source": "https://www.youtube.com/watch?v=M_1Qd2sozoE",
-    "reviewed": "2026-12-27T17:00:24+09:00",
+    "reviewed": "2026-12-27T19:00:26+09:00",
     "item": {
      "kind": "shorts",
      "url": "https://www.youtube.com/watch?v=M_1Qd2sozoE",
@@ -860,7 +860,9 @@
      "method": "listing",
      "source": "https://www.youtube.com/watch?v=M_1Qd2sozoE",
      "reviewed": "2026-12-27T17:00:24+09:00"
-    }
+    },
+    "observed": "2026-12-27T19:00:26+09:00",
+    "approximate": false
    },
    {
     "id": "yt:c9Geg8pDhSA",
@@ -1681,9 +1683,9 @@
     "id": "tt:7723785417790622994",
     "at": "2026-12-27T16:00:00+09:00",
     "label": "나를 부르는 echo🔊 ꒰ 𝐖𝐢𝐭𝐡 ꒱ #마이 님 @izna (이즈나) #WONI  #RESCENE #리센느  #With_c...",
-    "value": null,
+    "value": 18800,
     "source": "https://www.tiktok.com/@rescene_official/video/7723785417790622994",
-    "reviewed": "2026-12-27T17:00:26+09:00",
+    "reviewed": "2026-12-27T19:00:00+09:00",
     "item": {
      "kind": "tiktok",
      "url": "https://www.tiktok.com/@rescene_official/video/7723785417790622994",
@@ -1693,7 +1695,9 @@
      "method": "listing",
      "source": "https://www.tiktok.com/@rescene_official/video/7723785417790622994",
      "reviewed": "2026-12-27T17:00:26+09:00"
-    }
+    },
+    "observed": "2026-12-27T19:00:00+09:00",
+    "approximate": false
    },
    {
     "id": "tt:7723787508714130695",
@@ -2939,9 +2943,9 @@
     "id": "ig:DhcV27HBXWA",
     "at": "2026-12-27T16:00:06+09:00",
     "label": "RESCENE Instagram Reel · 12/27 16:00 KST",
-    "value": null,
+    "value": 26542,
     "source": "https://www.instagram.com/reel/DhcV27HBXWA/",
-    "reviewed": "2026-12-27T17:00:27+09:00",
+    "reviewed": "2026-12-27T19:00:06+09:00",
     "item": {
      "kind": "instagram",
      "url": "https://www.instagram.com/reel/DhcV27HBXWA/",
@@ -2951,7 +2955,9 @@
      "method": "listing",
      "source": "https://www.instagram.com/reel/DhcV27HBXWA/",
      "reviewed": "2026-12-27T17:00:27+09:00"
-    }
+    },
+    "observed": "2026-12-27T19:00:06+09:00",
+    "approximate": false
    },
    {
     "id": "ig:DhcZRJ9BR5U",
@@ -5863,9 +5869,9 @@
    "id": "tt:7723785417790622994",
    "at": "2026-12-27T16:00:00+09:00",
    "label": "나를 부르는 echo🔊 ꒰ 𝐖𝐢𝐭𝐡 ꒱ #마이 님 @izna (이즈나) #WONI  #RESCENE #리센느  #With_c...",
-   "value": null,
+   "value": 5310,
    "source": "https://www.tiktok.com/@rescene_official/video/7723785417790622994",
-   "reviewed": "2026-12-27T17:00:26+09:00",
+   "reviewed": "2026-12-27T19:00:00+09:00",
    "item": {
     "kind": "tiktok",
     "url": "https://www.tiktok.com/@rescene_official/video/7723785417790622994",
@@ -5875,7 +5881,9 @@
     "method": "listing",
     "source": "https://www.tiktok.com/@rescene_official/video/7723785417790622994",
     "reviewed": "2026-12-27T17:00:26+09:00"
-   }
+   },
+   "observed": "2026-12-27T19:00:00+09:00",
+   "approximate": false
   },
   {
    "id": "tt:7723787508714130695",
@@ -6744,9 +6752,9 @@
     "id": "yt:M_1Qd2sozoE",
     "at": "2026-12-27T16:00:26+09:00",
     "label": "나를 부르는 echo🔊 ꒰ 𝐖𝐢𝐭𝐡 ꒱ #마이 님@izna_offcl",
-    "value": null,
+    "value": 6057,
     "source": "https://www.youtube.com/watch?v=M_1Qd2sozoE",
-    "reviewed": "2026-12-27T17:00:24+09:00",
+    "reviewed": "2026-12-27T19:00:26+09:00",
     "item": {
      "kind": "shorts",
      "url": "https://www.youtube.com/watch?v=M_1Qd2sozoE",
@@ -6756,7 +6764,9 @@
      "method": "listing",
      "source": "https://www.youtube.com/watch?v=M_1Qd2sozoE",
      "reviewed": "2026-12-27T17:00:24+09:00"
-    }
+    },
+    "observed": "2026-12-27T19:00:26+09:00",
+    "approximate": false
    },
    {
     "id": "yt:c9Geg8pDhSA",
