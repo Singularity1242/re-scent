@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T19:00:29+09:00",
+ "updated": "2026-12-27T19:30:22+09:00",
  "tracks": {
   "video": [
    {
@@ -868,9 +868,9 @@
     "id": "yt:c9Geg8pDhSA",
     "at": "2026-12-27T16:30:18+09:00",
     "label": "#마키 선배님에게 빠져들지 Do you? @andTEAM_official",
-    "value": null,
+    "value": 41928,
     "source": "https://www.youtube.com/watch?v=c9Geg8pDhSA",
-    "reviewed": "2026-12-27T17:00:24+09:00",
+    "reviewed": "2026-12-27T19:30:18+09:00",
     "item": {
      "kind": "shorts",
      "url": "https://www.youtube.com/watch?v=c9Geg8pDhSA",
@@ -880,7 +880,9 @@
      "method": "listing",
      "source": "https://www.youtube.com/watch?v=c9Geg8pDhSA",
      "reviewed": "2026-12-27T17:00:24+09:00"
-    }
+    },
+    "observed": "2026-12-27T19:30:18+09:00",
+    "approximate": false
    }
   ],
   "live": [
@@ -1703,9 +1705,9 @@
     "id": "tt:7723787508714130695",
     "at": "2026-12-27T16:30:00+09:00",
     "label": "#마키 선배님에게 빠져들지 Do you?  @&TEAM  #LIV  #RESCENE #리센느  #백화요란",
-    "value": null,
+    "value": 48300,
     "source": "https://www.tiktok.com/@rescene_official/video/7723787508714130695",
-    "reviewed": "2026-12-27T17:00:26+09:00",
+    "reviewed": "2026-12-27T19:30:00+09:00",
     "item": {
      "kind": "tiktok",
      "url": "https://www.tiktok.com/@rescene_official/video/7723787508714130695",
@@ -1715,7 +1717,9 @@
      "method": "listing",
      "source": "https://www.tiktok.com/@rescene_official/video/7723787508714130695",
      "reviewed": "2026-12-27T17:00:26+09:00"
-    }
+    },
+    "observed": "2026-12-27T19:30:00+09:00",
+    "approximate": false
    }
   ],
   "instagram": [
@@ -2963,9 +2967,9 @@
     "id": "ig:DhcZRJ9BR5U",
     "at": "2026-12-27T16:30:06+09:00",
     "label": "RESCENE Instagram Reel · 12/27 16:30 KST",
-    "value": null,
+    "value": 23438,
     "source": "https://www.instagram.com/reel/DhcZRJ9BR5U/",
-    "reviewed": "2026-12-27T17:00:27+09:00",
+    "reviewed": "2026-12-27T19:30:06+09:00",
     "item": {
      "kind": "instagram",
      "url": "https://www.instagram.com/reel/DhcZRJ9BR5U/",
@@ -2975,7 +2979,9 @@
      "method": "listing",
      "source": "https://www.instagram.com/reel/DhcZRJ9BR5U/",
      "reviewed": "2026-12-27T17:00:27+09:00"
-    }
+    },
+    "observed": "2026-12-27T19:30:06+09:00",
+    "approximate": false
    }
   ],
   "google": [
@@ -5889,9 +5895,9 @@
    "id": "tt:7723787508714130695",
    "at": "2026-12-27T16:30:00+09:00",
    "label": "#마키 선배님에게 빠져들지 Do you?  @&TEAM  #LIV  #RESCENE #리센느  #백화요란",
-   "value": null,
+   "value": 13600,
    "source": "https://www.tiktok.com/@rescene_official/video/7723787508714130695",
-   "reviewed": "2026-12-27T17:00:26+09:00",
+   "reviewed": "2026-12-27T19:30:00+09:00",
    "item": {
     "kind": "tiktok",
     "url": "https://www.tiktok.com/@rescene_official/video/7723787508714130695",
@@ -5901,7 +5907,9 @@
     "method": "listing",
     "source": "https://www.tiktok.com/@rescene_official/video/7723787508714130695",
     "reviewed": "2026-12-27T17:00:26+09:00"
-   }
+   },
+   "observed": "2026-12-27T19:30:00+09:00",
+   "approximate": false
   }
  ],
  "ytLikes": {
@@ -6772,9 +6780,9 @@
     "id": "yt:c9Geg8pDhSA",
     "at": "2026-12-27T16:30:18+09:00",
     "label": "#마키 선배님에게 빠져들지 Do you? @andTEAM_official",
-    "value": null,
+    "value": 4987,
     "source": "https://www.youtube.com/watch?v=c9Geg8pDhSA",
-    "reviewed": "2026-12-27T17:00:24+09:00",
+    "reviewed": "2026-12-27T19:30:18+09:00",
     "item": {
      "kind": "shorts",
      "url": "https://www.youtube.com/watch?v=c9Geg8pDhSA",
@@ -6784,7 +6792,9 @@
      "method": "listing",
      "source": "https://www.youtube.com/watch?v=c9Geg8pDhSA",
      "reviewed": "2026-12-27T17:00:24+09:00"
-    }
+    },
+    "observed": "2026-12-27T19:30:18+09:00",
+    "approximate": false
    }
   ],
   "live": [
