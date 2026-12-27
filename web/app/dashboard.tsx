@@ -393,7 +393,8 @@ function Board({initial,now,audience,honors,startFirst=false,initialKind='video'
  <section ref={panel} {...(count?bind:{})} data-entry={entry||undefined} data-overview={overview||undefined} className="panel mainpanel" data-preparing={!run||undefined}>
  <div className={search?'heading':'heading reportHeading'}>
  <h1>{preset.name}</h1>
- {!search&&<span className="reportType"><Clock3 size={14} strokeWidth={2.2} aria-hidden="true"/>{t('3 小时数据记录','3-hour snapshot','공개 3시간 후 기록','公開3時間後の記録')}</span>}
+ {!search&&<span className="reportType"><Clock3 size={14} strokeWidth={2.2} aria-hidden="true"/><Journal key={kind+month} kind={kind}
+   active={monthly.tracks[kind].some(p=>p.value==null&&!p.missed&&!p.conflictTime&&status(p,clock)==='未满 3 小时')}/></span>}
  {search?<span className="activeTime">{t('韩国 · 日指数','Korea · Daily','한국 · 일별 지수','韓国 · 日次指数')}</span>:
  overview?<span className="activeTime">{month.replace('-','.')} · {allMonth}</span>:
  current&&<span className="activeTime">{selectedBatch?stamp(current.at):dateText(current,t)} KST</span>}
@@ -499,4 +500,62 @@ function Board({initial,now,audience,honors,startFirst=false,initialKind='video'
  {sheet==='review'&&<Modal label={reviewName} close={close}><Review data={monthly} month={month} kind={kind} onChoose={choose}/></Modal>}
  {sheet==='info'&&<Modal label={t('统计说明','Method','집계 기준','集計方法')} close={close}>{brand?<BrandInfo/>:<><About kind={kind}/><MethodNote kind={kind}/></>}</Modal>}
  </div>
+}
+
+// Keep the recording indicator independent of chart geometry and data refresh.
+function Journal({kind,active}:{kind:Kind,active:boolean}){
+ const {t}=useLocale()
+ const [sprite,setSprite]=useState<HTMLImageElement|null>(null)
+ const canvas=useRef<HTMLCanvasElement>(null)
+ const waiting=useRef(active)
+ useEffect(()=>{
+  waiting.current=active
+  if(!active&&sprite&&(document.hidden||window.matchMedia('(prefers-reduced-motion: reduce)').matches))setSprite(null)
+  if(!active||sprite)return
+  const image=new Image()
+  image.onload=()=>{if(image.naturalWidth===1280&&image.naturalHeight===1064)setSprite(image)}
+  image.src='journal/'+kind+'.png'
+  return ()=>{image.onload=null}
+ },[kind,active,sprite])
+ useEffect(()=>{
+  if(!sprite)return
+  const ctx=canvas.current?.getContext('2d')
+  if(!ctx)return
+  ctx.imageSmoothingEnabled=false
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)')
+  let f=0,timer=0
+  const draw=()=>{
+   window.clearTimeout(timer)
+   if(!waiting.current&&(document.hidden||reduced.matches)){setSprite(null);return}
+   if(document.hidden)return
+   if(reduced.matches)f=106
+   ctx.clearRect(0,0,80,76)
+   ctx.drawImage(sprite,80*(f%16),76*Math.floor(f/16),80,76,0,0,80,76)
+   if(reduced.matches)return
+   // Only the book handling speeds up. Keep the climb and writing at 60 ms.
+   const delay=f<21||(f>=73&&f<142)||f>=196?60:
+    (f>=38&&f<50)||(f>=61&&f<68)||(f>=157&&f<162)||(f>=175&&f<184)?30:40
+   timer=window.setTimeout(()=>{
+    if(f===141&&waiting.current)f=73
+    else if(f===223){
+     if(!waiting.current){setSprite(null);return}
+     f=0
+    }else f++
+    draw()
+   },delay)
+  }
+  document.addEventListener('visibilitychange',draw)
+  reduced.addEventListener('change',draw)
+  draw()
+  return ()=>{
+   window.clearTimeout(timer)
+   document.removeEventListener('visibilitychange',draw)
+   reduced.removeEventListener('change',draw)
+  }
+ },[sprite])
+ const normal=t('3 小时数据记录','3-hour snapshot','공개 3시간 후 기록','公開3時間後の記録')
+ if(!sprite)return normal
+ return <>{active?t('3 小时 · 记录中','3h · Logging','3시간 · 기록 중','3時間 · 記録中'):normal}
+  <canvas ref={canvas} aria-hidden="true" width={80} height={76}
+   style={{imageRendering:'pixelated',width:40,height:38,flex:'none',margin:'-15px 0 -5px',pointerEvents:'none'}}/></>
 }
