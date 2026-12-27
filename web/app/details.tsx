@@ -154,10 +154,10 @@ export function About({kind}:{kind:Kind}){
    'We track total views and likes. For premieres and live streams, the clock starts when they actually begin.',
    '누적 조회 수와 좋아요 수를 기록합니다. 최초 공개와 라이브는 실제 시작 시각부터 계산합니다.',
    '累計再生数と高評価数を記録します。プレミア公開とライブ配信は実際の開始時刻が起点です。')
- }{t('以发布满 3 小时为准，在前后 5 分钟内读数，选最接近的一次。错过就留空，不估算。2027 年以前的数据是后来整理的，部分为近似值，也有缺漏。',
-   ' We read within ±5 minutes of the 3-hour mark and keep the closest reading. Missed readings stay blank. Figures from before 2027 were compiled afterwards. Some are approximate and some are missing.',
-   ' 공개 3시간 시점의 전후 5분 안에 측정해 가장 가까운 값을 사용합니다. 놓친 값은 비워 두며, 2027년 이전 수치는 나중에 정리한 것으로 일부는 근사치이며 누락도 있습니다.',
-   '公開3時間後の前後5分以内に計測し、最も近い値を使います。逃した値は空欄のままとし、2027年より前の数値は後からまとめたもので、一部は概算で、欠けているものもあります。')}</p></section></div>
+ }{t('以满 3 小时的数据为准。',
+   ' We use the figures at the 3-hour mark.',
+   ' 3시간이 지난 시점의 수치를 기준으로 합니다.',
+   '3時間後の数値を使用します。')}</p></section></div>
  <div><Hourglass/><section><h3>{t('为什么选 3 小时？','Why 3 hours?','왜 3시간인가요?','なぜ3時間？')}</h3><p>{t(
   '3 小时给观众留出了观看和互动的时间，也方便比较不同作品的早期热度。这些数字不代表作品的最终表现。',
   'Three hours gives people time to watch and interact. It lets us compare early interest across releases. Long-term performance may differ.',
