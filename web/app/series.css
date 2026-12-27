@@ -363,3 +363,13 @@ footer .brandFooter>span:first-child{display:block;overflow-wrap:anywhere}
  .mainpanel[data-overview] .pc-input .plotContent{animation:monthOverview .32s ease-out}
  @keyframes monthOverview{from{opacity:.58}to{opacity:1}}
 }
+@media(max-width:570px){
+ .reportType canvas{transform:translateY(20px)}
+ .shell:is([data-tone=video],[data-tone=live],[data-tone=shorts]) .reportType canvas{transform:translate(clamp(33px,100vw - 303px,49px),20px)}
+}
+@media(max-width:350px){
+ .shell:is([data-lang=en],[data-lang=ko]):is([data-tone=video],[data-tone=live],[data-tone=shorts]) .reportType canvas{transform:translate(clamp(21px,100vw - 299px,45px),20px)}
+}
+@media(max-width:399px){
+ .shell .mainpanel:not([data-overview]) .reportHeading .reportType canvas{transform:none}
+}
