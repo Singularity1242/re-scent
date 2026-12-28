@@ -2836,5 +2836,35 @@
    }
   ],
   "tries": 4
+ },
+ {
+  "id": "tt:7724241983568432391",
+  "kind": "tiktok",
+  "title": "Love me  #MINAMI #미나미 #RESCENE #리센느 #challenge",
+  "at": "2026-12-28T18:00:00+09:00",
+  "basis": "published",
+  "url": "https://www.tiktok.com/@rescene_official/video/7724241983568432391",
+  "found": "2026-12-28T18:56:30+09:00",
+  "readings": []
+ },
+ {
+  "id": "ig:DhfIX1MBWuI",
+  "kind": "instagram",
+  "title": "RESCENE Instagram Reel · 12/28 18:00 KST",
+  "at": "2026-12-28T18:00:08+09:00",
+  "basis": "published",
+  "url": "https://www.instagram.com/reel/DhfIX1MBWuI/",
+  "found": "2026-12-28T18:56:32+09:00",
+  "readings": []
+ },
+ {
+  "id": "yt:RXgOQAHKSKY",
+  "kind": "shorts",
+  "title": "Love me",
+  "at": "2026-12-28T18:00:27+09:00",
+  "basis": "published",
+  "url": "https://www.youtube.com/watch?v=RXgOQAHKSKY",
+  "found": "2026-12-28T18:56:27+09:00",
+  "readings": []
  }
 ]
