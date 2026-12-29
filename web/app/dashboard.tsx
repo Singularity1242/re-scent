@@ -24,7 +24,7 @@ import SiteAbout from './site-about'
 import MethodNote from './method-note'
 import Honors,{type HonorProps} from './honors'
 import {resolveHonorYear} from '@/lib/pulse/honor-stats'
-import {useState,useEffect,useCallback,useRef} from 'react'
+import {useState,useEffect,useLayoutEffect,useCallback,useRef} from 'react'
 import {Clock3,ChevronDown,ChevronRight,ChartNoAxesCombined} from 'lucide-react'
 import {status,shownKinds,type Data,type Kind,type Point} from '@/lib/pulse/model'
 import {Mark,Curve,List,Cover,meta,dateText,tones,isSearch,stamp,md,fmt,counter,type View} from './visual'
@@ -357,10 +357,11 @@ function Board({initial,now,audience,honors,startFirst=false,initialKind='video'
  const coverageLabel=search||readable===samples.length?'':t(' · '+readable+' '+unit+'有读数',' · '+readable+' with data',' · 측정 '+readable,' · 計測済み '+readable)
  const listingOnly=!search&&current&&value==null&&likeValue==null&&!current.removed&&!current.pending&&!current.conflict&&!current.conflictTime&&!likesById.get(current.id)?.conflict&&
   (selectedBatch||status(current,clock).includes('缺'))
+ const channelLabel=(k:Kind)=>lang==='zh'&&k==='shorts'?'短视频':short(k)
  function navButton(k:Kind){
   const active=!a.selected&&view===k
   return <button type="button" key={k} style={tones(k)} className={active?'selected':''} aria-pressed={active} onClick={()=>choose(k)}>
-   <Mark k={k}/><span>{short(k)}</span>
+   <Mark k={k}/><span>{channelLabel(k)}</span>
   </button>
  }
  const listingText=(listingOnly?(selectedBatch?t('组内读数不全','Incomplete group data','그룹 수치 미완성','グループの記録不足'):
@@ -392,7 +393,7 @@ function Board({initial,now,audience,honors,startFirst=false,initialKind='video'
   achievements?<Honors {...honors} year={honorYear} selected={honorId} onChange={selectHonor}/>:brand?<BrandReport {...report} onChange={selectReport}/>:<>
  <section ref={panel} {...(count?bind:{})} data-entry={entry||undefined} data-overview={overview||undefined} className="panel mainpanel" data-preparing={!run||undefined}>
  <div className={search?'heading':'heading reportHeading'}>
- <h1>{preset.name}</h1>
+ <h1>{lang==='zh'&&youtube?channelLabel(kind):preset.name}</h1>
  {!search&&<span className="reportType"><Clock3 size={14} strokeWidth={2.2} aria-hidden="true"/><Journal key={kind+month} kind={kind}
    active={monthly.tracks[kind].some(p=>p.value==null&&!p.missed&&!p.conflictTime&&status(p,clock)==='未满 3 小时')}/></span>}
  {search?<span className="activeTime">{t('韩国 · 日指数','Korea · Daily','한국 · 일별 지수','韓国 · 日次指数')}</span>:
@@ -508,6 +509,28 @@ function Journal({kind,active}:{kind:Kind,active:boolean}){
  const [sprite,setSprite]=useState<HTMLImageElement|null>(null)
  const canvas=useRef<HTMLCanvasElement>(null)
  const waiting=useRef(active)
+ useLayoutEffect(()=>{
+  const el=canvas.current
+  if(!el)return
+  const heading=el.closest('.reportHeading')!
+  const label=el.previousElementSibling!,title=heading.querySelector('h1')!
+  const date=heading.querySelector('.activeTime')
+  const place=()=>{
+   const end=label.getBoundingClientRect().right
+   const edge=Math.max(end,title.getBoundingClientRect().right)
+   const limit=(date??heading).getBoundingClientRect()
+   const last=(date?limit.left:limit.right)-40-3
+   // If a full timestamp leaves no room on the second line, stay on the first.
+   const above=last<edge+4
+   const left=above?end+14:Math.min(edge+14,last)
+   el.style.setProperty('--journal-x',left-end-5+'px')
+   el.style.setProperty('--journal-y',above?'0px':'16px')
+  }
+  place()
+  const observer=new ResizeObserver(place)
+  for(const node of [heading,label,title,date])if(node)observer.observe(node)
+  return ()=>observer.disconnect()
+ },[sprite,active])
  useEffect(()=>{
   waiting.current=active
   if(!active&&sprite&&(document.hidden||window.matchMedia('(prefers-reduced-motion: reduce)').matches))setSprite(null)
@@ -555,7 +578,7 @@ function Journal({kind,active}:{kind:Kind,active:boolean}){
  },[sprite])
  const normal=t('3 小时数据记录','3-hour snapshot','공개 3시간 후 기록','公開3時間後の記録')
  if(!sprite)return normal
- return <>{active?t('3 小时 · 记录中','3h · Logging','3시간 · 기록 중','3時間 · 記録中'):normal}
+ return <><span>{active?t('3 小时 · 记录中','3h · Logging','3시간 · 기록 중','3時間 · 記録中'):normal}</span>
   <canvas ref={canvas} aria-hidden="true" width={80} height={76}
-   style={{imageRendering:'pixelated',width:40,height:38,flex:'none',margin:'-15px 0 -5px',pointerEvents:'none'}}/></>
+   style={{imageRendering:'pixelated',width:40,height:38,flex:'none',pointerEvents:'none'}}/></>
 }
