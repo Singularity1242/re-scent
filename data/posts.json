@@ -2971,7 +2971,19 @@
   "basis": "published",
   "url": "https://www.instagram.com/p/DhkfP0TEqsf/",
   "found": "2026-12-30T20:56:35+09:00",
-  "readings": []
+  "readings": [
+   {
+    "t": "2026-12-30T22:55:24+09:00",
+    "likes": 48106,
+    "src": "https://www.instagram.com/p/DhkfP0TEqsf/"
+   },
+   {
+    "t": "2026-12-30T22:56:24+09:00",
+    "likes": 48222,
+    "src": "https://www.instagram.com/p/DhkfP0TEqsf/"
+   }
+  ],
+  "tries": 2
  },
  {
   "id": "yt:MiWQw_FD77s",
