@@ -2993,6 +2993,20 @@
   "basis": "published",
   "url": "https://www.youtube.com/watch?v=MiWQw_FD77s",
   "found": "2026-12-30T20:56:28+09:00",
-  "readings": []
+  "readings": [
+   {
+    "t": "2026-12-30T22:59:07+09:00",
+    "views": 63376,
+    "likes": 7095,
+    "src": "https://www.youtube.com/watch?v=MiWQw_FD77s"
+   },
+   {
+    "t": "2026-12-30T23:00:07+09:00",
+    "views": 63425,
+    "likes": 7109,
+    "src": "https://www.youtube.com/watch?v=MiWQw_FD77s"
+   }
+  ],
+  "tries": 2
  }
 ]

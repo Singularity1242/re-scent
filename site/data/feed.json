@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T22:56:54+09:00",
+ "updated": "2026-12-30T23:00:14+09:00",
  "tracks": {
   "video": [
    {
@@ -106,9 +106,9 @@
     "id": "yt:MiWQw_FD77s",
     "at": "2026-12-30T20:00:07+09:00",
     "label": "RESCENE (리센느) MMA2026 Behind",
-    "value": null,
+    "value": 63425,
     "source": "https://www.youtube.com/watch?v=MiWQw_FD77s",
-    "reviewed": "2026-12-30T20:56:28+09:00",
+    "reviewed": "2026-12-30T23:00:07+09:00",
     "item": {
      "kind": "video",
      "url": "https://www.youtube.com/watch?v=MiWQw_FD77s",
@@ -118,7 +118,9 @@
      "method": "listing",
      "source": "https://www.youtube.com/watch?v=MiWQw_FD77s",
      "reviewed": "2026-12-30T20:56:28+09:00"
-    }
+    },
+    "observed": "2026-12-30T23:00:07+09:00",
+    "approximate": false
    }
   ],
   "shorts": [
@@ -6270,9 +6272,9 @@
     "id": "yt:MiWQw_FD77s",
     "at": "2026-12-30T20:00:07+09:00",
     "label": "RESCENE (리센느) MMA2026 Behind",
-    "value": null,
+    "value": 7109,
     "source": "https://www.youtube.com/watch?v=MiWQw_FD77s",
-    "reviewed": "2026-12-30T20:56:28+09:00",
+    "reviewed": "2026-12-30T23:00:07+09:00",
     "item": {
      "kind": "video",
      "url": "https://www.youtube.com/watch?v=MiWQw_FD77s",
@@ -6282,7 +6284,9 @@
      "method": "listing",
      "source": "https://www.youtube.com/watch?v=MiWQw_FD77s",
      "reviewed": "2026-12-30T20:56:28+09:00"
-    }
+    },
+    "observed": "2026-12-30T23:00:07+09:00",
+    "approximate": false
    }
   ],
   "shorts": [
