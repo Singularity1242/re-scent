@@ -3252,6 +3252,18 @@
   "basis": "published",
   "url": "https://www.instagram.com/p/DhnmJUoya83/",
   "found": "2027-01-01T01:56:24+09:00",
-  "readings": []
+  "readings": [
+   {
+    "t": "2027-01-01T04:14:10+09:00",
+    "likes": 22187,
+    "src": "https://www.instagram.com/p/DhnmJUoya83/"
+   },
+   {
+    "t": "2027-01-01T04:15:10+09:00",
+    "likes": 22206,
+    "src": "https://www.instagram.com/p/DhnmJUoya83/"
+   }
+  ],
+  "tries": 2
  }
 ]
