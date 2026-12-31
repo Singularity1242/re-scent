@@ -3148,7 +3148,33 @@
   "basis": "published",
   "url": "https://www.tiktok.com/@rescene_official/video/7725425619923782919",
   "found": "2027-01-01T00:56:24+09:00",
-  "readings": []
+  "readings": [
+   {
+    "t": "2027-01-01T03:29:00+09:00",
+    "views": 35500,
+    "likes": 6845,
+    "src": "https://www.tiktok.com/@rescene_official/video/7725425619923782919"
+   },
+   {
+    "t": "2027-01-01T03:29:05+09:00",
+    "views": 35500,
+    "likes": 6847,
+    "src": "https://www.tiktok.com/@rescene_official/video/7725425619923782919"
+   },
+   {
+    "t": "2027-01-01T03:29:39+09:00",
+    "views": 35500,
+    "likes": 6855,
+    "src": "https://www.tiktok.com/@rescene_official/video/7725425619923782919"
+   },
+   {
+    "t": "2027-01-01T03:30:00+09:00",
+    "views": 35600,
+    "likes": 6863,
+    "src": "https://www.tiktok.com/@rescene_official/video/7725425619923782919"
+   }
+  ],
+  "tries": 4
  },
  {
   "id": "ig:DhnjcSahnvg",
@@ -3158,7 +3184,29 @@
   "basis": "published",
   "url": "https://www.instagram.com/reel/DhnjcSahnvg/",
   "found": "2027-01-01T00:56:25+09:00",
-  "readings": []
+  "readings": [
+   {
+    "t": "2027-01-01T03:29:06+09:00",
+    "likes": 50958,
+    "src": "https://www.instagram.com/reel/DhnjcSahnvg/"
+   },
+   {
+    "t": "2027-01-01T03:29:40+09:00",
+    "likes": 51006,
+    "src": "https://www.instagram.com/reel/DhnjcSahnvg/"
+   },
+   {
+    "t": "2027-01-01T03:30:00+09:00",
+    "likes": 51029,
+    "src": "https://www.instagram.com/reel/DhnjcSahnvg/"
+   },
+   {
+    "t": "2027-01-01T03:30:05+09:00",
+    "likes": 51038,
+    "src": "https://www.instagram.com/reel/DhnjcSahnvg/"
+   }
+  ],
+  "tries": 4
  },
  {
   "id": "yt:x-Sg965VKcg",
@@ -3168,7 +3216,33 @@
   "basis": "published",
   "url": "https://www.youtube.com/watch?v=x-Sg965VKcg",
   "found": "2027-01-01T00:56:21+09:00",
-  "readings": []
+  "readings": [
+   {
+    "t": "2027-01-01T03:29:39+09:00",
+    "views": 108874,
+    "likes": 15469,
+    "src": "https://www.youtube.com/watch?v=x-Sg965VKcg"
+   },
+   {
+    "t": "2027-01-01T03:30:00+09:00",
+    "views": 108874,
+    "likes": 15481,
+    "src": "https://www.youtube.com/watch?v=x-Sg965VKcg"
+   },
+   {
+    "t": "2027-01-01T03:30:05+09:00",
+    "views": 108874,
+    "likes": 15481,
+    "src": "https://www.youtube.com/watch?v=x-Sg965VKcg"
+   },
+   {
+    "t": "2027-01-01T03:30:39+09:00",
+    "views": 108874,
+    "likes": 15498,
+    "src": "https://www.youtube.com/watch?v=x-Sg965VKcg"
+   }
+  ],
+  "tries": 4
  },
  {
   "id": "ig:DhnmJUoya83",

@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T02:56:34+09:00",
+ "updated": "2027-01-01T03:30:42+09:00",
  "tracks": {
   "video": [
    {
@@ -948,9 +948,9 @@
     "id": "yt:x-Sg965VKcg",
     "at": "2027-01-01T00:30:39+09:00",
     "label": "20살 등장 🤭✨",
-    "value": null,
+    "value": 108874,
     "source": "https://www.youtube.com/watch?v=x-Sg965VKcg",
-    "reviewed": "2027-01-01T00:56:21+09:00",
+    "reviewed": "2027-01-01T03:30:39+09:00",
     "item": {
      "kind": "shorts",
      "url": "https://www.youtube.com/watch?v=x-Sg965VKcg",
@@ -960,7 +960,9 @@
      "method": "listing",
      "source": "https://www.youtube.com/watch?v=x-Sg965VKcg",
      "reviewed": "2027-01-01T00:56:21+09:00"
-    }
+    },
+    "observed": "2027-01-01T03:30:39+09:00",
+    "approximate": false
    }
   ],
   "live": [
@@ -1843,9 +1845,9 @@
     "id": "tt:7725425619923782919",
     "at": "2027-01-01T00:30:00+09:00",
     "label": "20살 등장 🤭✨ #MAY #ZENA  #RESCENE #리센느 #challenge",
-    "value": null,
+    "value": 35600,
     "source": "https://www.tiktok.com/@rescene_official/video/7725425619923782919",
-    "reviewed": "2027-01-01T00:56:24+09:00",
+    "reviewed": "2027-01-01T03:30:00+09:00",
     "item": {
      "kind": "tiktok",
      "url": "https://www.tiktok.com/@rescene_official/video/7725425619923782919",
@@ -1855,7 +1857,9 @@
      "method": "listing",
      "source": "https://www.tiktok.com/@rescene_official/video/7725425619923782919",
      "reviewed": "2027-01-01T00:56:24+09:00"
-    }
+    },
+    "observed": "2027-01-01T03:30:00+09:00",
+    "approximate": false
    }
   ],
   "instagram": [
@@ -3243,9 +3247,9 @@
     "id": "ig:DhnjcSahnvg",
     "at": "2027-01-01T00:30:05+09:00",
     "label": "RESCENE Instagram Reel · 01/01 00:30 KST",
-    "value": null,
+    "value": 51038,
     "source": "https://www.instagram.com/reel/DhnjcSahnvg/",
-    "reviewed": "2027-01-01T00:56:25+09:00",
+    "reviewed": "2027-01-01T03:30:05+09:00",
     "item": {
      "kind": "instagram",
      "url": "https://www.instagram.com/reel/DhnjcSahnvg/",
@@ -3255,7 +3259,9 @@
      "method": "listing",
      "source": "https://www.instagram.com/reel/DhnjcSahnvg/",
      "reviewed": "2027-01-01T00:56:25+09:00"
-    }
+    },
+    "observed": "2027-01-01T03:30:05+09:00",
+    "approximate": false
    },
    {
     "id": "ig:DhnmJUoya83",
@@ -6471,9 +6477,9 @@
    "id": "tt:7725425619923782919",
    "at": "2027-01-01T00:30:00+09:00",
    "label": "20살 등장 🤭✨ #MAY #ZENA  #RESCENE #리센느 #challenge",
-   "value": null,
+   "value": 6863,
    "source": "https://www.tiktok.com/@rescene_official/video/7725425619923782919",
-   "reviewed": "2027-01-01T00:56:24+09:00",
+   "reviewed": "2027-01-01T03:30:00+09:00",
    "item": {
     "kind": "tiktok",
     "url": "https://www.tiktok.com/@rescene_official/video/7725425619923782919",
@@ -6483,7 +6489,9 @@
     "method": "listing",
     "source": "https://www.tiktok.com/@rescene_official/video/7725425619923782919",
     "reviewed": "2027-01-01T00:56:24+09:00"
-   }
+   },
+   "observed": "2027-01-01T03:30:00+09:00",
+   "approximate": false
   }
  ],
  "ytLikes": {
@@ -7434,9 +7442,9 @@
     "id": "yt:x-Sg965VKcg",
     "at": "2027-01-01T00:30:39+09:00",
     "label": "20살 등장 🤭✨",
-    "value": null,
+    "value": 15498,
     "source": "https://www.youtube.com/watch?v=x-Sg965VKcg",
-    "reviewed": "2027-01-01T00:56:21+09:00",
+    "reviewed": "2027-01-01T03:30:39+09:00",
     "item": {
      "kind": "shorts",
      "url": "https://www.youtube.com/watch?v=x-Sg965VKcg",
@@ -7446,7 +7454,9 @@
      "method": "listing",
      "source": "https://www.youtube.com/watch?v=x-Sg965VKcg",
      "reviewed": "2027-01-01T00:56:21+09:00"
-    }
+    },
+    "observed": "2027-01-01T03:30:39+09:00",
+    "approximate": false
    }
   ],
   "live": [
