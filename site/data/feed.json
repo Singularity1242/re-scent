@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T23:56:26+09:00",
+ "updated": "2027-01-01T00:00:19+09:00",
  "tracks": {
   "video": [
    {
@@ -928,9 +928,9 @@
     "id": "yt:qYGqvz7GjNQ",
     "at": "2026-12-31T21:00:00+09:00",
     "label": "#핑클 선배님과 함께한 화이트 🤍@Official.FIN.K.L",
-    "value": null,
+    "value": 59001,
     "source": "https://www.youtube.com/watch?v=qYGqvz7GjNQ",
-    "reviewed": "2026-12-31T21:56:26+09:00",
+    "reviewed": "2027-01-01T00:00:00+09:00",
     "item": {
      "kind": "shorts",
      "url": "https://www.youtube.com/watch?v=qYGqvz7GjNQ",
@@ -940,7 +940,9 @@
      "method": "listing",
      "source": "https://www.youtube.com/watch?v=qYGqvz7GjNQ",
      "reviewed": "2026-12-31T21:56:26+09:00"
-    }
+    },
+    "observed": "2027-01-01T00:00:00+09:00",
+    "approximate": false
    }
   ],
   "live": [
@@ -1803,9 +1805,9 @@
     "id": "tt:7725362164801801490",
     "at": "2026-12-31T21:00:00+09:00",
     "label": "#핑클 선배님과 함께한 화이트 🤍 @FIN.K.L (핑클)  #LIV #MAY #ZENA  #RESCENE",
-    "value": null,
+    "value": 42800,
     "source": "https://www.tiktok.com/@rescene_official/video/7725362164801801490",
-    "reviewed": "2026-12-31T21:56:28+09:00",
+    "reviewed": "2027-01-01T00:00:01+09:00",
     "item": {
      "kind": "tiktok",
      "url": "https://www.tiktok.com/@rescene_official/video/7725362164801801490",
@@ -1815,7 +1817,9 @@
      "method": "listing",
      "source": "https://www.tiktok.com/@rescene_official/video/7725362164801801490",
      "reviewed": "2026-12-31T21:56:28+09:00"
-    }
+    },
+    "observed": "2027-01-01T00:00:01+09:00",
+    "approximate": false
    }
   ],
   "instagram": [
@@ -3183,9 +3187,9 @@
     "id": "ig:DhnLaxTh1ed",
     "at": "2026-12-31T21:00:14+09:00",
     "label": "RESCENE Instagram Reel · 12/31 21:00 KST",
-    "value": null,
+    "value": 27387,
     "source": "https://www.instagram.com/reel/DhnLaxTh1ed/",
-    "reviewed": "2026-12-31T21:56:29+09:00",
+    "reviewed": "2027-01-01T00:00:14+09:00",
     "item": {
      "kind": "instagram",
      "url": "https://www.instagram.com/reel/DhnLaxTh1ed/",
@@ -3195,7 +3199,9 @@
      "method": "listing",
      "source": "https://www.instagram.com/reel/DhnLaxTh1ed/",
      "reviewed": "2026-12-31T21:56:29+09:00"
-    }
+    },
+    "observed": "2027-01-01T00:00:14+09:00",
+    "approximate": false
    }
   ],
   "google": [
@@ -6337,9 +6343,9 @@
    "id": "tt:7725362164801801490",
    "at": "2026-12-31T21:00:00+09:00",
    "label": "#핑클 선배님과 함께한 화이트 🤍 @FIN.K.L (핑클)  #LIV #MAY #ZENA  #RESCENE",
-   "value": null,
+   "value": 4946,
    "source": "https://www.tiktok.com/@rescene_official/video/7725362164801801490",
-   "reviewed": "2026-12-31T21:56:28+09:00",
+   "reviewed": "2027-01-01T00:00:01+09:00",
    "item": {
     "kind": "tiktok",
     "url": "https://www.tiktok.com/@rescene_official/video/7725362164801801490",
@@ -6349,7 +6355,9 @@
     "method": "listing",
     "source": "https://www.tiktok.com/@rescene_official/video/7725362164801801490",
     "reviewed": "2026-12-31T21:56:28+09:00"
-   }
+   },
+   "observed": "2027-01-01T00:00:01+09:00",
+   "approximate": false
   }
  ],
  "ytLikes": {
@@ -7280,9 +7288,9 @@
     "id": "yt:qYGqvz7GjNQ",
     "at": "2026-12-31T21:00:00+09:00",
     "label": "#핑클 선배님과 함께한 화이트 🤍@Official.FIN.K.L",
-    "value": null,
+    "value": 7070,
     "source": "https://www.youtube.com/watch?v=qYGqvz7GjNQ",
-    "reviewed": "2026-12-31T21:56:26+09:00",
+    "reviewed": "2027-01-01T00:00:00+09:00",
     "item": {
      "kind": "shorts",
      "url": "https://www.youtube.com/watch?v=qYGqvz7GjNQ",
@@ -7292,7 +7300,9 @@
      "method": "listing",
      "source": "https://www.youtube.com/watch?v=qYGqvz7GjNQ",
      "reviewed": "2026-12-31T21:56:26+09:00"
-    }
+    },
+    "observed": "2027-01-01T00:00:00+09:00",
+    "approximate": false
    }
   ],
   "live": [

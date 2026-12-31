@@ -3061,7 +3061,27 @@
   "basis": "published",
   "url": "https://www.tiktok.com/@rescene_official/video/7725362164801801490",
   "found": "2026-12-31T21:56:28+09:00",
-  "readings": []
+  "readings": [
+   {
+    "t": "2026-12-31T23:59:01+09:00",
+    "views": 42700,
+    "likes": 4936,
+    "src": "https://www.tiktok.com/@rescene_official/video/7725362164801801490"
+   },
+   {
+    "t": "2026-12-31T23:59:15+09:00",
+    "views": 42700,
+    "likes": 4938,
+    "src": "https://www.tiktok.com/@rescene_official/video/7725362164801801490"
+   },
+   {
+    "t": "2027-01-01T00:00:01+09:00",
+    "views": 42800,
+    "likes": 4946,
+    "src": "https://www.tiktok.com/@rescene_official/video/7725362164801801490"
+   }
+  ],
+  "tries": 3
  },
  {
   "id": "yt:qYGqvz7GjNQ",
@@ -3071,7 +3091,27 @@
   "basis": "published",
   "url": "https://www.youtube.com/watch?v=qYGqvz7GjNQ",
   "found": "2026-12-31T21:56:26+09:00",
-  "readings": []
+  "readings": [
+   {
+    "t": "2026-12-31T23:59:00+09:00",
+    "views": 58981,
+    "likes": 7059,
+    "src": "https://www.youtube.com/watch?v=qYGqvz7GjNQ"
+   },
+   {
+    "t": "2026-12-31T23:59:14+09:00",
+    "views": 58981,
+    "likes": 7063,
+    "src": "https://www.youtube.com/watch?v=qYGqvz7GjNQ"
+   },
+   {
+    "t": "2027-01-01T00:00:00+09:00",
+    "views": 59001,
+    "likes": 7070,
+    "src": "https://www.youtube.com/watch?v=qYGqvz7GjNQ"
+   }
+  ],
+  "tries": 3
  },
  {
   "id": "ig:DhnLaxTh1ed",
@@ -3081,6 +3121,23 @@
   "basis": "published",
   "url": "https://www.instagram.com/reel/DhnLaxTh1ed/",
   "found": "2026-12-31T21:56:29+09:00",
-  "readings": []
+  "readings": [
+   {
+    "t": "2026-12-31T23:59:15+09:00",
+    "likes": 27355,
+    "src": "https://www.instagram.com/reel/DhnLaxTh1ed/"
+   },
+   {
+    "t": "2027-01-01T00:00:02+09:00",
+    "likes": 27381,
+    "src": "https://www.instagram.com/reel/DhnLaxTh1ed/"
+   },
+   {
+    "t": "2027-01-01T00:00:14+09:00",
+    "likes": 27387,
+    "src": "https://www.instagram.com/reel/DhnLaxTh1ed/"
+   }
+  ],
+  "tries": 3
  }
 ]
