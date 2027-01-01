@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T18:56:27+09:00",
+ "updated": "2027-01-01T19:00:45+09:00",
  "tracks": {
   "video": [
    {
@@ -1008,9 +1008,9 @@
     "id": "yt:K9CAaHu_piw",
     "at": "2027-01-01T16:00:02+09:00",
     "label": "입맞추는 순간 잠에서 깬 그녀처럼 💙@MEOVV_OFFICIAL  @TUIDE_official",
-    "value": null,
+    "value": 63256,
     "source": "https://www.youtube.com/watch?v=K9CAaHu_piw",
-    "reviewed": "2027-01-01T17:56:20+09:00",
+    "reviewed": "2027-01-01T19:00:02+09:00",
     "item": {
      "kind": "shorts",
      "url": "https://www.youtube.com/watch?v=K9CAaHu_piw",
@@ -1020,7 +1020,9 @@
      "method": "listing",
      "source": "https://www.youtube.com/watch?v=K9CAaHu_piw",
      "reviewed": "2027-01-01T17:56:20+09:00"
-    }
+    },
+    "observed": "2027-01-01T19:00:02+09:00",
+    "approximate": false
    }
   ],
   "live": [
@@ -1943,9 +1945,9 @@
     "id": "tt:7725730487402056968",
     "at": "2027-01-01T16:00:40+09:00",
     "label": "입맞추는 순간 잠에서 깬 그녀처럼 💙 #RESCENE #MEOVV #TUIDE",
-    "value": null,
+    "value": 76700,
     "source": "https://www.tiktok.com/@rescene_official/video/7725730487402056968",
-    "reviewed": "2027-01-01T17:56:22+09:00",
+    "reviewed": "2027-01-01T19:00:40+09:00",
     "item": {
      "kind": "tiktok",
      "url": "https://www.tiktok.com/@rescene_official/video/7725730487402056968",
@@ -1955,7 +1957,9 @@
      "method": "listing",
      "source": "https://www.tiktok.com/@rescene_official/video/7725730487402056968",
      "reviewed": "2027-01-01T17:56:22+09:00"
-    }
+    },
+    "observed": "2027-01-01T19:00:40+09:00",
+    "approximate": false
    }
   ],
   "instagram": [
@@ -3403,9 +3407,9 @@
     "id": "ig:DhpN5H5hKpI",
     "at": "2027-01-01T16:00:05+09:00",
     "label": "RESCENE Instagram Reel · 01/01 16:00 KST",
-    "value": null,
+    "value": 39099,
     "source": "https://www.instagram.com/reel/DhpN5H5hKpI/",
-    "reviewed": "2027-01-01T17:56:23+09:00",
+    "reviewed": "2027-01-01T19:00:06+09:00",
     "item": {
      "kind": "instagram",
      "url": "https://www.instagram.com/reel/DhpN5H5hKpI/",
@@ -3415,7 +3419,9 @@
      "method": "listing",
      "source": "https://www.instagram.com/reel/DhpN5H5hKpI/",
      "reviewed": "2027-01-01T17:56:23+09:00"
-    }
+    },
+    "observed": "2027-01-01T19:00:06+09:00",
+    "approximate": false
    },
    {
     "id": "ig:DhpgMeIEg50",
@@ -6853,9 +6859,9 @@
    "id": "tt:7725730487402056968",
    "at": "2027-01-01T16:00:40+09:00",
    "label": "입맞추는 순간 잠에서 깬 그녀처럼 💙 #RESCENE #MEOVV #TUIDE",
-   "value": null,
+   "value": 15800,
    "source": "https://www.tiktok.com/@rescene_official/video/7725730487402056968",
-   "reviewed": "2027-01-01T17:56:22+09:00",
+   "reviewed": "2027-01-01T19:00:40+09:00",
    "item": {
     "kind": "tiktok",
     "url": "https://www.tiktok.com/@rescene_official/video/7725730487402056968",
@@ -6865,7 +6871,9 @@
     "method": "listing",
     "source": "https://www.tiktok.com/@rescene_official/video/7725730487402056968",
     "reviewed": "2027-01-01T17:56:22+09:00"
-   }
+   },
+   "observed": "2027-01-01T19:00:40+09:00",
+   "approximate": false
   }
  ],
  "ytLikes": {
@@ -7876,9 +7884,9 @@
     "id": "yt:K9CAaHu_piw",
     "at": "2027-01-01T16:00:02+09:00",
     "label": "입맞추는 순간 잠에서 깬 그녀처럼 💙@MEOVV_OFFICIAL  @TUIDE_official",
-    "value": null,
+    "value": 5712,
     "source": "https://www.youtube.com/watch?v=K9CAaHu_piw",
-    "reviewed": "2027-01-01T17:56:20+09:00",
+    "reviewed": "2027-01-01T19:00:02+09:00",
     "item": {
      "kind": "shorts",
      "url": "https://www.youtube.com/watch?v=K9CAaHu_piw",
@@ -7888,7 +7896,9 @@
      "method": "listing",
      "source": "https://www.youtube.com/watch?v=K9CAaHu_piw",
      "reviewed": "2027-01-01T17:56:20+09:00"
-    }
+    },
+    "observed": "2027-01-01T19:00:02+09:00",
+    "approximate": false
    }
   ],
   "live": [
