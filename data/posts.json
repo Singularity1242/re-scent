@@ -3331,7 +3331,21 @@
   "basis": "published",
   "url": "https://www.tiktok.com/@rescene_official/video/7725667843005615367",
   "found": "2027-01-01T13:56:38+09:00",
-  "readings": []
+  "readings": [
+   {
+    "t": "2027-01-01T14:56:11+09:00",
+    "views": 136000,
+    "likes": 25100,
+    "src": "https://www.tiktok.com/@rescene_official/video/7725667843005615367"
+   },
+   {
+    "t": "2027-01-01T14:57:12+09:00",
+    "views": 136600,
+    "likes": 25300,
+    "src": "https://www.tiktok.com/@rescene_official/video/7725667843005615367"
+   }
+  ],
+  "tries": 2
  },
  {
   "id": "yt:6gAYNUrr5Vo",
@@ -3341,6 +3355,26 @@
   "basis": "published",
   "url": "https://www.youtube.com/watch?v=6gAYNUrr5Vo",
   "found": "2027-01-01T13:56:34+09:00",
-  "readings": []
+  "readings": [
+   {
+    "t": "2027-01-01T14:58:01+09:00",
+    "views": 67150,
+    "likes": 9538,
+    "src": "https://www.youtube.com/watch?v=6gAYNUrr5Vo"
+   },
+   {
+    "t": "2027-01-01T14:58:10+09:00",
+    "views": 67150,
+    "likes": 9541,
+    "src": "https://www.youtube.com/watch?v=6gAYNUrr5Vo"
+   },
+   {
+    "t": "2027-01-01T14:59:01+09:00",
+    "views": 67150,
+    "likes": 9554,
+    "src": "https://www.youtube.com/watch?v=6gAYNUrr5Vo"
+   }
+  ],
+  "tries": 3
  }
 ]
