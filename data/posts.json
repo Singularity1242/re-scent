@@ -3489,7 +3489,24 @@
   "basis": "published",
   "url": "https://www.instagram.com/p/DhpgMeIEg50/",
   "found": "2027-01-01T18:56:27+09:00",
-  "readings": []
+  "readings": [
+   {
+    "t": "2027-01-01T21:30:09+09:00",
+    "likes": 36185,
+    "src": "https://www.instagram.com/p/DhpgMeIEg50/"
+   },
+   {
+    "t": "2027-01-01T21:30:24+09:00",
+    "likes": 36197,
+    "src": "https://www.instagram.com/p/DhpgMeIEg50/"
+   },
+   {
+    "t": "2027-01-01T21:31:10+09:00",
+    "likes": 36261,
+    "src": "https://www.instagram.com/p/DhpgMeIEg50/"
+   }
+  ],
+  "tries": 3
  },
  {
   "id": "ig:DhpgxxqkpUF",
@@ -3499,7 +3516,24 @@
   "basis": "published",
   "url": "https://www.instagram.com/p/DhpgxxqkpUF/",
   "found": "2027-01-01T18:56:27+09:00",
-  "readings": []
+  "readings": [
+   {
+    "t": "2027-01-01T21:30:24+09:00",
+    "likes": 32890,
+    "src": "https://www.instagram.com/p/DhpgxxqkpUF/"
+   },
+   {
+    "t": "2027-01-01T21:31:10+09:00",
+    "likes": 32969,
+    "src": "https://www.instagram.com/p/DhpgxxqkpUF/"
+   },
+   {
+    "t": "2027-01-01T21:31:24+09:00",
+    "likes": 32988,
+    "src": "https://www.instagram.com/p/DhpgxxqkpUF/"
+   }
+  ],
+  "tries": 3
  },
  {
   "id": "ig:Dhpfcu2kke4",
@@ -3509,7 +3543,29 @@
   "basis": "published",
   "url": "https://www.instagram.com/p/Dhpfcu2kke4/",
   "found": "2027-01-01T18:56:27+09:00",
-  "readings": []
+  "readings": [
+   {
+    "t": "2027-01-01T21:33:22+09:00",
+    "likes": 21173,
+    "src": "https://www.instagram.com/p/Dhpfcu2kke4/"
+   },
+   {
+    "t": "2027-01-01T21:33:23+09:00",
+    "likes": 21174,
+    "src": "https://www.instagram.com/p/Dhpfcu2kke4/"
+   },
+   {
+    "t": "2027-01-01T21:34:01+09:00",
+    "likes": 21210,
+    "src": "https://www.instagram.com/p/Dhpfcu2kke4/"
+   },
+   {
+    "t": "2027-01-01T21:34:22+09:00",
+    "likes": 21228,
+    "src": "https://www.instagram.com/p/Dhpfcu2kke4/"
+   }
+  ],
+  "tries": 4
  },
  {
   "id": "ig:DhpfhbVknlD",
@@ -3519,6 +3575,23 @@
   "basis": "published",
   "url": "https://www.instagram.com/p/DhpfhbVknlD/",
   "found": "2027-01-01T18:56:27+09:00",
-  "readings": []
+  "readings": [
+   {
+    "t": "2027-01-01T21:34:01+09:00",
+    "likes": 22658,
+    "src": "https://www.instagram.com/p/DhpfhbVknlD/"
+   },
+   {
+    "t": "2027-01-01T21:34:22+09:00",
+    "likes": 22674,
+    "src": "https://www.instagram.com/p/DhpfhbVknlD/"
+   },
+   {
+    "t": "2027-01-01T21:35:01+09:00",
+    "likes": 22703,
+    "src": "https://www.instagram.com/p/DhpfhbVknlD/"
+   }
+  ],
+  "tries": 3
  }
 ]

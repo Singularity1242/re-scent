@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T20:56:22+09:00",
+ "updated": "2027-01-01T21:35:05+09:00",
  "tracks": {
   "video": [
    {
@@ -3427,9 +3427,9 @@
     "id": "ig:DhpgMeIEg50",
     "at": "2027-01-01T18:31:09+09:00",
     "label": "RESCENE Instagram Post · 01/01 18:31 KST",
-    "value": null,
+    "value": 36261,
     "source": "https://www.instagram.com/p/DhpgMeIEg50/",
-    "reviewed": "2027-01-01T18:56:27+09:00",
+    "reviewed": "2027-01-01T21:31:10+09:00",
     "item": {
      "kind": "instagram",
      "url": "https://www.instagram.com/p/DhpgMeIEg50/",
@@ -3439,15 +3439,17 @@
      "method": "listing",
      "source": "https://www.instagram.com/p/DhpgMeIEg50/",
      "reviewed": "2027-01-01T18:56:27+09:00"
-    }
+    },
+    "observed": "2027-01-01T21:31:10+09:00",
+    "approximate": false
    },
    {
     "id": "ig:DhpgxxqkpUF",
     "at": "2027-01-01T18:31:23+09:00",
     "label": "RESCENE Instagram Post · 01/01 18:31 KST",
-    "value": null,
+    "value": 32988,
     "source": "https://www.instagram.com/p/DhpgxxqkpUF/",
-    "reviewed": "2027-01-01T18:56:27+09:00",
+    "reviewed": "2027-01-01T21:31:24+09:00",
     "item": {
      "kind": "instagram",
      "url": "https://www.instagram.com/p/DhpgxxqkpUF/",
@@ -3457,15 +3459,17 @@
      "method": "listing",
      "source": "https://www.instagram.com/p/DhpgxxqkpUF/",
      "reviewed": "2027-01-01T18:56:27+09:00"
-    }
+    },
+    "observed": "2027-01-01T21:31:24+09:00",
+    "approximate": false
    },
    {
     "id": "ig:Dhpfcu2kke4",
     "at": "2027-01-01T18:34:22+09:00",
     "label": "RESCENE Instagram Post · 01/01 18:34 KST",
-    "value": null,
+    "value": 21228,
     "source": "https://www.instagram.com/p/Dhpfcu2kke4/",
-    "reviewed": "2027-01-01T18:56:27+09:00",
+    "reviewed": "2027-01-01T21:34:22+09:00",
     "item": {
      "kind": "instagram",
      "url": "https://www.instagram.com/p/Dhpfcu2kke4/",
@@ -3475,15 +3479,17 @@
      "method": "listing",
      "source": "https://www.instagram.com/p/Dhpfcu2kke4/",
      "reviewed": "2027-01-01T18:56:27+09:00"
-    }
+    },
+    "observed": "2027-01-01T21:34:22+09:00",
+    "approximate": false
    },
    {
     "id": "ig:DhpfhbVknlD",
     "at": "2027-01-01T18:35:01+09:00",
     "label": "RESCENE Instagram Post · 01/01 18:35 KST",
-    "value": null,
+    "value": 22703,
     "source": "https://www.instagram.com/p/DhpfhbVknlD/",
-    "reviewed": "2027-01-01T18:56:27+09:00",
+    "reviewed": "2027-01-01T21:35:01+09:00",
     "item": {
      "kind": "instagram",
      "url": "https://www.instagram.com/p/DhpfhbVknlD/",
@@ -3493,7 +3499,9 @@
      "method": "listing",
      "source": "https://www.instagram.com/p/DhpfhbVknlD/",
      "reviewed": "2027-01-01T18:56:27+09:00"
-    }
+    },
+    "observed": "2027-01-01T21:35:01+09:00",
+    "approximate": false
    }
   ],
   "google": [
