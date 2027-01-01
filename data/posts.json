@@ -3274,7 +3274,24 @@
   "basis": "published",
   "url": "https://www.instagram.com/reel/Dhou-9MBxbL/",
   "found": "2027-01-01T11:56:29+09:00",
-  "readings": []
+  "readings": [
+   {
+    "t": "2027-01-01T14:29:05+09:00",
+    "likes": 65988,
+    "src": "https://www.instagram.com/reel/Dhou-9MBxbL/"
+   },
+   {
+    "t": "2027-01-01T14:29:08+09:00",
+    "likes": 65997,
+    "src": "https://www.instagram.com/reel/Dhou-9MBxbL/"
+   },
+   {
+    "t": "2027-01-01T14:30:05+09:00",
+    "likes": 66186,
+    "src": "https://www.instagram.com/reel/Dhou-9MBxbL/"
+   }
+  ],
+  "tries": 3
  },
  {
   "id": "yt:H7_7cZGzD9U",
@@ -3284,7 +3301,27 @@
   "basis": "published",
   "url": "https://www.youtube.com/watch?v=H7_7cZGzD9U",
   "found": "2027-01-01T11:56:23+09:00",
-  "readings": []
+  "readings": [
+   {
+    "t": "2027-01-01T14:29:08+09:00",
+    "views": 106650,
+    "likes": 8331,
+    "src": "https://www.youtube.com/watch?v=H7_7cZGzD9U"
+   },
+   {
+    "t": "2027-01-01T14:30:05+09:00",
+    "views": 106825,
+    "likes": 8356,
+    "src": "https://www.youtube.com/watch?v=H7_7cZGzD9U"
+   },
+   {
+    "t": "2027-01-01T14:30:08+09:00",
+    "views": 106825,
+    "likes": 8356,
+    "src": "https://www.youtube.com/watch?v=H7_7cZGzD9U"
+   }
+  ],
+  "tries": 3
  },
  {
   "id": "tt:7725667843005615367",
