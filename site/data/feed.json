@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T11:56:29+09:00",
+ "updated": "2027-01-01T13:56:39+09:00",
  "tracks": {
   "video": [
    {
@@ -121,6 +121,24 @@
     },
     "observed": "2026-12-30T23:00:07+09:00",
     "approximate": false
+   },
+   {
+    "id": "yt:6gAYNUrr5Vo",
+    "at": "2027-01-01T11:59:01+09:00",
+    "label": "[Special Clip] RESCENE (리센느) 2027 새해 인사 영상",
+    "value": null,
+    "source": "https://www.youtube.com/watch?v=6gAYNUrr5Vo",
+    "reviewed": "2027-01-01T13:56:34+09:00",
+    "item": {
+     "kind": "video",
+     "url": "https://www.youtube.com/watch?v=6gAYNUrr5Vo",
+     "title": "[Special Clip] RESCENE (리센느) 2027 새해 인사 영상",
+     "at": "2027-01-01T11:59:01+09:00",
+     "timeBasis": "published",
+     "method": "listing",
+     "source": "https://www.youtube.com/watch?v=6gAYNUrr5Vo",
+     "reviewed": "2027-01-01T13:56:34+09:00"
+    }
    }
   ],
   "shorts": [
@@ -1878,6 +1896,24 @@
     },
     "observed": "2027-01-01T03:30:00+09:00",
     "approximate": false
+   },
+   {
+    "id": "tt:7725667843005615367",
+    "at": "2027-01-01T11:57:10+09:00",
+    "label": "Do it Chu~♡ #RESCENE #MEOVV #TUIDE",
+    "value": null,
+    "source": "https://www.tiktok.com/@rescene_official/video/7725667843005615367",
+    "reviewed": "2027-01-01T13:56:38+09:00",
+    "item": {
+     "kind": "tiktok",
+     "url": "https://www.tiktok.com/@rescene_official/video/7725667843005615367",
+     "title": "Do it Chu~♡ #RESCENE #MEOVV #TUIDE",
+     "at": "2027-01-01T11:57:10+09:00",
+     "timeBasis": "published",
+     "method": "listing",
+     "source": "https://www.tiktok.com/@rescene_official/video/7725667843005615367",
+     "reviewed": "2027-01-01T13:56:38+09:00"
+    }
    }
   ],
   "instagram": [
@@ -6568,6 +6604,24 @@
    },
    "observed": "2027-01-01T03:30:00+09:00",
    "approximate": false
+  },
+  {
+   "id": "tt:7725667843005615367",
+   "at": "2027-01-01T11:57:10+09:00",
+   "label": "Do it Chu~♡ #RESCENE #MEOVV #TUIDE",
+   "value": null,
+   "source": "https://www.tiktok.com/@rescene_official/video/7725667843005615367",
+   "reviewed": "2027-01-01T13:56:38+09:00",
+   "item": {
+    "kind": "tiktok",
+    "url": "https://www.tiktok.com/@rescene_official/video/7725667843005615367",
+    "title": "Do it Chu~♡ #RESCENE #MEOVV #TUIDE",
+    "at": "2027-01-01T11:57:10+09:00",
+    "timeBasis": "published",
+    "method": "listing",
+    "source": "https://www.tiktok.com/@rescene_official/video/7725667843005615367",
+    "reviewed": "2027-01-01T13:56:38+09:00"
+   }
   }
  ],
  "ytLikes": {
@@ -6691,6 +6745,24 @@
     },
     "observed": "2026-12-30T23:00:07+09:00",
     "approximate": false
+   },
+   {
+    "id": "yt:6gAYNUrr5Vo",
+    "at": "2027-01-01T11:59:01+09:00",
+    "label": "[Special Clip] RESCENE (리센느) 2027 새해 인사 영상",
+    "value": null,
+    "source": "https://www.youtube.com/watch?v=6gAYNUrr5Vo",
+    "reviewed": "2027-01-01T13:56:34+09:00",
+    "item": {
+     "kind": "video",
+     "url": "https://www.youtube.com/watch?v=6gAYNUrr5Vo",
+     "title": "[Special Clip] RESCENE (리센느) 2027 새해 인사 영상",
+     "at": "2027-01-01T11:59:01+09:00",
+     "timeBasis": "published",
+     "method": "listing",
+     "source": "https://www.youtube.com/watch?v=6gAYNUrr5Vo",
+     "reviewed": "2027-01-01T13:56:34+09:00"
+    }
    }
   ],
   "shorts": [
