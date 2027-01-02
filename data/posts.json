@@ -3810,7 +3810,33 @@
   "basis": "published",
   "url": "https://www.tiktok.com/@rescene_official/video/7726003143275810055",
   "found": "2027-01-02T17:56:23+09:00",
-  "readings": []
+  "readings": [
+   {
+    "t": "2027-01-02T19:59:00+09:00",
+    "views": 99900,
+    "likes": 17000,
+    "src": "https://www.tiktok.com/@rescene_official/video/7726003143275810055"
+   },
+   {
+    "t": "2027-01-02T19:59:07+09:00",
+    "views": 100000,
+    "likes": 17000,
+    "src": "https://www.tiktok.com/@rescene_official/video/7726003143275810055"
+   },
+   {
+    "t": "2027-01-02T19:59:32+09:00",
+    "views": 100200,
+    "likes": 17000,
+    "src": "https://www.tiktok.com/@rescene_official/video/7726003143275810055"
+   },
+   {
+    "t": "2027-01-02T20:00:00+09:00",
+    "views": 100500,
+    "likes": 17100,
+    "src": "https://www.tiktok.com/@rescene_official/video/7726003143275810055"
+   }
+  ],
+  "tries": 4
  },
  {
   "id": "ig:Dhr5gDCBAVh",
@@ -3820,7 +3846,29 @@
   "basis": "published",
   "url": "https://www.instagram.com/reel/Dhr5gDCBAVh/",
   "found": "2027-01-02T17:56:24+09:00",
-  "readings": []
+  "readings": [
+   {
+    "t": "2027-01-02T19:59:09+09:00",
+    "likes": 111165,
+    "src": "https://www.instagram.com/reel/Dhr5gDCBAVh/"
+   },
+   {
+    "t": "2027-01-02T19:59:33+09:00",
+    "likes": 111451,
+    "src": "https://www.instagram.com/reel/Dhr5gDCBAVh/"
+   },
+   {
+    "t": "2027-01-02T20:00:01+09:00",
+    "likes": 111739,
+    "src": "https://www.instagram.com/reel/Dhr5gDCBAVh/"
+   },
+   {
+    "t": "2027-01-02T20:00:07+09:00",
+    "likes": 111818,
+    "src": "https://www.instagram.com/reel/Dhr5gDCBAVh/"
+   }
+  ],
+  "tries": 4
  },
  {
   "id": "yt:m02oZi6d3lM",
@@ -3830,7 +3878,33 @@
   "basis": "published",
   "url": "https://www.youtube.com/watch?v=m02oZi6d3lM",
   "found": "2027-01-02T17:56:20+09:00",
-  "readings": []
+  "readings": [
+   {
+    "t": "2027-01-02T19:59:32+09:00",
+    "views": 50627,
+    "likes": 8401,
+    "src": "https://www.youtube.com/watch?v=m02oZi6d3lM"
+   },
+   {
+    "t": "2027-01-02T20:00:00+09:00",
+    "views": 51258,
+    "likes": 8412,
+    "src": "https://www.youtube.com/watch?v=m02oZi6d3lM"
+   },
+   {
+    "t": "2027-01-02T20:00:07+09:00",
+    "views": 51258,
+    "likes": 8418,
+    "src": "https://www.youtube.com/watch?v=m02oZi6d3lM"
+   },
+   {
+    "t": "2027-01-02T20:00:32+09:00",
+    "views": 51288,
+    "likes": 8425,
+    "src": "https://www.youtube.com/watch?v=m02oZi6d3lM"
+   }
+  ],
+  "tries": 4
  },
  {
   "id": "ig:Dhr84KQEkkc",

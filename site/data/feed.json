@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T19:56:28+09:00",
+ "updated": "2027-01-02T20:00:36+09:00",
  "tracks": {
   "video": [
    {
@@ -1068,9 +1068,9 @@
     "id": "yt:m02oZi6d3lM",
     "at": "2027-01-02T17:00:32+09:00",
     "label": "Standing Next to You 💜",
-    "value": null,
+    "value": 51288,
     "source": "https://www.youtube.com/watch?v=m02oZi6d3lM",
-    "reviewed": "2027-01-02T17:56:20+09:00",
+    "reviewed": "2027-01-02T20:00:32+09:00",
     "item": {
      "kind": "shorts",
      "url": "https://www.youtube.com/watch?v=m02oZi6d3lM",
@@ -1080,7 +1080,9 @@
      "method": "listing",
      "source": "https://www.youtube.com/watch?v=m02oZi6d3lM",
      "reviewed": "2027-01-02T17:56:20+09:00"
-    }
+    },
+    "observed": "2027-01-02T20:00:32+09:00",
+    "approximate": false
    }
   ],
   "live": [
@@ -2063,9 +2065,9 @@
     "id": "tt:7726003143275810055",
     "at": "2027-01-02T17:00:00+09:00",
     "label": "Standing Next to You 💜 #LIV #MINAMI  #RESCENE #리센느 #challenge",
-    "value": null,
+    "value": 100500,
     "source": "https://www.tiktok.com/@rescene_official/video/7726003143275810055",
-    "reviewed": "2027-01-02T17:56:23+09:00",
+    "reviewed": "2027-01-02T20:00:00+09:00",
     "item": {
      "kind": "tiktok",
      "url": "https://www.tiktok.com/@rescene_official/video/7726003143275810055",
@@ -2075,7 +2077,9 @@
      "method": "listing",
      "source": "https://www.tiktok.com/@rescene_official/video/7726003143275810055",
      "reviewed": "2027-01-02T17:56:23+09:00"
-    }
+    },
+    "observed": "2027-01-02T20:00:00+09:00",
+    "approximate": false
    }
   ],
   "instagram": [
@@ -3663,9 +3667,9 @@
     "id": "ig:Dhr5gDCBAVh",
     "at": "2027-01-02T17:00:07+09:00",
     "label": "RESCENE Instagram Reel · 01/02 17:00 KST",
-    "value": null,
+    "value": 111818,
     "source": "https://www.instagram.com/reel/Dhr5gDCBAVh/",
-    "reviewed": "2027-01-02T17:56:24+09:00",
+    "reviewed": "2027-01-02T20:00:07+09:00",
     "item": {
      "kind": "instagram",
      "url": "https://www.instagram.com/reel/Dhr5gDCBAVh/",
@@ -3675,7 +3679,9 @@
      "method": "listing",
      "source": "https://www.instagram.com/reel/Dhr5gDCBAVh/",
      "reviewed": "2027-01-02T17:56:24+09:00"
-    }
+    },
+    "observed": "2027-01-02T20:00:07+09:00",
+    "approximate": false
    },
    {
     "id": "ig:Dhr84KQEkkc",
@@ -7211,9 +7217,9 @@
    "id": "tt:7726003143275810055",
    "at": "2027-01-02T17:00:00+09:00",
    "label": "Standing Next to You 💜 #LIV #MINAMI  #RESCENE #리센느 #challenge",
-   "value": null,
+   "value": 17100,
    "source": "https://www.tiktok.com/@rescene_official/video/7726003143275810055",
-   "reviewed": "2027-01-02T17:56:23+09:00",
+   "reviewed": "2027-01-02T20:00:00+09:00",
    "item": {
     "kind": "tiktok",
     "url": "https://www.tiktok.com/@rescene_official/video/7726003143275810055",
@@ -7223,7 +7229,9 @@
     "method": "listing",
     "source": "https://www.tiktok.com/@rescene_official/video/7726003143275810055",
     "reviewed": "2027-01-02T17:56:23+09:00"
-   }
+   },
+   "observed": "2027-01-02T20:00:00+09:00",
+   "approximate": false
   }
  ],
  "ytLikes": {
@@ -8294,9 +8302,9 @@
     "id": "yt:m02oZi6d3lM",
     "at": "2027-01-02T17:00:32+09:00",
     "label": "Standing Next to You 💜",
-    "value": null,
+    "value": 8425,
     "source": "https://www.youtube.com/watch?v=m02oZi6d3lM",
-    "reviewed": "2027-01-02T17:56:20+09:00",
+    "reviewed": "2027-01-02T20:00:32+09:00",
     "item": {
      "kind": "shorts",
      "url": "https://www.youtube.com/watch?v=m02oZi6d3lM",
@@ -8306,7 +8314,9 @@
      "method": "listing",
      "source": "https://www.youtube.com/watch?v=m02oZi6d3lM",
      "reviewed": "2027-01-02T17:56:20+09:00"
-    }
+    },
+    "observed": "2027-01-02T20:00:32+09:00",
+    "approximate": false
    }
   ],
   "live": [
