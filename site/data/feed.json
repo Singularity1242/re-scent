@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T17:56:24+09:00",
+ "updated": "2027-01-02T18:00:33+09:00",
  "tracks": {
   "video": [
    {
@@ -1028,9 +1028,9 @@
     "id": "yt:gpXY-7dB3B8",
     "at": "2027-01-02T15:00:11+09:00",
     "label": "2026 아니고 이제 2027",
-    "value": null,
+    "value": 79040,
     "source": "https://www.youtube.com/watch?v=gpXY-7dB3B8",
-    "reviewed": "2027-01-02T15:56:23+09:00",
+    "reviewed": "2027-01-02T18:00:11+09:00",
     "item": {
      "kind": "shorts",
      "url": "https://www.youtube.com/watch?v=gpXY-7dB3B8",
@@ -1040,7 +1040,9 @@
      "method": "listing",
      "source": "https://www.youtube.com/watch?v=gpXY-7dB3B8",
      "reviewed": "2027-01-02T15:56:23+09:00"
-    }
+    },
+    "observed": "2027-01-02T18:00:11+09:00",
+    "approximate": false
    },
    {
     "id": "yt:0GEAgUgAuXA",
@@ -2019,9 +2021,9 @@
     "id": "tt:7726086145053887750",
     "at": "2027-01-02T15:00:29+09:00",
     "label": "2026 아니고 이제 2027  #WONI #원이 #RESCENE #리센느 #challenge",
-    "value": null,
+    "value": 17000,
     "source": "https://www.tiktok.com/@rescene_official/video/7726086145053887750",
-    "reviewed": "2027-01-02T15:56:26+09:00",
+    "reviewed": "2027-01-02T18:00:29+09:00",
     "item": {
      "kind": "tiktok",
      "url": "https://www.tiktok.com/@rescene_official/video/7726086145053887750",
@@ -2031,7 +2033,9 @@
      "method": "listing",
      "source": "https://www.tiktok.com/@rescene_official/video/7726086145053887750",
      "reviewed": "2027-01-02T15:56:26+09:00"
-    }
+    },
+    "observed": "2027-01-02T18:00:29+09:00",
+    "approximate": false
    },
    {
     "id": "tt:7726001755745439028",
@@ -3615,9 +3619,9 @@
     "id": "ig:Dhrrz2UBk3s",
     "at": "2027-01-02T15:00:05+09:00",
     "label": "RESCENE Instagram Reel · 01/02 15:00 KST",
-    "value": null,
+    "value": 34990,
     "source": "https://www.instagram.com/reel/Dhrrz2UBk3s/",
-    "reviewed": "2027-01-02T15:56:29+09:00",
+    "reviewed": "2027-01-02T18:00:06+09:00",
     "item": {
      "kind": "instagram",
      "url": "https://www.instagram.com/reel/Dhrrz2UBk3s/",
@@ -3627,7 +3631,9 @@
      "method": "listing",
      "source": "https://www.instagram.com/reel/Dhrrz2UBk3s/",
      "reviewed": "2027-01-02T15:56:29+09:00"
-    }
+    },
+    "observed": "2027-01-02T18:00:06+09:00",
+    "approximate": false
    },
    {
     "id": "ig:DhrymwNh8H9",
@@ -7159,9 +7165,9 @@
    "id": "tt:7726086145053887750",
    "at": "2027-01-02T15:00:29+09:00",
    "label": "2026 아니고 이제 2027  #WONI #원이 #RESCENE #리센느 #challenge",
-   "value": null,
+   "value": 4118,
    "source": "https://www.tiktok.com/@rescene_official/video/7726086145053887750",
-   "reviewed": "2027-01-02T15:56:26+09:00",
+   "reviewed": "2027-01-02T18:00:29+09:00",
    "item": {
     "kind": "tiktok",
     "url": "https://www.tiktok.com/@rescene_official/video/7726086145053887750",
@@ -7171,7 +7177,9 @@
     "method": "listing",
     "source": "https://www.tiktok.com/@rescene_official/video/7726086145053887750",
     "reviewed": "2027-01-02T15:56:26+09:00"
-   }
+   },
+   "observed": "2027-01-02T18:00:29+09:00",
+   "approximate": false
   },
   {
    "id": "tt:7726001755745439028",
@@ -8238,9 +8246,9 @@
     "id": "yt:gpXY-7dB3B8",
     "at": "2027-01-02T15:00:11+09:00",
     "label": "2026 아니고 이제 2027",
-    "value": null,
+    "value": 8256,
     "source": "https://www.youtube.com/watch?v=gpXY-7dB3B8",
-    "reviewed": "2027-01-02T15:56:23+09:00",
+    "reviewed": "2027-01-02T18:00:11+09:00",
     "item": {
      "kind": "shorts",
      "url": "https://www.youtube.com/watch?v=gpXY-7dB3B8",
@@ -8250,7 +8258,9 @@
      "method": "listing",
      "source": "https://www.youtube.com/watch?v=gpXY-7dB3B8",
      "reviewed": "2027-01-02T15:56:23+09:00"
-    }
+    },
+    "observed": "2027-01-02T18:00:11+09:00",
+    "approximate": false
    },
    {
     "id": "yt:0GEAgUgAuXA",
