@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T20:00:36+09:00",
+ "updated": "2027-01-02T20:30:07+09:00",
  "tracks": {
   "video": [
    {
@@ -3687,9 +3687,9 @@
     "id": "ig:Dhr84KQEkkc",
     "at": "2027-01-02T17:30:02+09:00",
     "label": "RESCENE Instagram Post · 01/02 17:30 KST",
-    "value": null,
+    "value": 33709,
     "source": "https://www.instagram.com/p/Dhr84KQEkkc/",
-    "reviewed": "2027-01-02T17:56:24+09:00",
+    "reviewed": "2027-01-02T20:30:03+09:00",
     "item": {
      "kind": "instagram",
      "url": "https://www.instagram.com/p/Dhr84KQEkkc/",
@@ -3699,7 +3699,9 @@
      "method": "listing",
      "source": "https://www.instagram.com/p/Dhr84KQEkkc/",
      "reviewed": "2027-01-02T17:56:24+09:00"
-    }
+    },
+    "observed": "2027-01-02T20:30:03+09:00",
+    "approximate": false
    }
   ],
   "google": [
