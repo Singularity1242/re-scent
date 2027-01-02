@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T18:56:25+09:00",
+ "updated": "2027-01-02T19:00:10+09:00",
  "tracks": {
   "video": [
    {
@@ -1048,9 +1048,9 @@
     "id": "yt:0GEAgUgAuXA",
     "at": "2027-01-02T16:00:02+09:00",
     "label": "되고파 2027년 네 최애",
-    "value": null,
+    "value": 93091,
     "source": "https://www.youtube.com/watch?v=0GEAgUgAuXA",
-    "reviewed": "2027-01-02T17:56:20+09:00",
+    "reviewed": "2027-01-02T19:00:02+09:00",
     "item": {
      "kind": "shorts",
      "url": "https://www.youtube.com/watch?v=0GEAgUgAuXA",
@@ -1060,7 +1060,9 @@
      "method": "listing",
      "source": "https://www.youtube.com/watch?v=0GEAgUgAuXA",
      "reviewed": "2027-01-02T17:56:20+09:00"
-    }
+    },
+    "observed": "2027-01-02T19:00:02+09:00",
+    "approximate": false
    },
    {
     "id": "yt:m02oZi6d3lM",
@@ -2041,9 +2043,9 @@
     "id": "tt:7726001755745439028",
     "at": "2027-01-02T16:00:00+09:00",
     "label": "되고파 2027년 네 최애  #RESCENE #리센느 #リセンヌ  #challenge",
-    "value": null,
+    "value": 27500,
     "source": "https://www.tiktok.com/@rescene_official/video/7726001755745439028",
-    "reviewed": "2027-01-02T17:56:23+09:00",
+    "reviewed": "2027-01-02T19:00:00+09:00",
     "item": {
      "kind": "tiktok",
      "url": "https://www.tiktok.com/@rescene_official/video/7726001755745439028",
@@ -2053,7 +2055,9 @@
      "method": "listing",
      "source": "https://www.tiktok.com/@rescene_official/video/7726001755745439028",
      "reviewed": "2027-01-02T17:56:23+09:00"
-    }
+    },
+    "observed": "2027-01-02T19:00:00+09:00",
+    "approximate": false
    },
    {
     "id": "tt:7726003143275810055",
@@ -3639,9 +3643,9 @@
     "id": "ig:DhrymwNh8H9",
     "at": "2027-01-02T16:00:05+09:00",
     "label": "RESCENE Instagram Reel · 01/02 16:00 KST",
-    "value": null,
+    "value": 53348,
     "source": "https://www.instagram.com/reel/DhrymwNh8H9/",
-    "reviewed": "2027-01-02T17:56:24+09:00",
+    "reviewed": "2027-01-02T19:00:06+09:00",
     "item": {
      "kind": "instagram",
      "url": "https://www.instagram.com/reel/DhrymwNh8H9/",
@@ -3651,7 +3655,9 @@
      "method": "listing",
      "source": "https://www.instagram.com/reel/DhrymwNh8H9/",
      "reviewed": "2027-01-02T17:56:24+09:00"
-    }
+    },
+    "observed": "2027-01-02T19:00:06+09:00",
+    "approximate": false
    },
    {
     "id": "ig:Dhr5gDCBAVh",
@@ -7185,9 +7191,9 @@
    "id": "tt:7726001755745439028",
    "at": "2027-01-02T16:00:00+09:00",
    "label": "되고파 2027년 네 최애  #RESCENE #리센느 #リセンヌ  #challenge",
-   "value": null,
+   "value": 7426,
    "source": "https://www.tiktok.com/@rescene_official/video/7726001755745439028",
-   "reviewed": "2027-01-02T17:56:23+09:00",
+   "reviewed": "2027-01-02T19:00:00+09:00",
    "item": {
     "kind": "tiktok",
     "url": "https://www.tiktok.com/@rescene_official/video/7726001755745439028",
@@ -7197,7 +7203,9 @@
     "method": "listing",
     "source": "https://www.tiktok.com/@rescene_official/video/7726001755745439028",
     "reviewed": "2027-01-02T17:56:23+09:00"
-   }
+   },
+   "observed": "2027-01-02T19:00:00+09:00",
+   "approximate": false
   },
   {
    "id": "tt:7726003143275810055",
@@ -8266,9 +8274,9 @@
     "id": "yt:0GEAgUgAuXA",
     "at": "2027-01-02T16:00:02+09:00",
     "label": "되고파 2027년 네 최애",
-    "value": null,
+    "value": 11061,
     "source": "https://www.youtube.com/watch?v=0GEAgUgAuXA",
-    "reviewed": "2027-01-02T17:56:20+09:00",
+    "reviewed": "2027-01-02T19:00:02+09:00",
     "item": {
      "kind": "shorts",
      "url": "https://www.youtube.com/watch?v=0GEAgUgAuXA",
@@ -8278,7 +8286,9 @@
      "method": "listing",
      "source": "https://www.youtube.com/watch?v=0GEAgUgAuXA",
      "reviewed": "2027-01-02T17:56:20+09:00"
-    }
+    },
+    "observed": "2027-01-02T19:00:02+09:00",
+    "approximate": false
    },
    {
     "id": "yt:m02oZi6d3lM",
