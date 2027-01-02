@@ -137,6 +137,24 @@
      71
     ]
    ]
+  },
+  {
+   "kind": "google",
+   "region": "KR",
+   "terms": [
+    "리센느",
+    "RESCENE"
+   ],
+   "first": "2027-01-01",
+   "last": "2027-01-01",
+   "source": "https://trends.google.com/trends/explore?geo=KR&q=%EB%A6%AC%EC%84%BC%EB%8A%90%20%2B%20RESCENE&date=2027-01-01%202027-01-01",
+   "reviewed": "2027-01-02T12:48:17+09:00",
+   "days": [
+    [
+     "2027-01-01",
+     100
+    ]
+   ]
   }
  ],
  "naver": [

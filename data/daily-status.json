@@ -25,10 +25,10 @@
    "last_ok": "2027-01-01T23:50:01+09:00"
   },
   "google_search": {
-   "ok": false,
-   "checked": "2027-01-02T06:47:47+09:00",
-   "detail": "Unavailable: google: 2027-01-01 is not out yet, newest finished day None",
-   "last_ok": "2027-01-01T12:48:22+09:00"
+   "ok": true,
+   "checked": "2027-01-02T12:48:16+09:00",
+   "detail": "through 2027-01-01",
+   "last_ok": "2027-01-02T12:48:16+09:00"
   }
  }
 }
